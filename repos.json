@@ -1,0 +1,51 @@
+[
+  {
+    "name": "market",
+    "url": "https://github.com/Corrosifu/market",
+    "description": null,
+    "language": "Python",
+    "lastPush": "2026-12-18"
+  },
+  {
+    "name": "RAG_Fact_Checking",
+    "url": "https://github.com/Corrosifu/RAG_Fact_Checking",
+    "description": "Building a Rag to fact check scientific information",
+    "language": "Python",
+    "lastPush": "2026-11-14"
+  },
+  {
+    "name": "Projet_MLA",
+    "url": "https://github.com/Corrosifu/Projet_MLA",
+    "description": null,
+    "language": "Jupyter Notebook",
+    "lastPush": "2026-11-11"
+  },
+  {
+    "name": "Spam_Detection",
+    "url": "https://github.com/Corrosifu/Spam_Detection",
+    "description": "Histroical overview of spam classification methods",
+    "language": "Jupyter Notebook",
+    "lastPush": "2026-11-11"
+  },
+  {
+    "name": "covid19_diagnosis",
+    "url": "https://github.com/Corrosifu/covid19_diagnosis",
+    "description": "Diagnosis of COVID-19 and its clinical spectrum, Kaggle competition, https://www.kaggle.com/datasets/einsteindata4u/covid19",
+    "language": "Jupyter Notebook",
+    "lastPush": "2025-10-01"
+  },
+  {
+    "name": "Algorithme_evolutionnaire",
+    "url": "https://github.com/Corrosifu/Algorithme_evolutionnaire",
+    "description": null,
+    "language": "Jupyter Notebook",
+    "lastPush": "2025-09-27"
+  },
+  {
+    "name": "RL_Models",
+    "url": "https://github.com/Corrosifu/RL_Models",
+    "description": null,
+    "language": "Jupyter Notebook",
+    "lastPush": "2024-12-03"
+  }
+]
