@@ -247,6 +247,7 @@
 
   /* Spam : barres de F1 */
   .bars { display: grid; gap: 14px; }
+  .rag-bars { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--rule); }
   .bar { display: grid; grid-template-columns: minmax(0, 1fr) 56px; gap: 4px 12px; align-items: center; font-size: 15px; }
   .bar .label { grid-column: 1 / -1; }
   .bar .track { height: 8px; border-radius: 8px; background: var(--rule); overflow: hidden; }
@@ -540,7 +541,7 @@
     },
     {
       match: "rag", repo: "RAG_Fact_Checking",
-      facts: [["10", "articles arXiv dans la démo"], ["0", "GPU nécessaire"]],
+      facts: [["90 %", "de preuves trouvées dans le top 5"], ["60 %", "de verdicts justes de bout en bout"], ["0,3 s", "par affirmation, sur CPU"]],
       visual: `<figure class="vis">
         <div class="flow-wrap">
           <svg class="trace" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true"><line x1="1" y1="0" x2="1" y2="100" pathLength="1"/></svg>
@@ -552,7 +553,11 @@
               .map(([t, d], i) => `<li><b>${i + 1}</b><div><strong>${t}</strong><span>${d}</span></div></li>`).join("")}
           </ol>
         </div>
-        <figcaption>Le pipeline du dépôt, conçu pour tourner sur CPU.</figcaption>
+        <div class="bars rag-bars" aria-label="Verdicts justes sur SciFact, 300 affirmations">
+          ${[["Classe majoritaire", .41], ["NLI standard", .48], ["NLI fine-tuné (ce projet)", .60]]
+            .map(([t, v], i, a) => `<div class="bar${i === a.length - 1 ? " best" : ""}"><span class="label">${t}</span><div class="track"><div class="fill" style="--w:${v}"></div></div><span class="val">${Math.round(v * 100)} %</span></div>`).join("")}
+        </div>
+        <figcaption>Le pipeline du dépôt et ses verdicts justes de bout en bout sur SciFact (300 affirmations). Corpus de démonstration : 10 articles arXiv. Les meilleurs systèmes publiés restent devant (F1 0,68 à 0,73 contre 0,41), au prix d'un GPU.</figcaption>
       </figure>`,
     },
     {
@@ -810,7 +815,7 @@
         <div class="txt">
           <div class="meta">${esc(["Projet", year].filter(Boolean).join(", "))}</div>
           <h3>${esc(title)}</h3>
-          <p>${esc(text)}</p>
+          <p>${esc(p.short || text)}</p>
           ${f.facts ? `<div class="facts-line">${f.facts.map(([v, l]) => `<span><b>${esc(v)}</b> ${esc(l)}</span>`).join("")}</div>` : ""}
           <div class="stack">${parts.filter(s => s !== year).map(s => `<span class="tag">${esc(s)}</span>`).join("")}</div>
           ${repo ? `<a class="code" href="${esc(repo.url)}" target="_blank" rel="noopener">${icon("github")}Voir le code sur GitHub</a>` : ""}
