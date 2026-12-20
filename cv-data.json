@@ -7,7 +7,7 @@
     "linkedin": "https://www.linkedin.com/in/bilal-bounadja-data",
     "github": "https://github.com/Corrosifu"
   },
-  "summary": "AI Engineer spécialisé en IA générative, LLM et systèmes RAG. Expérience dans le développement de solutions IA, le déploiement d'API avec FastAPI et Docker, et la mise en production sur GCP. Passionné par la conception de solutions IA répondant à des problématiques métiers.",
+  "summary": "AI Engineer spécialisé en IA générative, LLM et systèmes RAG. Expérience dans le développement de solutions IA, le déploiement d'API avec FastAPI et Docker (API RAG déployée sur Azure) et le traitement de données sur GCP avec BigQuery. Passionné par la conception de solutions IA répondant à des problématiques métiers.",
   "experience": [
     {
       "role": "Alternant Data Scientist",
