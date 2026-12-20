@@ -13,7 +13,11 @@
       "role": "Alternant Data Scientist",
       "company": "Sanofi",
       "period": "Octobre 2026 - présent",
-      "highlights": []
+      "highlights": [
+        "Création de tableaux de bord pour les équipes métiers.",
+        "Passage à l'échelle d'une solution de détection de nouveaux patients atteints d'une maladie rare, basée sur le gradient boosting.",
+        "Développement d'une solution de création d'audiences marketing."
+      ]
     },
     {
       "role": "AI Engineer (mission associative)",
@@ -64,10 +68,82 @@
     }
   ],
   "skills": [
-    "Transformers", "RAG", "FAISS", "BM25", "Prompt Engineering", "Hugging Face", "LangChain",
-    "XGBoost", "Random Forest", "LSTM", "Scikit-learn", "TensorFlow", "PyTorch",
-    "Python", "SQL", "Docker", "FastAPI", "Streamlit", "Git", "CI/CD",
-    "GCP (BigQuery, Vertex AI)", "Microsoft Azure"
+    {
+      "group": "LLM et IA générative",
+      "items": [
+        "LLM (GPT, Mistral, Llama)",
+        "Transformers",
+        "RAG",
+        "Prompt engineering",
+        "Agents et tool calling (LangGraph)",
+        "LangChain",
+        "LlamaIndex",
+        "Hugging Face",
+        "Fine-tuning (LoRA, PEFT)",
+        "Évaluation de LLM (RAGAS)",
+        "Embeddings",
+        "NLP"
+      ]
+    },
+    {
+      "group": "Recherche et bases vectorielles",
+      "items": [
+        "FAISS",
+        "BM25",
+        "Recherche hybride",
+        "ChromaDB",
+        "Qdrant"
+      ]
+    },
+    {
+      "group": "Machine learning",
+      "items": [
+        "Scikit-learn",
+        "XGBoost",
+        "LightGBM",
+        "Random Forest",
+        "LSTM",
+        "PyTorch",
+        "TensorFlow",
+        "Séries temporelles",
+        "Feature engineering"
+      ]
+    },
+    {
+      "group": "MLOps et déploiement",
+      "items": [
+        "Docker",
+        "FastAPI",
+        "API REST",
+        "MLflow",
+        "CI/CD",
+        "GitHub Actions",
+        "Monitoring de modèles",
+        "Git",
+        "Linux"
+      ]
+    },
+    {
+      "group": "Données",
+      "items": [
+        "Python",
+        "SQL",
+        "Pandas",
+        "NumPy",
+        "Spark",
+        "BigQuery",
+        "Power BI",
+        "Streamlit"
+      ]
+    },
+    {
+      "group": "Cloud",
+      "items": [
+        "GCP (BigQuery, Vertex AI)",
+        "Microsoft Azure",
+        "AWS"
+      ]
+    }
   ],
   "projects": [
     {
@@ -79,5 +155,9 @@
       "description": "Benchmark de modèles de classification de spam, du machine learning classique à DistilBERT. F1-score de 0,99 après fine-tuning de DistilBERT. (Python, Scikit-learn, DistilBERT, 2025)"
     }
   ],
-  "languages": ["Français (langue maternelle)", "Anglais (C2)", "Espagnol (B2)"]
+  "languages": [
+    "Français (langue maternelle)",
+    "Anglais (C2)",
+    "Espagnol (B2)"
+  ]
 }
