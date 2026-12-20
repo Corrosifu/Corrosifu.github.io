@@ -1,0 +1,83 @@
+{
+  "name": "Bilal Bounadja",
+  "title": "AI Engineer | IA générative, LLM, RAG",
+  "location": "Paris, France",
+  "contact": {
+    "email": "bilal.bndj@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/bilal-bounadja-data",
+    "github": "https://github.com/Corrosifu"
+  },
+  "summary": "AI Engineer spécialisé en IA générative, LLM et systèmes RAG. Expérience dans le développement de solutions IA, le déploiement d'API avec FastAPI et Docker, et la mise en production sur GCP. Passionné par la conception de solutions IA répondant à des problématiques métiers.",
+  "experience": [
+    {
+      "role": "Alternant Data Scientist",
+      "company": "Sanofi",
+      "period": "Octobre 2026 - présent",
+      "highlights": []
+    },
+    {
+      "role": "AI Engineer (mission associative)",
+      "company": "IAZIAL (Association)",
+      "period": "2024 - présent",
+      "highlights": [
+        "Développement de solutions d'IA et d'automatisation pour accompagner les consultants dans leurs activités de recrutement et de prospection.",
+        "Conception d'un outil de CV scraping et d'un système automatisé de campagnes e-mail basé sur Python et des API.",
+        "Formation des consultants aux usages de l'IA générative, des LLM et des outils d'automatisation."
+      ]
+    },
+    {
+      "role": "Data Scientist",
+      "company": "Jaeger-LeCoultre (horlogerie de luxe), Suisse",
+      "period": "Février 2023 - Août 2023",
+      "highlights": [
+        "Développement de modèles de prévision des ventes améliorant la prise de décision business et l'optimisation des stocks.",
+        "Traitement de larges volumes de données via BigQuery (GCP) et SQL Server.",
+        "Développement de modèles de prévision (XGBoost, LSTM, Random Forest) améliorant le wMAPE de 45 % par rapport aux méthodes existantes.",
+        "Benchmark des prédictions ML vs prévisions Supply Chain pour l'alignement décisionnel."
+      ]
+    },
+    {
+      "role": "Stagiaire en recherche",
+      "company": "Sorbonne Université",
+      "period": "Juin 2022 - Juillet 2022",
+      "highlights": [
+        "Recherche sur le Model-Based Reinforcement Learning appliqué aux systèmes de contrôle autonomes.",
+        "Implémentation d'un modèle bicycle et expérimentation de méthodes LQR, DDPG et DQN pour la simulation de parking autonome."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Mastère Spécialisé Data et Gen AI Engineering",
+      "school": "EFREI",
+      "period": "Octobre 2026 - présent"
+    },
+    {
+      "degree": "Master SAR - Advanced Machine Learning",
+      "school": "Sorbonne Université / Arts et Métiers ParisTech",
+      "period": "2021 - 2023"
+    },
+    {
+      "degree": "Licence de mécanique et mathématiques",
+      "school": "Sorbonne Université",
+      "period": "2017 - 2021"
+    }
+  ],
+  "skills": [
+    "Transformers", "RAG", "FAISS", "BM25", "Prompt Engineering", "Hugging Face", "LangChain",
+    "XGBoost", "Random Forest", "LSTM", "Scikit-learn", "TensorFlow", "PyTorch",
+    "Python", "SQL", "Docker", "FastAPI", "Streamlit", "Git", "CI/CD",
+    "GCP (BigQuery, Vertex AI)", "Microsoft Azure"
+  ],
+  "projects": [
+    {
+      "name": "Système RAG de QA / Fact-Checking",
+      "description": "Système RAG de fact-checking scientifique à partir d'articles arXiv. Recherche hybride FAISS + BM25 et API FastAPI déployée avec Docker sur Azure. (Python, FastAPI, Streamlit, Docker, 2025)"
+    },
+    {
+      "name": "Détection de spam",
+      "description": "Benchmark de modèles de classification de spam, du machine learning classique à DistilBERT. F1-score de 0,99 après fine-tuning de DistilBERT. (Python, Scikit-learn, DistilBERT, 2025)"
+    }
+  ],
+  "languages": ["Français (langue maternelle)", "Anglais (C2)", "Espagnol (B2)"]
+}
