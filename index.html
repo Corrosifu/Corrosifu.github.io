@@ -541,7 +541,7 @@
     },
     {
       match: "rag", repo: "RAG_Fact_Checking",
-      facts: [["90 %", "de preuves trouvées dans le top 5"], ["60 %", "de verdicts justes de bout en bout"], ["0,3 s", "par affirmation, sur CPU"]],
+      facts: [["5 183", "résumés dans le corpus SciFact"], ["90 %", "de preuves trouvées dans le top 5"], ["60 %", "de verdicts justes de bout en bout"], ["0,32 s", "par affirmation, sur CPU"]],
       visual: `<figure class="vis">
         <div class="flow-wrap">
           <svg class="trace" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true"><line x1="1" y1="0" x2="1" y2="100" pathLength="1"/></svg>
@@ -557,7 +557,7 @@
           ${[["Classe majoritaire", .41], ["NLI standard", .48], ["NLI fine-tuné (ce projet)", .60]]
             .map(([t, v], i, a) => `<div class="bar${i === a.length - 1 ? " best" : ""}"><span class="label">${t}</span><div class="track"><div class="fill" style="--w:${v}"></div></div><span class="val">${Math.round(v * 100)} %</span></div>`).join("")}
         </div>
-        <figcaption>Le pipeline du dépôt et ses verdicts justes de bout en bout sur SciFact (300 affirmations). Corpus de démonstration : 10 articles arXiv. Les meilleurs systèmes publiés restent devant (F1 0,68 à 0,73 contre 0,41), au prix d'un GPU.</figcaption>
+        <figcaption>Verdicts justes de bout en bout sur le benchmark SciFact : 300 affirmations, corpus de 5 183 résumés. Les résultats tiennent avec 34 129 documents (59,7 %). Les meilleurs systèmes publiés restent devant (F1 0,68 à 0,73 contre 0,41), au prix d'un GPU. La démo de l'application tourne sur 10 articles arXiv.</figcaption>
       </figure>`,
     },
     {
