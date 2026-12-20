@@ -7,15 +7,15 @@
     "linkedin": "https://www.linkedin.com/in/bilal-bounadja-data",
     "github": "https://github.com/Corrosifu"
   },
-  "summary": "AI Engineer spécialisé en IA générative, LLM et systèmes RAG. Expérience dans le développement de solutions IA, le déploiement d'API avec FastAPI et Docker, et la mise en production sur GCP. Passionné par la conception de solutions IA répondant à des problématiques métiers.",
+  "summary": "AI Engineer spécialisé en IA générative, LLM et systèmes RAG. Expérience dans le développement de solutions IA, le déploiement d'API avec FastAPI et Docker (API RAG déployée sur Azure) et le traitement de données sur GCP avec BigQuery. Passionné par la conception de solutions IA répondant à des problématiques métiers.",
   "experience": [
     {
       "role": "Alternant Data Scientist",
       "company": "Sanofi",
       "period": "Octobre 2026 - présent",
       "highlights": [
-        "Création de tableaux de bord pour les équipes métiers.",
         "Passage à l'échelle d'une solution de détection de nouveaux patients atteints d'une maladie rare, basée sur le gradient boosting.",
+        "Création de tableaux de bord pour les équipes métiers.",
         "Développement d'une solution de création d'audiences marketing."
       ]
     },
@@ -71,28 +71,24 @@
     {
       "group": "LLM et IA générative",
       "items": [
-        "LLM (GPT, Mistral, Llama)",
+        "LLM (Llama, Qwen)",
         "Transformers",
         "RAG",
         "Prompt engineering",
-        "Agents et tool calling (LangGraph)",
         "LangChain",
-        "LlamaIndex",
         "Hugging Face",
-        "Fine-tuning (LoRA, PEFT)",
-        "Évaluation de LLM (RAGAS)",
+        "Fine-tuning (DistilBERT, NLI)",
+        "Évaluation RAG (RAGAS)",
         "Embeddings",
         "NLP"
       ]
     },
     {
-      "group": "Recherche et bases vectorielles",
+      "group": "Recherche d'information",
       "items": [
         "FAISS",
         "BM25",
-        "Recherche hybride",
-        "ChromaDB",
-        "Qdrant"
+        "Recherche hybride (RRF)"
       ]
     },
     {
@@ -100,13 +96,11 @@
       "items": [
         "Scikit-learn",
         "XGBoost",
-        "LightGBM",
         "Random Forest",
         "LSTM",
         "PyTorch",
         "TensorFlow",
-        "Séries temporelles",
-        "Feature engineering"
+        "Prévision de séries temporelles"
       ]
     },
     {
@@ -115,12 +109,9 @@
         "Docker",
         "FastAPI",
         "API REST",
-        "MLflow",
-        "CI/CD",
-        "GitHub Actions",
+        "CI/CD (GitHub Actions)",
         "Prometheus et Grafana",
         "OpenTelemetry",
-        "Monitoring de modèles",
         "Git",
         "Linux"
       ]
@@ -137,16 +128,15 @@
         "PostgreSQL",
         "MongoDB",
         "BigQuery",
-        "Power BI",
+        "Tableaux de bord",
         "Streamlit"
       ]
     },
     {
       "group": "Cloud",
       "items": [
-        "GCP (BigQuery, Vertex AI)",
-        "Microsoft Azure",
-        "AWS"
+        "GCP (BigQuery)",
+        "Microsoft Azure"
       ]
     },
     {
@@ -169,7 +159,7 @@
     },
     {
       "name": "Détection de spam",
-      "description": "Benchmark de modèles de classification de spam, du machine learning classique à DistilBERT. F1-score de 0,99 après fine-tuning de DistilBERT. (Python, Scikit-learn, DistilBERT, 2025)"
+      "description": "Benchmark de modèles de classification de spam, du machine learning classique à DistilBERT. F1-score de 0,996 après fine-tuning de DistilBERT, sur un échantillon de 4 000 e-mails CEAS-08. (Python, Scikit-learn, DistilBERT, 2025)"
     }
   ],
   "languages": [

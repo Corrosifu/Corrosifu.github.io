@@ -6,6 +6,17 @@
 <title>Bilal Bounadja - AI Engineer | CV interactif</title>
 <meta name="description" content="CV interactif de Bilal Bounadja, ingénieur en IA (IA générative, LLM, RAG), avec un assistant qui répond aux questions des recruteurs.">
 <meta name="theme-color" content="#0A1020">
+<link rel="canonical" href="https://corrosifu.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://corrosifu.github.io/">
+<meta property="og:title" content="Bilal Bounadja, ingénieur en IA générative">
+<meta property="og:description" content="LLM, RAG et machine learning. Posez vos questions à l'assistant de mon CV.">
+<meta property="og:image" content="https://corrosifu.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cv-assistant.cv-ia.workers.dev; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1020'/%3E%3Ccircle cx='50' cy='14' r='5' fill='%23F5A524'/%3E%3Ctext x='30' y='43' font-family='Geist,-apple-system,Segoe UI,sans-serif' font-size='26' font-weight='600' fill='%23F7F8FA' text-anchor='middle'%3EBB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,7 +112,10 @@
   nav.top ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
   nav.top ul a { color: inherit; opacity: .72; font-size: 14px; text-decoration: none; }
   nav.top ul a:hover, nav.top ul a.active { opacity: 1; }
-  nav.top ul a.active { text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
+  nav.top ul { position: relative; }
+  nav.top .ind { position: absolute; bottom: -10px; left: 0; width: 0; height: 2px; border-radius: 2px; background: currentColor; opacity: 0; transition: transform .45s var(--ease), width .45s var(--ease), opacity .2s; pointer-events: none; }
+  .menu-btn { display: none; width: 44px; height: 44px; border: 0; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; place-items: center; }
+  .menu-btn:hover { background: oklch(0.77 0.08 250 / 0.14); }
   .dock { position: relative; width: 320px; height: 44px; flex: none; visibility: hidden; }
   .dock .ask { position: absolute; right: 0; top: 0; width: 100%; height: 44px; padding: 4px 4px 4px 18px; box-shadow: 0 0 0 1px var(--rule); }
   .dock .ask input { font-size: 15px; min-height: 36px; }
@@ -115,18 +129,26 @@
   .hero .inner { grid-column: 1 / span 7; position: relative; z-index: 2; pointer-events: none; }
   .hero .inner > * { pointer-events: auto; }
   .hero h1 { font-size: clamp(56px, 9vw, 6rem); line-height: 1; letter-spacing: -.03em; font-weight: 600; }
-  .hero h1 .line { display: block; padding-bottom: .04em; animation: unmask .7s var(--ease) both; }
-  .hero h1 .line + .line { animation-delay: .1s; }
+  .hero h1 .line { display: block; padding-bottom: .04em; animation: unmask .55s var(--ease) both; }
+  .hero h1 .line + .line { animation-delay: .08s; }
   .hero .role { font-size: clamp(19px, 2vw, 22px); line-height: 1.45; color: var(--on-night-2); max-width: 40ch; margin-top: 24px; }
   .hero .role strong { color: var(--on-night); font-weight: 500; }
-  .hero .ask { margin-top: 40px; max-width: 600px; animation: rise .5s var(--ease) .3s both; }
-  .suggest { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; max-width: 600px; animation: fade .5s var(--ease) .42s both; }
+  .proof { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 18px; }
+  .proof a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--on-night); font-weight: 500; text-decoration-color: oklch(0.77 0.08 250 / 0.5); }
+  .proof a:hover { color: var(--on-night); text-decoration-color: currentColor; }
+  .proof svg { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+  .proof a:hover svg { transform: translateY(3px); }
+  .topics { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .topics:focus-within { position: relative; width: auto; height: auto; clip-path: none; z-index: 3; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .topics a { color: var(--on-night); font-size: 14px; }
+  .hero .ask { margin-top: 36px; max-width: 600px; }
+  .suggest { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; max-width: 600px; animation: fade .4s var(--ease) .15s both; }
   .chip {
     font: 400 15px/1.4 var(--font); min-height: 44px; padding: 10px 16px; border-radius: 999px; cursor: pointer;
     background: transparent; color: var(--on-night); border: 1px solid oklch(0.77 0.08 250 / 0.35); transition: border-color .2s var(--ease), background .2s var(--ease);
   }
   .chip:hover { border-color: var(--glacier); background: oklch(0.77 0.08 250 / 0.08); }
-  .hero .socials { display: flex; gap: 4px; margin: 32px 0 0 -12px; animation: fade .5s var(--ease) .5s both; }
+  .hero .socials { display: flex; gap: 4px; margin: 28px 0 0 -12px; animation: fade .4s var(--ease) .2s both; }
   .social { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 10px; color: var(--on-night-2); text-decoration: none; transition: color .2s var(--ease), background .2s var(--ease); }
   .social:hover { color: var(--on-night); background: oklch(0.77 0.08 250 / 0.12); }
   .social.linkedin:hover { color: #70B5F9; }
@@ -152,20 +174,23 @@
   .facts dd { margin: 4px 0 0; font-size: 17px; }
 
   /* Frise : la ligne se remplit avec la progression dans le parcours */
+  .tl { position: relative; }
   .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
   .timeline::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px; width: 1px; background: var(--rule); }
-  .timeline .fill-line { position: absolute; left: 4.5px; top: 10px; width: 2px; height: 0; background: var(--action); border-radius: 2px; }
+  .tl .fill-line { position: absolute; left: 4.5px; top: 10px; width: 2px; height: 0; background: var(--ink); border-radius: 2px; z-index: 1; }
   .timeline > li { position: relative; padding: 0 0 56px 40px; }
   .timeline > li:last-child { padding-bottom: 0; }
-  .timeline > li::before { content: ""; position: absolute; left: 0; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--page); box-shadow: inset 0 0 0 2px var(--ink-2); transition: box-shadow .3s var(--ease); }
-  .timeline > li.passed::before { box-shadow: inset 0 0 0 2px var(--action); }
+  .timeline > li::before { content: ""; position: absolute; z-index: 2; left: 0; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--page); box-shadow: inset 0 0 0 2px var(--ink-2); transition: box-shadow .3s var(--ease); }
+  .timeline > li.passed::before { box-shadow: inset 0 0 0 2px var(--ink); animation: pop .4s var(--ease); }
+  @keyframes pop { 50% { transform: scale(1.4); } }
   .timeline > li.current::before { background: var(--amber); box-shadow: 0 0 0 2px var(--ink), 0 0 0 6px var(--amber-soft); }
   .when { color: var(--ink-2); font-size: 15px; }
   .timeline h3 { font-size: 22px; line-height: 1.3; letter-spacing: -.015em; font-weight: 600; margin-top: 4px; }
-  .now { font-size: 13px; font-weight: 500; color: var(--ink-2); margin-left: 8px; }
+  .now { font-size: 13px; font-weight: 400; color: var(--ink-2); margin-left: 8px; }
   .org { color: var(--ink-2); }
   .timeline ul { margin: 14px 0 0; padding-left: 20px; max-width: 64ch; }
-  .timeline ul li { margin: 6px 0; }
+  .timeline ul li { margin: 6px 0; color: var(--ink-2); }
+  .timeline ul li:first-child { color: var(--ink); font-weight: 500; }
   .timeline ul li::marker { color: var(--ink-2); }
 
   /* Projets phares */
@@ -189,34 +214,35 @@
   .vis { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: clamp(24px, 3vw, 36px); }
   .vis figcaption { color: var(--ink-2); font-size: 14px; margin-top: 20px; }
 
-  /* Market : capture + trajet d'une commande */
-  .vis.shot { padding: 0; overflow: hidden; }
-  .frame-bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
-  .frame-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); }
-  .frame-bar span { margin-left: 10px; font-size: 13px; color: var(--ink-2); }
-  .shot img { display: block; width: 100%; height: auto; }
-  .shot .inset { position: relative; }
-  .shot .grafana { position: absolute; right: 16px; bottom: 16px; width: 46%; border-radius: 10px; box-shadow: 0 16px 40px -8px oklch(0.17 0.035 262 / 0.45); }
-  .arch { padding: 20px 24px 8px; border-top: 1px solid var(--rule); }
-  .arch ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; }
+  /* Market : architecture d'abord, supervision ensuite, boutique en appui */
+  .arch { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; row-gap: 10px; }
   .arch li { display: flex; align-items: center; font-size: 14px; }
-  .arch li span { padding: 4px 10px; border-radius: 8px; border: 1px solid var(--rule); transition: border-color .3s var(--ease), color .3s var(--ease); }
-  .arch li span.hot { border-color: var(--action); color: var(--action); }
-  .arch li + li::before { content: ""; width: 22px; height: 2px; margin: 0 4px; background: linear-gradient(90deg, var(--action) 50%, var(--rule) 50%) 100% 0 / 200% 100%; transition: background-position .45s var(--ease); }
+  .arch li span { padding: 4px 10px; border-radius: 8px; border: 1px solid var(--rule); transition: border-color .3s var(--ease), color .3s var(--ease), background .3s var(--ease); }
+  .arch li + li::before { content: ""; width: 20px; height: 2px; margin: 0 4px; background: linear-gradient(90deg, var(--ink) 50%, var(--rule) 50%) 100% 0 / 200% 100%; transition: background-position .45s var(--ease); }
   .arch li.hot-link::before { background-position: 0 0; }
-  .shot figcaption { padding: 12px 24px 20px; margin: 0; }
-
+  .arch li.row-start::before { display: none; }
+  .mk-shots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 12px; align-items: start; margin-top: 24px; }
+  .mk-shots button:first-child { grid-column: 1 / -1; }
+  .mk-shots button { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 10px; display: block; text-align: left; font: inherit; color: var(--ink-2); }
+  .mk-shots img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--rule); transition: transform .35s var(--ease); }
+  .mk-shots button:hover img { transform: scale(1.015); }
+  .mk-shots small { display: block; font-size: 13px; margin-top: 6px; }
+  .zoom { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px; background: oklch(0.17 0.035 262 / 0.85); cursor: zoom-out; border: 0; }
+  .zoom img { max-width: min(1400px, 100%); max-height: 100%; border-radius: 10px; }
+  .zoom::backdrop { background: oklch(0.17 0.035 262 / 0.85); }
   /* RAG : le trait du pipeline se dessine */
   .flow-wrap { position: relative; }
   .flow-wrap svg.trace { position: absolute; left: 13px; top: 14px; width: 2px; height: calc(100% - 28px); overflow: visible; }
-  .flow-wrap svg.trace line { stroke: var(--action); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease) .15s; }
+  .flow-wrap svg.trace line { stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease) .15s; }
   .on .flow-wrap svg.trace line { stroke-dashoffset: 0; }
   .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; position: relative; }
   .flow li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; align-items: start; }
   .flow b { width: 28px; height: 28px; border-radius: 8px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink-2); display: grid; place-items: center; font-size: 14px; font-weight: 600; position: relative; transition: background .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease); }
-  .on .flow b { background: var(--action); color: var(--on-action); box-shadow: none; }
+  .on .flow b { background: var(--ink); color: var(--page); box-shadow: none; }
   .on .flow li:nth-child(2) b { transition-delay: .45s; } .on .flow li:nth-child(3) b { transition-delay: .8s; } .on .flow li:nth-child(4) b { transition-delay: 1.15s; }
   .flow strong { display: block; font-weight: 500; font-size: 16px; }
+  .feature .lit b, .feature .arch li.lit span { background: var(--amber); color: var(--night); box-shadow: none; border-color: var(--amber); }
+  .feature .bar.lit .fill { background: var(--amber); }
   .flow span { color: var(--ink-2); font-size: 14px; }
 
   /* Spam : barres de F1 */
@@ -226,7 +252,7 @@
   .bar .track { height: 8px; border-radius: 8px; background: var(--rule); overflow: hidden; }
   .bar .fill { height: 100%; border-radius: 8px; background: var(--ink-2); transform-origin: left; transform: scaleX(0); transition: transform 1s var(--ease); }
   .bar:nth-child(2) .fill { transition-delay: .08s; } .bar:nth-child(3) .fill { transition-delay: .16s; } .bar:nth-child(4) .fill { transition-delay: .24s; }
-  .bar.best .fill { background: var(--action); }
+  .bar.best .fill { background: var(--ink); }
   .bar .val { text-align: right; color: var(--ink-2); }
   .bar.best .val { color: var(--ink); font-weight: 600; }
   .on .bar .fill { transform: scaleX(var(--w)); }
@@ -290,9 +316,10 @@
   .msg.bot p { margin: 0 0 10px; } .msg.bot p:last-child { margin: 0; }
   .msg.bot ul { margin: 4px 0 10px; padding-left: 20px; }
   .msg.error { color: var(--danger); }
-  .msg.error button { display: inline-flex; margin-top: 10px; font: 500 15px var(--font); min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: var(--action); cursor: pointer; }
+  .msg.error button { display: inline-flex; align-items: center; margin-top: 10px; font: 500 15px var(--font); min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: var(--action); cursor: pointer; }
   .msg.note { color: var(--ink-2); font-size: 14px; }
   .empty .chips-row { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 14px; }
+  .log.asked .chips-row { display: none; }
   .empty .chips-row button { font: 400 15px/1.4 var(--font); text-align: left; min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; transition: border-color .2s var(--ease), color .2s var(--ease); }
   .empty .chips-row button:hover { border-color: var(--action); color: var(--action); }
   /* L'assistant écrit : trois signaux ambre */
@@ -307,11 +334,17 @@
   .send { width: 48px; height: 48px; flex: none; border: 0; border-radius: 50%; background: var(--action); color: var(--on-action); cursor: pointer; display: grid; place-items: center; }
   .send:hover { background: var(--action-hover); }
   .send:disabled { opacity: .45; cursor: default; }
-  .disclaimer { padding: 0 16px 14px; color: var(--ink-2); font-size: 12px; text-align: center; }
+  .disclaimer { padding: 0 16px 14px; color: var(--ink-2); font-size: 12px; text-align: center; text-wrap: balance; }
+  .msg.bot .w { opacity: 0; animation: fade .35s var(--ease) forwards; }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 1000px) {
-    nav.top ul { display: none; }
+    .menu-btn { display: grid; }
+    nav.top ul { display: none; position: absolute; top: 56px; right: var(--gut); flex-direction: column; gap: 0; padding: 8px; min-width: 200px; background: var(--surface); color: var(--ink); border-radius: 12px; box-shadow: var(--shadow-panel); }
+    nav.top ul.open { display: flex; }
+    nav.top ul a { display: block; padding: 10px 12px; opacity: 1; border-radius: 8px; }
+    nav.top ul a:hover { background: var(--action-soft); }
+    nav.top .ind { display: none; }
     .hero .inner, .brain, .hero .caption, .sec-title, .sec-body { grid-column: 1 / -1; }
     .brain { min-height: 320px; margin-top: 16px; }
     .sec-title { margin-bottom: 32px; }
@@ -328,8 +361,20 @@
     .ask { padding-left: 18px; }
     .ask button { width: 48px; padding: 0; justify-content: center; }
     .ask .lbl { display: none; } .ask .ic { display: block; }
+    .suggest .chip:nth-child(3) { display: none; }
+    .hero .wrap.grid { display: flex; flex-direction: column; }
+    .hero .inner { display: contents; }
+    .hero .inner > * { position: relative; z-index: 2; }
+    .brain { order: 2; min-height: 300px; }
+    .hero .caption { order: 3; }
+    .topics { order: 4; }
+    .hero-socials { order: 5; }
+    .arch { flex-direction: column; align-items: flex-start; row-gap: 0; }
+    .arch li { flex-direction: column; align-items: flex-start; }
+    .arch li + li::before { width: 2px; height: 14px; margin: 2px 0 2px 14px; background: linear-gradient(180deg, var(--ink) 50%, var(--rule) 50%) 0 100% / 100% 200%; transition: background-position .45s var(--ease); }
+    .arch li.hot-link::before { background-position: 0 0; }
+    .mk-shots { grid-template-columns: minmax(0, 1fr); }
     .facts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .shot .grafana { display: none; }
     .panel { inset: 0; width: 100vw; border-radius: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -338,6 +383,8 @@
     .panel, body.chat-open .panel { transform: none !important; opacity: 0; transition: opacity .2s linear, visibility 0s linear .2s !important; }
     body.chat-open .panel { opacity: 1; transition: opacity .2s linear !important; }
     .flow-wrap svg.trace line, .bar .fill, .arch li + li::before { transition: none !important; }
+    .timeline > li.passed::before { animation: none; }
+    .msg.bot .w { animation: none; opacity: 1; }
     .typing i { animation: none; opacity: .8; }
   }
 </style>
@@ -356,7 +403,8 @@
 <nav class="top" id="nav" aria-label="Navigation principale">
   <div class="wrap">
     <a class="brand" href="#top">Bilal Bounadja</a>
-    <ul>
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="sections" aria-label="Sections du CV"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <ul id="sections">
       <li><a href="#profil">Profil</a></li>
       <li><a href="#parcours">Parcours</a></li>
       <li><a href="#projets">Projets</a></li>
@@ -380,15 +428,17 @@
       <div class="inner">
         <h1><span class="line">Bilal</span><span class="line">Bounadja</span></h1>
         <p class="role"><strong>Ingénieur en IA générative.</strong> LLM, RAG et machine learning, du prototype à la mise en production. Data Scientist en alternance chez Sanofi, à Paris.</p>
+        <p class="proof"><a href="#projets">Voir les projets<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#parcours">Voir le parcours<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
         <form class="ask" id="askForm" role="search" aria-label="Poser une question à l'assistant">
-          <input id="askInput" type="text" maxlength="500" placeholder="Une question sur mon parcours ?" autocomplete="off" aria-label="Posez une question sur mon parcours">
+          <input id="askInput" type="text" maxlength="500" placeholder="Posez votre question" autocomplete="off" aria-label="Posez une question sur mon parcours">
           <button type="submit" aria-label="Demander"><span class="lbl">Demander</span><svg class="i ic" aria-hidden="true"><use href="#ic-send"/></svg></button>
         </form>
         <div class="suggest" id="suggest"></div>
-        <div class="socials" data-socials></div>
+        <div class="socials hero-socials" data-socials></div>
       </div>
       <div class="brain" id="brain" aria-hidden="true"></div>
-      <p class="caption">Ce que sait l'assistant. Survolez un point, ou posez une question pour voir ce qu'il consulte.</p>
+      <p class="caption">Les sujets de mon parcours. Survolez un point, ou posez une question pour voir les sujets qui s'y rattachent.</p>
+      <nav class="topics" aria-label="Sujets du graphe" id="topics"></nav>
     </div>
     <div class="tip" id="tip" aria-hidden="true"></div>
   </header>
@@ -406,7 +456,7 @@
   <section class="band" id="parcours">
     <div class="wrap grid">
       <h2 class="sec-title">Parcours</h2>
-      <div class="sec-body"><ol class="timeline" id="experience"><span class="fill-line" aria-hidden="true"></span></ol></div>
+      <div class="sec-body tl"><span class="fill-line" aria-hidden="true"></span><ol class="timeline" id="experience"></ol></div>
     </div>
   </section>
 
@@ -432,7 +482,7 @@
   <section class="band" id="formation">
     <div class="wrap grid">
       <h2 class="sec-title">Formation</h2>
-      <div class="sec-body"><ol class="timeline" id="education"><span class="fill-line" aria-hidden="true"></span></ol></div>
+      <div class="sec-body tl"><span class="fill-line" aria-hidden="true"></span><ol class="timeline" id="education"></ol></div>
     </div>
   </section>
 
@@ -449,7 +499,7 @@
 <footer><div class="wrap">© <span id="year"></span> Bilal Bounadja</div></footer>
 
 <div class="scrim" id="scrim"></div>
-<div class="panel" id="chat" role="dialog" aria-labelledby="chatTitle">
+<div class="panel" id="chat" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
   <header>
     <div><strong id="chatTitle">Assistant du CV</strong><small>Répond à partir du CV et des dépôts GitHub de Bilal</small></div>
     <button class="close" type="button" id="closeChat" aria-label="Fermer l'assistant"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -459,7 +509,7 @@
     <input id="question" type="text" maxlength="500" placeholder="Une autre question ?" autocomplete="off" aria-label="Votre question">
     <button class="send" id="send" type="submit" aria-label="Envoyer"><svg class="i" aria-hidden="true"><use href="#ic-send"/></svg></button>
   </form>
-  <p class="disclaimer">Réponses générées par IA. Nombre de questions limité par jour.</p>
+  <p class="disclaimer">Réponses générées par IA. Votre question est envoyée à Gemini (Google) pour générer la réponse. Nombre de questions limité par jour.</p>
 </div>
 
 <script>
@@ -479,15 +529,13 @@
   const FEATURES = [
     {
       match: "market", repo: "market", wide: true,
-      facts: [["7", "microservices"], ["3", "brokers Kafka"], ["16 136", "commandes de démo"]],
-      visual: `<figure class="vis shot">
-        <div class="frame-bar"><i></i><i></i><i></i><span>phileas, la boutique de Market</span></div>
-        <div class="inset">
-          <img src="assets/market-boutique.webp" width="1200" height="750" loading="lazy" alt="Page d'accueil de la boutique phileas : catalogue par catégories et produits.">
-          <img class="grafana" src="assets/market-grafana.webp" width="1200" height="496" loading="lazy" alt="Tableau de bord Grafana : commandes par état, compensations de la Saga et trafic de la passerelle.">
+      visual: `<figure class="vis mk">
+        <ol class="arch" id="arch" aria-label="Trajet d'une commande dans l'architecture">${["Interface React", "Passerelle NGINX", "7 services", "Kafka", "Spark Streaming", "Lakehouse Delta"].map(s => `<li><span>${s}</span></li>`).join("")}</ol>
+        <div class="mk-shots">
+          <button type="button" data-zoom="assets/market-grafana-full.webp" aria-label="Agrandir la capture Grafana"><img src="assets/market-grafana.webp" width="1200" height="248" loading="lazy" alt="Grafana : commandes par état et compensations de la Saga sur 45 minutes."><small>Supervision Grafana (agrandir)</small></button>
+          <button type="button" data-zoom="assets/market-boutique.webp" aria-label="Agrandir la capture de la boutique"><img src="assets/market-boutique.webp" width="1200" height="750" loading="lazy" alt="Boutique phileas : catalogue par catégories."><small>Boutique phileas</small></button>
         </div>
-        <div class="arch"><ol id="arch" aria-label="Trajet d'une commande">${["Interface React", "Passerelle NGINX", "7 services", "Kafka", "Spark Streaming", "Lakehouse Delta"].map(s => `<li><span>${s}</span></li>`).join("")}</ol></div>
-        <figcaption>Captures du dépôt : la boutique et la supervision Grafana. En dessous, le trajet d'une commande.</figcaption>
+        <figcaption>Le trajet d'une commande, puis deux captures du dépôt.</figcaption>
       </figure>`,
     },
     {
@@ -498,8 +546,8 @@
           <svg class="trace" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true"><line x1="1" y1="0" x2="1" y2="100" pathLength="1"/></svg>
           <ol class="flow">
             ${[["Corpus arXiv", "Articles découpés en passages"],
-               ["Recherche hybride", "Embeddings MiniLM + FAISS et BM25, fusionnés par RRF"],
-               ["Génération", "Réponse rédigée avec les sources citées"],
+               ["Recherche hybride", "Embeddings MiniLM et BM25 fusionnés par RRF, FAISS pour les grands corpus"],
+               ["Génération", "Petit LLM local (Qwen2.5-0.5B) qui cite ses sources"],
                ["Vérification NLI", "Chaque phrase est confrontée aux sources : confirmée ou à vérifier"]]
               .map(([t, d], i) => `<li><b>${i + 1}</b><div><strong>${t}</strong><span>${d}</span></div></li>`).join("")}
           </ol>
@@ -573,7 +621,7 @@
 
     function measure() {
       const c = canvas.getBoundingClientRect(), r = region.getBoundingClientRect(), b = target().getBoundingClientRect();
-      const px = Math.min(110, r.width * .2);
+      const px = r.width < 500 ? r.width * .3 : Math.min(110, r.width * .2);
       box = { x: r.left - c.left + px, y: r.top - c.top + 24, w: r.width - 2 * px, h: r.height - 48 };
       bar.x = b.left - c.left + b.width / 2; bar.y = b.top - c.top + b.height / 2;
     }
@@ -601,7 +649,7 @@
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
       for (let i = pulses.length - 1; i >= 0; i--) {
-        const p = pulses[i], k = (t - p.start) / 420;
+        const p = pulses[i], k = (t - p.start) / 320;
         if (k >= 1) { pulses.splice(i, 1); continue; }
         if (k <= 0) continue;
         const e = 1 - (1 - k) ** 3, to = p.to === "bar" ? bar : p.to;
@@ -633,8 +681,10 @@
         }
       }
     }
+    let frame = 0;
     function loop(t) {
-      draw(t);
+      const idle = !pulses.length && !hover && nodes.every(n => n.lit < .01 && n.target === 0);
+      if (!idle || frame++ % 2 === 0) draw(t);
       const settling = pulses.length || nodes.some(n => Math.abs(n.target - n.lit) > .01 || (n.grow > .01 && n !== hover));
       raf = visible && (!reduceMotion || settling) ? requestAnimationFrame(loop) : 0;
     }
@@ -668,7 +718,7 @@
       const words = text.split(/[^a-zà-ÿ0-9-]+/).filter(w => w.length > 3);
       nodes.forEach(n => n.target = 0);
       let hits = nodes.filter(n => n.keys && n.keys.some(k => text.includes(k) || words.some(w => k.startsWith(w))));
-      if (!hits.length) hits = nodes.filter(n => n.kind === "exp" || n.kind === "proj");
+      if (!hits.length) { kick(); return false; }
       measure();
       const now = performance.now(), hubs = new Set(), add = (from, to, d) => withPulses && !reduceMotion && pulses.push({ from, to, start: now + d });
       hits.forEach(n => {
@@ -679,12 +729,13 @@
           edges.filter(([a, b]) => b === n && a.kind === "skill").forEach(([s]) => { s.target = .7; add(s, n, 0); });
         }
       });
-      hubs.forEach(h => { h.target = 1; add(h, core, 280); });
+      hubs.forEach(h => { h.target = 1; add(h, core, 180); });
       core.target = 1;
-      add(core, "bar", 560);
+      add(core, "bar", 360);
       kick();
       clearTimeout(query.t);
       query.t = setTimeout(() => { nodes.forEach(n => n.target = 0); kick(); }, 6000);
+      return true;
     }
 
     // Veille hors écran ou onglet caché
@@ -694,9 +745,11 @@
     document.addEventListener("visibilitychange", update);
     new ResizeObserver(resize).observe(canvas);
     if (document.fonts) document.fonts.ready.then(() => { measure(); draw(performance.now()); });
-    return { query };
+    return { query, nodes };
   }
   const brain = graph($("graph"), $("brain"), () => $("askForm").querySelector("button"));
+  // Alternative clavier au graphe : les mêmes sujets en liens
+  $("topics").innerHTML = G.hubs.map(h => `<a href="${h.href}">${esc(h.label)}</a>`).join("");
 
   // ---------- Contenu ----------
   $("suggest").innerHTML = SUGGESTIONS.map(s => `<button type="button" class="chip">${esc(s)}</button>`).join("");
@@ -789,10 +842,32 @@
       if (e.target.querySelector("#arch")) runArch();
     }), { threshold: .35 });
     document.querySelectorAll(".vis").forEach(el => draw.observe(el));
+    markRows(); if (document.fonts) document.fonts.ready.then(markRows);
+    document.querySelectorAll(".feature").forEach(f => {
+      const steps = () => [...f.querySelectorAll(".flow li, .arch li, .bar")];
+      let timers = [];
+      f.addEventListener("pointerenter", () => {
+        if (reduceMotion) return;
+        timers.forEach(clearTimeout);
+        timers = steps().map((el, i) => setTimeout(() => el.classList.add("lit"), i * 120));
+      });
+      f.addEventListener("pointerleave", () => { timers.forEach(clearTimeout); steps().forEach(el => el.classList.remove("lit")); });
+    });
+    document.querySelectorAll("[data-zoom]").forEach(b => b.addEventListener("click", () => {
+      const d = document.createElement("dialog"); d.className = "zoom";
+      d.innerHTML = `<img src="${b.dataset.zoom}" alt="${esc(b.querySelector("img").alt)}">`;
+      d.addEventListener("click", () => d.close()); d.addEventListener("close", () => { d.remove(); b.focus(); });
+      document.body.append(d); d.showModal();
+    }));
     onScroll();
   }
 
-  // Trajet d'une commande dans Market
+  // Trajet d'une commande dans Market ; pas de trait orphelin en début de ligne
+  function markRows() {
+    const items = [...($("arch")?.children ?? [])];
+    items.forEach((li, i) => li.classList.toggle("row-start", i > 0 && li.offsetTop > items[i - 1].offsetTop + 4 && getComputedStyle($("arch")).flexDirection === "row"));
+  }
+  addEventListener("resize", markRows);
   function runArch() {
     const items = [...$("arch").children];
     items.forEach((li, i) => setTimeout(() => {
@@ -804,6 +879,18 @@
   // ---------- Moment signature : la barre de question se loge dans la nav ----------
   const nav = $("nav"), dock = $("dock"), dockForm = $("dockForm"), heroForm = $("askForm"), hero = $("hero"), navLinks = [...nav.querySelectorAll("ul a")];
   let docked = false;
+  // Indicateur de section qui glisse sous la navigation (ajouté hors de la liste pour garder un HTML valide)
+  const ind = document.createElement("span"); ind.className = "ind"; ind.setAttribute("aria-hidden", "true");
+  $("sections").after(ind); $("sections").parentElement.style.position = "relative";
+  const placeInd = () => { const ul = $("sections"); ind.style.left = `${ul.offsetLeft}px`; ind.style.top = `${ul.offsetTop + ul.offsetHeight + 8}px`; ind.style.bottom = "auto"; };
+  addEventListener("resize", placeInd); setTimeout(placeInd, 0);
+  // Menu des sections sur mobile
+  function toggleMenu(open) {
+    $("sections").classList.toggle("open", open);
+    $("menuBtn").setAttribute("aria-expanded", String(open));
+  }
+  $("menuBtn").addEventListener("click", () => toggleMenu(!$("sections").classList.contains("open")));
+  $("sections").addEventListener("click", e => { if (e.target.closest("a")) toggleMenu(false); });
   function setDocked(on) {
     if (on === docked) return;
     docked = on;
@@ -832,11 +919,14 @@
     let cur = "";
     document.querySelectorAll("section[id]").forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = s.id; });
     navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
-    document.querySelectorAll(".timeline").forEach(tl => {
-      const r = tl.getBoundingClientRect(), mark = innerHeight * .6, h = Math.max(0, r.height - 20);
-      const p = Math.max(0, Math.min(1, (mark - r.top) / Math.max(1, h)));
+    const active = navLinks.find(a => a.classList.contains("active"));
+    if (active) { const ul = active.closest("ul").getBoundingClientRect(), r = active.getBoundingClientRect(); ind.style.width = `${r.width}px`; ind.style.transform = `translateX(${r.left - ul.left}px)`; ind.style.opacity = 1; }
+    else ind.style.opacity = 0;
+    document.querySelectorAll(".tl").forEach(tl => {
+      const ol = tl.querySelector(".timeline"), r = ol.getBoundingClientRect(), mark = innerHeight * .6, h = Math.max(0, r.height - 20);
+      const p = reduceMotion ? 1 : Math.max(0, Math.min(1, (mark - r.top) / Math.max(1, h)));
       tl.querySelector(".fill-line").style.height = `${p * h}px`;
-      tl.querySelectorAll(":scope > li").forEach(li => li.classList.toggle("passed", li.getBoundingClientRect().top + 12 < mark));
+      ol.querySelectorAll(":scope > li").forEach(li => li.classList.toggle("passed", reduceMotion || li.getBoundingClientRect().top + 12 < mark));
     });
   }
   addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
@@ -850,25 +940,50 @@
     const div = addMsg(`<p>Bonjour ! Je réponds aux questions sur le parcours, les compétences et les projets de Bilal, à partir de son CV et de ses dépôts GitHub.</p><div class="chips-row">${SUGGESTIONS.map(s => `<button type="button">${esc(s)}</button>`).join("")}</div>`, "bot empty", true);
     div.addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
   }
+  const outside = [nav, document.querySelector("main"), document.querySelector("footer")];
+  const isOpen = () => document.body.classList.contains("chat-open");
+  // Ouverture et fermeture : fondu du voile et glissement du panneau (CSS)
+  const viewChange = fn => fn();
   function openChat() {
-    if (document.body.classList.contains("chat-open")) return;
+    if (isOpen()) return;
     lastFocus = document.activeElement;
-    document.body.classList.add("chat-open");
-    emptyState();
+    viewChange(() => {
+      document.body.classList.add("chat-open");
+      outside.forEach(el => el.inert = true);
+      emptyState();
+    });
     setTimeout(() => input.focus({ preventScroll: true }), 80);
   }
   function closeChat() {
-    document.body.classList.remove("chat-open");
-    lastFocus?.focus?.({ preventScroll: true });
+    if (!isOpen()) return;
+    viewChange(() => {
+      document.body.classList.remove("chat-open");
+      outside.forEach(el => el.inert = false);
+    });
+    // Retour du focus au déclencheur, ou à la barre de question visible
+    const back = lastFocus && lastFocus !== document.body && !$("chat").contains(lastFocus) ? lastFocus : (docked ? $("dockInput") : $("askInput"));
+    back.focus({ preventScroll: true });
   }
-  // Depuis la scène : le graphe montre ce qu'il consulte, puis la réponse s'ouvre
+  // Piège de focus dans le panneau
+  $("chat").addEventListener("keydown", e => {
+    if (e.key !== "Tab") return;
+    const f = [...$("chat").querySelectorAll("button, input, a[href]")].filter(el => !el.disabled && el.offsetParent);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
+    else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
+  });
+  // Depuis la scène : la requête part tout de suite ; le panneau s'ouvre quand l'impulsion atteint la barre
   function heroAsk(q) {
-    brain.query(q);
-    setTimeout(() => ask(q), reduceMotion ? 0 : 900);
+    const lit = brain.query(q);
+    ask(q, lit && !reduceMotion ? 620 : 0);
   }
   $("closeChat").addEventListener("click", closeChat);
   $("scrim").addEventListener("click", closeChat);
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("chat-open")) closeChat(); });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (isOpen()) closeChat();
+    if ($("sections").classList.contains("open")) toggleMenu(false);
+  });
   heroForm.addEventListener("submit", e => {
     e.preventDefault();
     const q = $("askInput").value.trim();
@@ -912,10 +1027,27 @@
     return div;
   }
 
-  async function ask(question) {
-    openChat();
+  // La réponse apparaît mot à mot, comme un flux (instantanée en mouvement réduit)
+  function stream(div) {
+    if (reduceMotion) return;
+    const walker = document.createTreeWalker(div, NodeFilter.SHOW_TEXT);
+    const texts = []; while (walker.nextNode()) texts.push(walker.currentNode);
+    let i = 0; const total = texts.reduce((n, t) => n + t.textContent.split(/\s+/).length, 0), step = Math.min(22, 1400 / Math.max(1, total));
+    texts.forEach(t => {
+      const frag = document.createDocumentFragment();
+      t.textContent.split(/(\s+)/).forEach(part => {
+        if (!part.trim()) { frag.append(part); return; }
+        const w = document.createElement("span"); w.className = "w"; w.style.animationDelay = `${(i++ * step) | 0}ms`; w.textContent = part; frag.append(w);
+      });
+      t.replaceWith(frag);
+    });
+  }
+
+  async function ask(question, openDelay = 0) {
+    if (openDelay) setTimeout(openChat, openDelay); else openChat();
     if (busy) return;
     busy = true;
+    log.classList.add("asked");
     lastQuestion = question;
     addMsg(question, "user");
     input.value = "";
@@ -928,7 +1060,7 @@
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Le service ne répond pas.");
       pending.remove(); slow?.remove();
-      addMsg(md(data.answer), "bot", true);
+      stream(addMsg(md(data.answer), "bot", true));
     } catch (err) {
       pending.remove(); slow?.remove();
       const msg = err instanceof TypeError ? "Le service est injoignable." : err.message;
@@ -938,7 +1070,7 @@
       clearTimeout(slowTimer);
       busy = false;
       send.disabled = false;
-      input.focus({ preventScroll: true });
+      if (isOpen()) input.focus({ preventScroll: true });
     }
   }
 
