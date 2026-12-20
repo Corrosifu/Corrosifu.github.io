@@ -7,7 +7,7 @@
     "linkedin": "https://www.linkedin.com/in/bilal-bounadja-data",
     "github": "https://github.com/Corrosifu"
   },
-  "summary": "AI Engineer spécialisé en IA générative, LLM et systèmes RAG. Expérience dans le développement de solutions IA, le déploiement d'API avec FastAPI et Docker (API RAG déployée sur Azure) et le traitement de données sur GCP avec BigQuery. Passionné par la conception de solutions IA répondant à des problématiques métiers.",
+  "summary": "AI Engineer spécialisé en IA générative, LLM et systèmes RAG. Expérience dans le développement de solutions IA, le déploiement d'API avec FastAPI et Docker, et la mise en production sur GCP. Passionné par la conception de solutions IA répondant à des problématiques métiers.",
   "experience": [
     {
       "role": "Alternant Data Scientist",
@@ -71,24 +71,28 @@
     {
       "group": "LLM et IA générative",
       "items": [
-        "LLM (Llama, Qwen)",
+        "LLM (GPT, Mistral, Llama, Qwen)",
         "Transformers",
         "RAG",
         "Prompt engineering",
+        "Agents et tool calling (LangGraph)",
         "LangChain",
+        "LlamaIndex",
         "Hugging Face",
-        "Fine-tuning (DistilBERT, NLI)",
-        "Évaluation RAG (RAGAS)",
+        "Fine-tuning (LoRA, PEFT, DistilBERT, NLI)",
+        "Évaluation de LLM (RAGAS)",
         "Embeddings",
         "NLP"
       ]
     },
     {
-      "group": "Recherche d'information",
+      "group": "Recherche et bases vectorielles",
       "items": [
         "FAISS",
         "BM25",
-        "Recherche hybride (RRF)"
+        "Recherche hybride (RRF)",
+        "ChromaDB",
+        "Qdrant"
       ]
     },
     {
@@ -96,11 +100,13 @@
       "items": [
         "Scikit-learn",
         "XGBoost",
+        "LightGBM",
         "Random Forest",
         "LSTM",
         "PyTorch",
         "TensorFlow",
-        "Prévision de séries temporelles"
+        "Séries temporelles",
+        "Feature engineering"
       ]
     },
     {
@@ -109,9 +115,11 @@
         "Docker",
         "FastAPI",
         "API REST",
+        "MLflow",
         "CI/CD (GitHub Actions)",
         "Prometheus et Grafana",
         "OpenTelemetry",
+        "Monitoring de modèles",
         "Git",
         "Linux"
       ]
@@ -128,6 +136,7 @@
         "PostgreSQL",
         "MongoDB",
         "BigQuery",
+        "Power BI",
         "Tableaux de bord",
         "Streamlit"
       ]
@@ -135,8 +144,9 @@
     {
       "group": "Cloud",
       "items": [
-        "GCP (BigQuery)",
-        "Microsoft Azure"
+        "GCP (BigQuery, Vertex AI)",
+        "Microsoft Azure",
+        "AWS"
       ]
     },
     {
