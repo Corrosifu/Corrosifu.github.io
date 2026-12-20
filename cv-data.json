@@ -118,6 +118,8 @@
         "MLflow",
         "CI/CD",
         "GitHub Actions",
+        "Prometheus et Grafana",
+        "OpenTelemetry",
         "Monitoring de modèles",
         "Git",
         "Linux"
@@ -131,6 +133,9 @@
         "Pandas",
         "NumPy",
         "Spark",
+        "Kafka",
+        "PostgreSQL",
+        "MongoDB",
         "BigQuery",
         "Power BI",
         "Streamlit"
@@ -143,9 +148,21 @@
         "Microsoft Azure",
         "AWS"
       ]
+    },
+    {
+      "group": "Outils de développement assistés par IA",
+      "items": [
+        "Claude Code",
+        "Codex",
+        "Développement agentique (prototypage, refactoring, tests)"
+      ]
     }
   ],
   "projects": [
+    {
+      "name": "Market : marketplace pensée comme une plateforme de données",
+      "description": "Marketplace avec livraison, du catalogue au colis : 7 microservices derrière une passerelle NGINX, Saga orchestrée avec compensation, événements Kafka (3 brokers), calcul temps réel avec Spark Structured Streaming, lakehouse Delta sur MinIO et supervision Prometheus, Grafana et Jaeger. Jeu de démonstration de 4 136 commandes réelles (Online Retail II) et 12 000 synthétiques. (Python, Kafka, Spark, PostgreSQL, MongoDB, React, Docker, 2026)"
+    },
     {
       "name": "Système RAG de QA / Fact-Checking",
       "description": "Système RAG de fact-checking scientifique à partir d'articles arXiv. Recherche hybride FAISS + BM25 et API FastAPI déployée avec Docker sur Azure. (Python, FastAPI, Streamlit, Docker, 2025)"

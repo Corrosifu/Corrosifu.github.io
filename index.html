@@ -52,7 +52,7 @@
   a { color: var(--accent); text-decoration: none; transition: color .2s var(--ease); }
   a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
-  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3, p, figure { margin: 0; }
   .wrap { max-width: calc(var(--max) + 2 * var(--gut)); margin: 0 auto; padding: 0 var(--gut); }
   .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
   .skip { position: absolute; left: -9999px; }
@@ -74,63 +74,79 @@
   nav.top ul a { color: var(--slate); font-size: 14px; }
   nav.top ul a:hover, nav.top ul a.active { color: var(--ink); text-decoration: none; }
   .socials { display: flex; gap: 2px; }
-  .social { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; color: var(--slate); }
-  .social:hover { color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+  .social { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; color: var(--slate); transition: color .2s var(--ease), background .2s var(--ease); }
+  .social:hover { background: var(--accent-soft); text-decoration: none; }
+  /* Chaque logo prend sa couleur au survol */
+  .social.github:hover { color: var(--ink); }
+  .social.linkedin:hover { color: #0A66C2; }
+  .social.mail:hover { color: var(--accent); }
+  @media (prefers-color-scheme: dark) { .social.linkedin:hover { color: #4BA3F5; } }
 
-  /* ---------- Héros : l'assistant ---------- */
-  .hero { padding: clamp(48px, 7vw, 96px) 0 clamp(80px, 10vw, 128px); }
-  .hero .inner { grid-column: 1 / span 11; }
+  /* ---------- Héros : l'assistant et son graphe ---------- */
+  .hero { position: relative; padding: clamp(48px, 7vw, 96px) 0 clamp(80px, 10vw, 128px); }
+  .hero .inner { grid-column: 1 / span 7; position: relative; z-index: 2; }
   .status { display: inline-flex; align-items: center; gap: 10px; color: var(--slate); font-size: 16px; margin-bottom: 28px; }
   .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #10B981; }
-  .hero h1 { font-size: clamp(56px, 10vw, 120px); line-height: .98; letter-spacing: -.03em; font-weight: 600; }
+  .hero h1 { font-size: clamp(56px, 9.5vw, 116px); line-height: .98; letter-spacing: -.03em; font-weight: 600; }
   .hero h1 .line { display: block; overflow: hidden; padding-bottom: .08em; }
   .hero h1 .line span {
     display: inline-block; background: var(--name); -webkit-background-clip: text; background-clip: text; color: transparent;
     transform: translateY(105%); animation: up .7s var(--ease) forwards;
   }
   .hero h1 .line + .line span { animation-delay: .12s; }
-  .hero .role { font-size: clamp(20px, 2.4vw, 26px); line-height: 1.35; color: var(--slate); max-width: 40ch; margin-top: 24px; letter-spacing: -.01em; }
+  .hero .role { font-size: clamp(20px, 2.2vw, 24px); line-height: 1.4; color: var(--slate); max-width: 38ch; margin-top: 24px; letter-spacing: -.01em; }
   .hero .role strong { color: var(--ink); font-weight: 500; }
 
   .askbar {
-    display: flex; align-items: center; gap: 8px; margin-top: 48px; max-width: 780px; padding: 8px 8px 8px 24px;
+    display: flex; align-items: center; gap: 8px; margin-top: 44px; max-width: 640px; padding: 8px 8px 8px 24px;
     background: var(--surface); border: 1px solid var(--mist); border-radius: 999px; transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
   }
   .askbar:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-  .askbar input { flex: 1; border: 0; outline: none; background: transparent; color: var(--ink); font: 400 clamp(17px, 1.8vw, 20px) var(--font); min-height: 52px; padding: 0 8px; }
+  .askbar input { flex: 1; border: 0; outline: none; background: transparent; color: var(--ink); font: 400 clamp(17px, 1.7vw, 19px) var(--font); min-height: 52px; padding: 0 8px 0 0; }
   .askbar input::placeholder { color: var(--slate); }
   .askbar button { flex: none; min-height: 52px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 500 16px var(--font); cursor: pointer; transition: background .2s var(--ease); }
   .askbar button:hover { background: var(--accent-hover); }
   .askbar .ic { display: none; }
-  .suggest { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; max-width: 780px; }
+  .suggest { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; max-width: 640px; }
   .pill {
     font: 400 15px/1.3 var(--font); min-height: 44px; padding: 10px 16px; border-radius: 999px; cursor: pointer;
-    background: transparent; color: var(--ink); border: 1px solid var(--mist); transition: border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);
+    background: var(--paper); color: var(--ink); border: 1px solid var(--mist); transition: border-color .2s var(--ease), color .2s var(--ease);
   }
   .pill:hover { border-color: var(--accent); color: var(--accent); }
-  .hero .socials { margin: 40px 0 0 -12px; }
+  .hero .socials { margin: 36px 0 0 -12px; }
   .hero .socials .social { width: 48px; height: 48px; }
   .seq { opacity: 0; transform: translateY(10px); animation: in .5s var(--ease) forwards; animation-delay: .4s; }
   .seq.late { animation-delay: .55s; }
+
+  .brain { grid-column: 8 / span 5; position: relative; min-height: 520px; align-self: stretch; }
+  .brain canvas { position: absolute; inset: -40px -60px -40px -40px; width: calc(100% + 100px); height: calc(100% + 80px); display: block; touch-action: pan-y; opacity: 0; animation: in 1.2s var(--ease) .3s forwards; transform: none; }
+  .brain .caption { position: absolute; left: 0; bottom: -8px; color: var(--slate); font-size: 13px; max-width: 34ch; }
+  .tip {
+    position: fixed; z-index: 35; pointer-events: none; padding: 6px 10px; border-radius: 10px; font-size: 13px;
+    background: var(--ink); color: var(--paper); opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s;
+  }
+  .tip.on { opacity: 1; transform: none; }
 
   /* ---------- Sections ---------- */
   section.band { padding: var(--section) 0; border-top: 1px solid var(--mist); }
   .sec-title { grid-column: 1 / span 4; font-size: clamp(32px, 4vw, 44px); line-height: 1.05; letter-spacing: -.03em; font-weight: 600; }
   .sec-body { grid-column: 5 / span 8; }
-  .sec-lede { color: var(--slate); max-width: 60ch; margin-bottom: 48px; }
+  .sec-lede { color: var(--slate); max-width: 60ch; }
 
-  /* Profil */
   .summary { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.4; letter-spacing: -.015em; max-width: 34ch; }
-  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--mist); }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 48px 0 0; padding-top: 24px; border-top: 1px solid var(--mist); }
   .facts dt { color: var(--slate); font-size: 14px; }
   .facts dd { margin: 4px 0 0; font-size: 17px; }
 
-  /* Frise chronologique */
+  /* Frise : la ligne se remplit avec le défilement */
   .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
-  .timeline::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px; width: 1px; background: var(--mist); }
+  .timeline::before, .timeline .fill-line { content: ""; position: absolute; left: 5px; top: 10px; width: 1px; }
+  .timeline::before { bottom: 10px; background: var(--mist); }
+  .timeline .fill-line { height: 0; width: 2px; left: 4.5px; background: var(--accent); border-radius: 2px; }
   .timeline > li { position: relative; padding: 0 0 56px 40px; }
   .timeline > li:last-child { padding-bottom: 0; }
-  .timeline > li::before { content: ""; position: absolute; left: 0; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 2px solid var(--slate); }
+  .timeline > li::before { content: ""; position: absolute; left: 0; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 2px solid var(--slate); transition: border-color .3s var(--ease), background .3s var(--ease); }
+  .timeline > li.passed::before { border-color: var(--accent); }
   .timeline > li.current::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
   .when { color: var(--slate); font-size: 15px; }
   .timeline h3 { font-size: 22px; line-height: 1.25; letter-spacing: -.015em; font-weight: 600; margin-top: 4px; }
@@ -139,40 +155,71 @@
   .timeline ul li { margin: 6px 0; }
   .timeline ul li::marker { color: var(--slate); }
 
-  /* Projets phares : blocs éditoriaux alternés */
-  .feature { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; align-items: center; padding: 56px 0; border-bottom: 1px solid var(--mist); }
-  .feature:first-of-type { padding-top: 0; }
+  /* Projets phares */
+  .projects-head { margin-bottom: 24px; }
+  .feature { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; align-items: center; padding: 64px 0; border-bottom: 1px solid var(--mist); }
   .feature .txt { grid-column: 1 / span 5; }
   .feature .vis { grid-column: 7 / span 6; }
   .feature.flip .txt { grid-column: 8 / span 5; grid-row: 1; }
   .feature.flip .vis { grid-column: 1 / span 6; grid-row: 1; }
+  .feature.wide .txt { grid-column: 1 / span 5; }
+  .feature.wide .vis { grid-column: 6 / span 7; }
   .feature .meta { color: var(--slate); font-size: 15px; }
   .feature h3 { font-size: clamp(28px, 3vw, 36px); line-height: 1.1; letter-spacing: -.025em; font-weight: 600; margin: 8px 0 16px; }
   .feature p { color: var(--slate); max-width: 46ch; }
-  .feature .stack { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .nums { display: flex; flex-wrap: wrap; gap: 20px 32px; margin-top: 24px; }
+  .nums div { display: grid; }
+  .nums b { font-size: 30px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .nums span { color: var(--slate); font-size: 14px; max-width: 16ch; }
+  .feature .stack { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
   .tag { font-size: 14px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--mist); color: var(--ink); }
-  .feature .code { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; font-weight: 500; min-height: 44px; }
+  .feature .code { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-weight: 500; min-height: 44px; }
   .vis { background: var(--surface); border: 1px solid var(--mist); border-radius: 20px; padding: clamp(24px, 3vw, 36px); }
   .vis figcaption { color: var(--slate); font-size: 14px; margin-top: 20px; }
-  /* Schéma du pipeline RAG */
-  .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+
+  /* Market : capture dans un cadre de navigateur + flux d'architecture animé */
+  .vis.shot { padding: 0; overflow: hidden; }
+  .frame-bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--mist); }
+  .frame-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--mist); }
+  .frame-bar span { margin-left: 10px; font-size: 13px; color: var(--slate); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot .inset { position: relative; }
+  .shot .grafana { position: absolute; right: 16px; bottom: 16px; width: 46%; border-radius: 10px; border: 1px solid var(--mist); box-shadow: 0 12px 32px rgba(14,16,20,.25); }
+  .arch { padding: 20px 24px 24px; border-top: 1px solid var(--mist); }
+  .arch ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; }
+  .arch li { display: flex; align-items: center; font-size: 14px; }
+  .arch li span { padding: 5px 11px; border-radius: 10px; background: var(--paper); border: 1px solid var(--mist); transition: border-color .3s, color .3s; }
+  .arch li span.hot { border-color: var(--accent); color: var(--accent); }
+  .arch li + li::before { content: ""; width: 22px; height: 2px; margin: 0 4px; background: linear-gradient(90deg, var(--mist), var(--mist)); background-size: 200% 100%; }
+  .arch li.hot-link::before { background: linear-gradient(90deg, var(--accent) 50%, var(--mist) 50%); background-size: 200% 100%; animation: flow .5s linear forwards; }
+  .shot figcaption { padding: 0 24px 20px; margin: 0; }
+  @keyframes flow { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+  /* RAG : schéma dont le trait se dessine */
+  .flow-svg { position: relative; }
+  .flow-svg svg.trace { position: absolute; left: 13px; top: 14px; width: 2px; height: calc(100% - 28px); overflow: visible; }
+  .flow-svg svg.trace line { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--ease) .2s; }
+  .on .flow-svg svg.trace line { stroke-dashoffset: 0; }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; position: relative; }
   .flow li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; align-items: start; }
-  .flow b { width: 28px; height: 28px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-size: 14px; font-weight: 600; }
+  .flow b { width: 28px; height: 28px; border-radius: 10px; background: var(--surface); border: 1px solid var(--mist); color: var(--slate); display: grid; place-items: center; font-size: 14px; font-weight: 600; position: relative; z-index: 1; transition: background .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease); }
+  .on .flow b { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .on .flow li:nth-child(2) b { transition-delay: .5s; } .on .flow li:nth-child(3) b { transition-delay: .85s; } .on .flow li:nth-child(4) b { transition-delay: 1.2s; }
   .flow strong { display: block; font-weight: 500; font-size: 16px; }
   .flow span { color: var(--slate); font-size: 14px; }
-  .flow li + li { position: relative; }
-  /* Graphique F1 */
+
+  /* Spam : barres */
   .bars { display: grid; gap: 14px; }
   .bar { display: grid; grid-template-columns: minmax(0, 1fr) 56px; gap: 4px 12px; align-items: center; font-size: 15px; }
   .bar .label { grid-column: 1 / -1; }
   .bar .track { height: 10px; border-radius: 10px; background: var(--mist); overflow: hidden; }
-  .bar .fill { height: 100%; border-radius: 10px; background: var(--slate); width: 0; transition: width 1s var(--ease); }
+  .bar .fill { height: 100%; border-radius: 10px; background: var(--slate); width: 0; transition: width 1.1s var(--ease); }
+  .bar:nth-child(2) .fill { transition-delay: .1s; } .bar:nth-child(3) .fill { transition-delay: .2s; } .bar:nth-child(4) .fill { transition-delay: .3s; }
   .bar.best .fill { background: var(--accent); }
   .bar .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--slate); }
   .bar.best .val { color: var(--ink); font-weight: 600; }
   .on .bar .fill { width: var(--w); }
 
-  /* Autres dépôts : liste compacte */
   .repos-title { font-size: 20px; font-weight: 600; letter-spacing: -.01em; margin: 72px 0 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
   .repos-title a { font-size: 16px; font-weight: 400; }
   .repos { list-style: none; margin: 0; padding: 0; }
@@ -188,6 +235,7 @@
   .skills h3 { font-size: 16px; font-weight: 600; margin-bottom: 14px; }
   .skills ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .skills li { font-size: 15px; padding: 5px 13px; border-radius: 999px; border: 1px solid var(--mist); background: var(--surface); }
+  .skills .ai li { border-color: color-mix(in srgb, var(--accent) 40%, var(--mist)); }
   .langs { display: flex; flex-wrap: wrap; gap: 8px 40px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--mist); }
   .langs span { color: var(--slate); }
   .langs strong { color: var(--ink); font-weight: 500; }
@@ -200,13 +248,15 @@
     display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px 0 18px; border-radius: 999px;
     border: 1px solid var(--mist); color: var(--ink); font-weight: 500; font-size: 16px; transition: border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);
   }
-  .link-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .link-btn:hover { text-decoration: none; }
+  .link-btn.github:hover { border-color: var(--ink); color: var(--ink); }
+  .link-btn.linkedin:hover { border-color: #0A66C2; color: #0A66C2; }
   .link-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .link-btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
+  @media (prefers-color-scheme: dark) { .link-btn.linkedin:hover { border-color: #4BA3F5; color: #4BA3F5; } }
   .mail-text { color: var(--slate); font-size: 15px; margin-top: 16px; }
   footer { padding: 32px 0 48px; color: var(--slate); font-size: 14px; border-top: 1px solid var(--mist); }
 
-  /* Révélation des projets (seule animation au défilement) */
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
   .reveal.on { opacity: 1; transform: none; }
 
@@ -260,11 +310,14 @@
   .disclaimer { padding: 0 16px 14px; color: var(--slate); font-size: 12px; text-align: center; }
 
   /* ---------- Responsive ---------- */
-  @media (max-width: 900px) {
+  @media (max-width: 1000px) {
     nav.top ul { display: none; }
-    .sec-title, .sec-body, .hero .inner { grid-column: 1 / -1; }
+    .hero .inner, .brain, .sec-title, .sec-body { grid-column: 1 / -1; }
+    .brain { min-height: 340px; margin-top: 24px; }
+    .brain canvas { inset: -10px calc(-1 * var(--gut)); width: calc(100% + 2 * var(--gut)); height: calc(100% + 20px); }
+    .brain .caption { bottom: -20px; }
     .sec-title { margin-bottom: 32px; }
-    .feature .txt, .feature .vis, .feature.flip .txt, .feature.flip .vis { grid-column: 1 / -1; grid-row: auto; }
+    .feature .txt, .feature .vis, .feature.flip .txt, .feature.flip .vis, .feature.wide .txt, .feature.wide .vis { grid-column: 1 / -1; grid-row: auto; }
     .skills { grid-template-columns: minmax(0, 1fr); }
     .repos a { grid-template-columns: minmax(0, 1fr) 20px; }
     .repos a > :not(svg) { grid-column: 1; }
@@ -278,13 +331,14 @@
     .askbar .lbl { display: none; }
     .askbar .ic { display: block; }
     .facts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .shot .grafana { display: none; }
     .fab { right: 16px; bottom: 16px; }
     .panel { inset: 0; width: 100vw; border-radius: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
-    .seq, .reveal, .hero h1 .line span { opacity: 1 !important; transform: none !important; }
+    .seq, .reveal, .hero h1 .line span, .brain canvas { opacity: 1 !important; transform: none !important; }
   }
 </style>
 </head>
@@ -329,7 +383,12 @@
         <div class="suggest seq late" id="suggest"></div>
         <div class="socials seq late" data-socials></div>
       </div>
+      <div class="brain" id="brain">
+        <canvas id="graph" role="img" aria-label="Carte des expériences, projets et compétences de Bilal, reliés entre eux. Les éléments liés à votre question s'allument."></canvas>
+        <p class="caption">Ce que sait l'assistant. Survolez un point, ou posez une question pour voir ce qu'il consulte.</p>
+      </div>
     </div>
+    <div class="tip" id="tip" aria-hidden="true"></div>
   </header>
 
   <section class="band" id="profil">
@@ -345,13 +404,13 @@
   <section class="band" id="parcours">
     <div class="wrap grid">
       <h2 class="sec-title">Parcours</h2>
-      <div class="sec-body"><ol class="timeline" id="experience"></ol></div>
+      <div class="sec-body"><ol class="timeline" id="experience"><span class="fill-line" aria-hidden="true"></span></ol></div>
     </div>
   </section>
 
   <section class="band" id="projets">
     <div class="wrap">
-      <div class="grid"><h2 class="sec-title">Projets</h2><p class="sec-body sec-lede">Deux projets complets, de la donnée au déploiement. Le reste de mon travail est public sur GitHub.</p></div>
+      <div class="grid projects-head"><h2 class="sec-title">Projets</h2><p class="sec-body sec-lede">Trois projets complets, de la donnée au déploiement. Le reste de mon travail est public sur GitHub.</p></div>
       <div id="features"></div>
       <h3 class="repos-title">Autres dépôts <a id="ghAll" href="https://github.com/Corrosifu" target="_blank" rel="noopener">Profil GitHub</a></h3>
       <ul class="repos" id="repos"></ul>
@@ -371,7 +430,7 @@
   <section class="band" id="formation">
     <div class="wrap grid">
       <h2 class="sec-title">Formation</h2>
-      <div class="sec-body"><ol class="timeline" id="education"></ol></div>
+      <div class="sec-body"><ol class="timeline" id="education"><span class="fill-line" aria-hidden="true"></span></ol></div>
     </div>
   </section>
 
@@ -405,43 +464,240 @@
 <script>
 {
   const API_URL = "https://cv-assistant.cv-ia.workers.dev";
-  const SUGGESTIONS = ["Quelle est son expérience en RAG ?", "Que fait-il chez Sanofi ?", "Quels outils de MLOps utilise-t-il ?"];
+  const SUGGESTIONS = ["Quelle est son expérience en RAG ?", "Que fait-il chez Sanofi ?", "Parle-moi du projet Market"];
   const LANG_FR = { "Jupyter Notebook": "Notebook Jupyter" };
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const $ = id => document.getElementById(id);
   const icon = id => `<svg class="i" aria-hidden="true"><use href="#ic-${id}"/></svg>`;
   const pretty = n => n.replace(/[_-]+/g, " ").replace(/^./, c => c.toUpperCase());
+  const fmt = (v, dec) => v.toLocaleString("fr-FR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
-  // Visuels des projets phares, tirés des README des dépôts
+  // ---------- Projets phares : contenu tiré des dépôts ----------
   const FEATURES = [
     {
-      match: "RAG", repo: "RAG_Fact_Checking",
-      visual: `<figure class="vis" style="margin:0">
-        <ol class="flow">
-          ${[["Corpus arXiv", "Articles découpés en passages"],
-             ["Recherche hybride", "Embeddings MiniLM + FAISS et BM25, fusionnés par RRF"],
-             ["Génération", "Réponse rédigée avec les sources citées"],
-             ["Vérification NLI", "Chaque phrase est confrontée aux sources : confirmée ou à vérifier"]]
-            .map(([t, d], i) => `<li><b>${i + 1}</b><div><strong>${t}</strong><span>${d}</span></div></li>`).join("")}
-        </ol>
-        <figcaption>Le pipeline du dépôt, conçu pour tourner sur CPU, sans GPU.</figcaption>
+      match: "market", repo: "market", wide: true,
+      nums: [[7, 0, "microservices derrière la passerelle"], [3, 0, "brokers Kafka en cluster"], [16136, 0, "commandes dans le jeu de démo"]],
+      visual: `<figure class="vis shot">
+        <div class="frame-bar"><i></i><i></i><i></i><span>phileas, la boutique de Market</span></div>
+        <div class="inset">
+          <img src="assets/market-boutique.webp" width="1200" height="750" loading="lazy" alt="Page d'accueil de la boutique phileas : catalogue par catégories et produits.">
+          <img class="grafana" src="assets/market-grafana.webp" width="1200" height="496" loading="lazy" alt="Tableau de bord Grafana : commandes par état, compensations de la Saga et trafic de la passerelle.">
+        </div>
+        <div class="arch"><ol id="arch">${["Interface React", "Passerelle NGINX", "7 services", "Kafka", "Spark Streaming", "Lakehouse Delta"].map(s => `<li><span>${s}</span></li>`).join("")}</ol></div>
+        <figcaption>Captures du dépôt : la boutique et la supervision Grafana. En dessous, le trajet d'une commande dans l'architecture.</figcaption>
+      </figure>`,
+    },
+    {
+      match: "rag", repo: "RAG_Fact_Checking",
+      nums: [[10, 0, "articles arXiv dans la démo"], [0, 0, "GPU nécessaire"]],
+      visual: `<figure class="vis">
+        <div class="flow-svg">
+          <svg class="trace" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true"><line x1="1" y1="0" x2="1" y2="100" pathLength="1"/></svg>
+          <ol class="flow">
+            ${[["Corpus arXiv", "Articles découpés en passages"],
+               ["Recherche hybride", "Embeddings MiniLM + FAISS et BM25, fusionnés par RRF"],
+               ["Génération", "Réponse rédigée avec les sources citées"],
+               ["Vérification NLI", "Chaque phrase est confrontée aux sources : confirmée ou à vérifier"]]
+              .map(([t, d], i) => `<li><b>${i + 1}</b><div><strong>${t}</strong><span>${d}</span></div></li>`).join("")}
+          </ol>
+        </div>
+        <figcaption>Le pipeline du dépôt, conçu pour tourner sur CPU.</figcaption>
       </figure>`,
     },
     {
       match: "spam", repo: "Spam_Detection",
-      visual: `<figure class="vis" style="margin:0">
+      nums: [[0.996, 3, "F1-score de DistilBERT fine-tuné"], [4000, 0, "e-mails CEAS-08 évalués"]],
+      visual: `<figure class="vis">
         <div class="bars">
           ${[["Heuristiques de fréquence", .72], ["Naive Bayes (TF-IDF)", .93], ["ML classique (régression logistique, XGBoost…)", .99], ["DistilBERT fine-tuné", .996]]
-            .map(([t, v], i, a) => `<div class="bar${i === a.length - 1 ? " best" : ""}"><span class="label">${t}</span><div class="track"><div class="fill" style="--w:${v * 100}%"></div></div><span class="val">${v.toFixed(i === a.length - 1 ? 3 : 2).replace(".", ",")}</span></div>`).join("")}
+            .map(([t, v], i, a) => `<div class="bar${i === a.length - 1 ? " best" : ""}"><span class="label">${t}</span><div class="track"><div class="fill" style="--w:${v * 100}%"></div></div><span class="val">${fmt(v, i === a.length - 1 ? 3 : 2)}</span></div>`).join("")}
         </div>
-        <figcaption>Meilleur F1-score par famille de modèles, échantillon CEAS-08 de 4 000 e-mails.</figcaption>
+        <figcaption>Meilleur F1-score par famille de modèles, sur le même échantillon.</figcaption>
       </figure>`,
     },
   ];
 
+  // ---------- Graphe de connaissances (nœuds réels du CV) ----------
+  const G = {
+    hubs: [
+      { id: "sanofi", label: "Sanofi", kind: "exp", href: "#parcours", keys: ["sanofi", "maladie", "patient", "audience", "marketing", "dashboard", "tableau", "alternance"] },
+      { id: "iazial", label: "IAZIAL", kind: "exp", href: "#parcours", keys: ["iazial", "association", "consultant", "recrutement", "scraping", "automatisation"] },
+      { id: "jlc", label: "Jaeger-LeCoultre", kind: "exp", href: "#parcours", keys: ["jaeger", "lecoultre", "horlogerie", "prévision", "ventes", "wmape", "stock", "suisse"] },
+      { id: "sorbonne", label: "Sorbonne Université", kind: "exp", href: "#parcours", keys: ["sorbonne", "recherche", "reinforcement", "renforcement", "parking", "master"] },
+      { id: "market", label: "Market", kind: "proj", href: "#projets", keys: ["market", "marketplace", "microservice", "phileas", "lakehouse", "streaming", "saga"] },
+      { id: "rag", label: "RAG Fact-Checking", kind: "proj", href: "#projets", keys: ["rag", "fact", "arxiv", "vérification", "retrieval"] },
+      { id: "spam", label: "Détection de spam", kind: "proj", href: "#projets", keys: ["spam", "distilbert", "classification"] },
+    ],
+    skills: {
+      "LLM": ["iazial", "rag"], "Prompt engineering": ["iazial"], "RAG": ["rag"], "FAISS": ["rag"], "BM25": ["rag"],
+      "FastAPI": ["rag"], "Docker": ["rag", "market"], "Azure": ["rag"], "Streamlit": ["rag"], "NLI": ["rag"],
+      "DistilBERT": ["spam"], "Transformers": ["spam", "rag"], "Scikit-learn": ["spam"],
+      "XGBoost": ["spam", "jlc"], "LSTM": ["jlc"], "Random Forest": ["jlc"], "BigQuery": ["jlc"], "GCP": ["jlc"],
+      "Gradient boosting": ["sanofi"], "Tableaux de bord": ["sanofi"], "SQL": ["jlc", "sanofi", "market"], "Python": ["sanofi", "iazial", "market"],
+      "Kafka": ["market"], "Spark": ["market"], "PostgreSQL": ["market"], "Grafana": ["market"],
+      "API": ["iazial"], "Reinforcement learning": ["sorbonne"], "DQN": ["sorbonne"],
+      "Claude Code": ["market"],
+    },
+  };
+
+  function graph(canvas) {
+    const ctx = canvas.getContext("2d");
+    const tip = $("tip");
+    let W = 0, H = 0, dpr = 1, raf = 0, visible = true;
+    let colors = {};
+    const nodes = [], edges = [], pulses = [];
+    const byId = {};
+    let hover = null;
+    const rand = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
+
+    const core = { id: "core", label: "Assistant", kind: "core", r: 9, ax: .5, ay: .5 };
+    nodes.push(core); byId.core = core;
+    G.hubs.forEach((h, i) => {
+      const a = (i / G.hubs.length) * Math.PI * 2 - Math.PI / 2;
+      const n = { ...h, r: 6, ax: .5 + Math.cos(a) * .27, ay: .5 + Math.sin(a) * .3, angle: a };
+      nodes.push(n); byId[n.id] = n;
+      edges.push([n, core]);
+    });
+    Object.entries(G.skills).forEach(([label, parents], i) => {
+      const ps = parents.map(p => byId[p]);
+      const a = Math.atan2(ps.reduce((s, p) => s + Math.sin(p.angle), 0), ps.reduce((s, p) => s + Math.cos(p.angle), 0)) + (rand() - .5) * .9;
+      const rad = .41 + rand() * .07;
+      const n = { id: "s" + i, label, kind: "skill", r: 3, href: "#competences", keys: [label.toLowerCase()], ax: Math.min(1, Math.max(0, .5 + Math.cos(a) * rad)), ay: Math.min(1, Math.max(0, .5 + Math.sin(a) * rad * 1.05)) };
+      nodes.push(n);
+      ps.forEach(p => edges.push([n, p]));
+    });
+    nodes.forEach(n => { n.ph = rand() * Math.PI * 2; n.lit = 0; n.target = 0; n.grow = 0; });
+
+    function readColors() {
+      const cs = getComputedStyle(document.documentElement);
+      colors = { ink: cs.getPropertyValue("--ink").trim(), slate: cs.getPropertyValue("--slate").trim(), accent: cs.getPropertyValue("--accent").trim() };
+    }
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      dpr = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw(performance.now());
+    }
+    function pos(n, t) {
+      const drift = reduceMotion ? 0 : 1;
+      const k = n.kind === "skill" ? 9 : n.kind === "core" ? 3 : 6;
+      // marges pour que les libellés restent dans le cadre
+      const px = Math.min(120, W * (W < 600 ? .31 : .2)), py = 28;
+      return [px + n.ax * (W - 2 * px) + Math.sin(t / 3200 + n.ph) * k * drift, py + n.ay * (H - 2 * py) + Math.cos(t / 4100 + n.ph * 1.3) * k * drift];
+    }
+    function alpha(hex, a) {
+      const m = hex.replace("#", "");
+      const v = m.length === 3 ? m.split("").map(c => parseInt(c + c, 16)) : [0, 2, 4].map(i => parseInt(m.slice(i, i + 2), 16));
+      return `rgba(${v[0]},${v[1]},${v[2]},${a})`;
+    }
+    function draw(t) {
+      if (!W) return;
+      ctx.clearRect(0, 0, W, H);
+      nodes.forEach(n => { [n.x, n.y] = pos(n, t); n.lit += (n.target - n.lit) * (reduceMotion ? 1 : .08); n.grow += ((n === hover ? 1 : 0) - n.grow) * (reduceMotion ? 1 : .2); });
+      for (const [a, b] of edges) {
+        const l = Math.min(a.lit, b.lit);
+        ctx.strokeStyle = l > .05 ? alpha(colors.accent, .2 + l * .5) : alpha(colors.slate, a === hover || b === hover ? .5 : .18);
+        ctx.lineWidth = l > .05 ? 1.4 : 1;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      // impulsions le long des arêtes, vers l'assistant
+      for (let i = pulses.length - 1; i >= 0; i--) {
+        const p = pulses[i];
+        const k = Math.min(1, Math.max(0, (t - p.start) / 650));
+        if (k >= 1) { pulses.splice(i, 1); continue; }
+        if (k <= 0) continue;
+        const x = p.from.x + (p.to.x - p.from.x) * k, y = p.from.y + (p.to.y - p.from.y) * k;
+        ctx.fillStyle = alpha(colors.accent, .25); ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fill();
+        ctx.fillStyle = colors.accent; ctx.beginPath(); ctx.arc(x, y, 3, 0, 7); ctx.fill();
+      }
+      ctx.textBaseline = "middle";
+      for (const n of nodes) {
+        const r = n.r + n.grow * 3 + n.lit * 1.5;
+        if (n.lit > .05) { ctx.fillStyle = alpha(colors.accent, .15 * n.lit); ctx.beginPath(); ctx.arc(n.x, n.y, r + 7, 0, 7); ctx.fill(); }
+        ctx.fillStyle = n.lit > .3 || n.kind === "core" ? colors.accent : n.kind === "skill" ? colors.slate : colors.ink;
+        ctx.globalAlpha = n.kind === "skill" && n.lit < .3 && n !== hover ? .55 : 1;
+        ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 7); ctx.fill();
+        ctx.globalAlpha = 1;
+        if ((n.kind !== "skill" || n.lit > .3) && n !== hover) {
+          ctx.font = `${n.kind === "skill" ? 400 : 500} ${n.kind === "skill" ? 12 : 13}px Geist, -apple-system, Segoe UI, sans-serif`;
+          ctx.fillStyle = n.lit > .3 ? colors.accent : n.kind === "skill" ? colors.slate : colors.ink;
+          const right = n.x > W / 2;
+          ctx.textAlign = n.kind === "core" ? "center" : right ? "left" : "right";
+          ctx.fillText(n.label, n.kind === "core" ? n.x : n.x + (right ? r + 7 : -r - 7), n.kind === "core" ? n.y + 20 : n.y);
+        }
+      }
+    }
+    function loop(t) {
+      draw(t);
+      const settling = pulses.length || nodes.some(n => Math.abs(n.target - n.lit) > .01 || (n.grow > .01 && n !== hover));
+      raf = visible && (!reduceMotion || settling) ? requestAnimationFrame(loop) : 0;
+    }
+    function kick() { if (!raf && visible) raf = requestAnimationFrame(loop); }
+
+    function pick(e) {
+      const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      let best = null, bd = 18;
+      for (const n of nodes) { const d = Math.hypot(n.x - x, n.y - y); if (d < bd) { bd = d; best = n; } }
+      return best;
+    }
+    canvas.addEventListener("pointermove", e => {
+      const n = pick(e);
+      if (n !== hover) { hover = n; kick(); }
+      canvas.style.cursor = n ? "pointer" : "default";
+      if (n) {
+        tip.textContent = n.kind === "core" ? "L'assistant du CV" : n.kind === "skill" ? n.label : `${n.label} (${n.kind === "exp" ? "expérience" : "projet"})`;
+        tip.style.left = e.clientX + 14 + "px"; tip.style.top = e.clientY - 34 + "px"; tip.classList.add("on");
+      } else tip.classList.remove("on");
+    });
+    canvas.addEventListener("pointerleave", () => { hover = null; tip.classList.remove("on"); kick(); });
+    canvas.addEventListener("click", e => {
+      const n = pick(e);
+      if (n?.kind === "core") return openChat();
+      if (n?.href) document.querySelector(n.href)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    });
+
+    // Une question allume les nœuds pertinents et envoie des impulsions vers l'assistant
+    function query(q) {
+      const text = q.toLowerCase();
+      const words = text.split(/[^a-zà-ÿ0-9-]+/).filter(w => w.length > 3);
+      nodes.forEach(n => n.target = 0);
+      let hits = nodes.filter(n => n.keys && n.keys.some(k => text.includes(k) || words.some(w => k.startsWith(w))));
+      if (!hits.length) hits = nodes.filter(n => n.kind === "exp" || n.kind === "proj");
+      const now = performance.now(), hubs = new Set();
+      hits.forEach(n => {
+        n.target = 1;
+        if (n.kind === "skill") edges.filter(([a]) => a === n).forEach(([, p]) => { hubs.add(p); pulses.push({ from: n, to: p, start: now }); });
+        else if (n.kind !== "core") {
+          hubs.add(n);
+          edges.filter(([a, b]) => b === n && a.kind === "skill").forEach(([s]) => { s.target = .7; pulses.push({ from: s, to: n, start: now }); });
+        }
+      });
+      hubs.forEach(h => { h.target = 1; pulses.push({ from: h, to: core, start: now + 450 }); });
+      core.target = 1;
+      kick();
+      clearTimeout(query.t);
+      query.t = setTimeout(() => { nodes.forEach(n => n.target = 0); kick(); }, 6000);
+    }
+
+    // Pause hors écran ou onglet caché
+    let onScreen = true;
+    const update = () => { visible = onScreen && !document.hidden; kick(); };
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; update(); }).observe(canvas);
+    document.addEventListener("visibilitychange", update);
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); kick(); });
+    new ResizeObserver(resize).observe(canvas);
+    readColors();
+    if (document.fonts) document.fonts.ready.then(() => draw(performance.now()));
+    return { query };
+  }
+  const brain = graph($("graph"));
+
+  // ---------- Contenu ----------
   $("suggest").innerHTML = SUGGESTIONS.map(s => `<button type="button" class="pill">${esc(s)}</button>`).join("");
-  $("suggest").addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
+  $("suggest").addEventListener("click", e => { const b = e.target.closest("button"); if (b) heroAsk(b.textContent); });
 
   async function loadCv() {
     const [cv, repos] = await Promise.all([
@@ -467,9 +723,9 @@
     ].filter(Boolean);
     const ext = l => l.href.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
     document.querySelectorAll("[data-socials]").forEach(el => el.innerHTML = links.map(l =>
-      `<a class="social" href="${esc(l.href)}"${ext(l)} aria-label="${l.label}" title="${l.label}">${icon(l.ic)}</a>`).join(""));
+      `<a class="social ${l.ic}" href="${esc(l.href)}"${ext(l)} aria-label="${l.label}" title="${l.label}">${icon(l.ic)}</a>`).join(""));
     $("contactLinks").innerHTML = [...links].sort((a, b) => (b.ic === "mail") - (a.ic === "mail")).map(l =>
-      `<a class="link-btn${l.ic === "mail" ? " primary" : ""}" href="${esc(l.href)}"${ext(l)}>${icon(l.ic)}${l.ic === "mail" ? "Écrire un e-mail" : l.label}</a>`).join("");
+      `<a class="link-btn ${l.ic}${l.ic === "mail" ? " primary" : ""}" href="${esc(l.href)}"${ext(l)}>${icon(l.ic)}${l.ic === "mail" ? "Écrire un e-mail" : l.label}</a>`).join("");
     if (c.email) $("mailText").textContent = c.email;
     if (c.github) $("ghAll").href = c.github;
 
@@ -480,23 +736,25 @@
         <div class="org">${esc(e.company || e.school)}</div>
         ${(e.highlights || []).length ? `<ul>${e.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
       </li>`).join("");
-    $("experience").innerHTML = tl(cv.experience || []);
-    $("education").innerHTML = tl(cv.education || []);
+    $("experience").insertAdjacentHTML("beforeend", tl(cv.experience || []));
+    $("education").insertAdjacentHTML("beforeend", tl(cv.education || []));
 
     const used = new Set();
     $("features").innerHTML = (cv.projects || []).map((p, i) => {
-      const f = FEATURES.find(f => (p.name + p.description).toLowerCase().includes(f.match.toLowerCase())) || {};
+      const f = FEATURES.find(f => (p.name + " " + p.description).toLowerCase().includes(f.match)) || {};
       const repo = repos.find(r => r.name === f.repo);
       if (repo) used.add(repo.name);
       const m = p.description.match(/^(.*)\(([^()]*)\)\s*$/);
       const text = m ? m[1].trim() : p.description;
       const parts = m ? m[2].split(",").map(s => s.trim()) : [];
       const year = parts.find(s => /^\d{4}$/.test(s));
-      return `<article class="feature reveal${i % 2 ? " flip" : ""}">
+      const [title] = p.name.split(" : ");
+      return `<article class="feature reveal${f.wide ? " wide" : i % 2 ? " flip" : ""}">
         <div class="txt">
-          <div class="meta">${esc(["Projet personnel", year].filter(Boolean).join(", "))}</div>
-          <h3>${esc(p.name)}</h3>
+          <div class="meta">${esc(["Projet", year].filter(Boolean).join(", "))}</div>
+          <h3>${esc(title)}</h3>
           <p>${esc(text)}</p>
+          ${f.nums ? `<div class="nums">${f.nums.map(([v, d, l]) => `<div><b data-count="${v}" data-dec="${d}">${fmt(v, d)}</b><span>${esc(l)}</span></div>`).join("")}</div>` : ""}
           <div class="stack">${parts.filter(s => s !== year).map(s => `<span class="tag">${esc(s)}</span>`).join("")}</div>
           ${repo ? `<a class="code" href="${esc(repo.url)}" target="_blank" rel="noopener">${icon("github")}Voir le code sur GitHub</a>` : ""}
         </div>
@@ -513,28 +771,64 @@
       </a></li>`).join("");
 
     const groups = typeof cv.skills?.[0] === "string" ? [{ group: "Compétences", items: cv.skills }] : (cv.skills || []);
-    $("skills").innerHTML = groups.map(g => `<div><h3>${esc(g.group)}</h3><ul>${g.items.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>`).join("");
+    $("skills").innerHTML = groups.map(g => `<div${/assist/i.test(g.group) ? ' class="ai"' : ""}><h3>${esc(g.group)}</h3><ul>${g.items.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>`).join("");
     $("languages").innerHTML = (cv.languages || []).map(l => {
       const m = l.match(/^(.*?)\s*\((.*)\)$/);
       return `<span><strong>${esc(m ? m[1] : l)}</strong>${m ? " " + esc(m[2]) : ""}</span>`;
     }).join("");
 
+    // Révélation des projets : chiffres qui comptent, schémas qui se dessinent, flux Market
     const reveal = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("on"); reveal.unobserve(e.target); }
+      if (!e.isIntersecting) return;
+      e.target.classList.add("on");
+      reveal.unobserve(e.target);
+      countUp(e.target);
+      if (e.target.querySelector("#arch")) runArch();
     }), { threshold: .25 });
     document.querySelectorAll(".reveal").forEach(el => reveal.observe(el));
+    onScroll();
   }
 
-  // Navigation et bouton flottant
-  const nav = $("nav"), fab = $("fab"), heroAsk = $("askForm"), navLinks = [...nav.querySelectorAll("ul a")];
+  function countUp(root) {
+    if (reduceMotion) return;
+    root.querySelectorAll("[data-count]").forEach(el => {
+      const target = +el.dataset.count, dec = +el.dataset.dec, start = performance.now();
+      const step = t => {
+        const p = Math.min(1, (t - start) / 1300);
+        el.textContent = fmt(target * (1 - (1 - p) ** 3), dec);
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  // Trajet d'une commande dans l'architecture Market, étape par étape
+  function runArch() {
+    const items = [...$("arch").children];
+    if (reduceMotion) { items.forEach(li => li.firstElementChild.classList.add("hot")); return; }
+    items.forEach((li, i) => setTimeout(() => {
+      if (i) li.classList.add("hot-link");
+      setTimeout(() => li.firstElementChild.classList.add("hot"), i ? 450 : 0);
+    }, i * 550));
+  }
+
+  // ---------- Défilement : nav, bouton flottant, frises ----------
+  const nav = $("nav"), fab = $("fab"), heroForm = $("askForm"), navLinks = [...nav.querySelectorAll("ul a")];
   function onScroll() {
     nav.classList.toggle("lift", scrollY > 8);
-    fab.classList.toggle("shown", heroAsk.getBoundingClientRect().bottom < 0);
+    fab.classList.toggle("shown", heroForm.getBoundingClientRect().bottom < 0);
     let cur = "";
     document.querySelectorAll("section[id]").forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = s.id; });
     navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+    document.querySelectorAll(".timeline").forEach(tl => {
+      const r = tl.getBoundingClientRect(), mark = innerHeight * .6;
+      const p = reduceMotion ? 1 : Math.max(0, Math.min(1, (mark - r.top) / Math.max(1, r.height - 20)));
+      tl.querySelector(".fill-line").style.height = `${p * Math.max(0, r.height - 20)}px`;
+      tl.querySelectorAll(":scope > li").forEach(li => li.classList.toggle("passed", reduceMotion || li.getBoundingClientRect().top + 12 < mark));
+    });
   }
   addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
+  addEventListener("resize", onScroll);
 
   // ---------- Assistant ----------
   const log = $("log"), input = $("question"), send = $("send");
@@ -552,16 +846,23 @@
     fab.setAttribute("aria-expanded", "false");
     lastFocus?.focus?.({ preventScroll: true });
   }
+  // Depuis le héros : le graphe montre d'abord ce qu'il consulte, puis la réponse s'ouvre
+  function heroAsk(q) {
+    brain.query(q);
+    setTimeout(() => ask(q), reduceMotion ? 0 : 900);
+  }
   fab.addEventListener("click", openChat);
   $("closeChat").addEventListener("click", closeChat);
   $("scrim").addEventListener("click", closeChat);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("chat-open")) closeChat(); });
-  heroAsk.addEventListener("submit", e => {
+  heroForm.addEventListener("submit", e => {
     e.preventDefault();
     const q = $("askInput").value.trim();
     $("askInput").value = "";
-    q ? ask(q) : openChat();
+    q ? heroAsk(q) : openChat();
   });
+  let typingTimer;
+  $("askInput").addEventListener("input", e => { clearTimeout(typingTimer); const v = e.target.value.trim(); if (v.length > 3) typingTimer = setTimeout(() => brain.query(v), 350); });
   $("form").addEventListener("submit", e => { e.preventDefault(); const q = input.value.trim(); if (q) ask(q); });
 
   // Markdown minimal et sûr : tout est échappé avant la mise en forme.
