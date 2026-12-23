@@ -53,7 +53,8 @@
     --section: clamp(64px, 7vw, 104px);
   }
   * { box-sizing: border-box; min-width: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; scrollbar-width: thin; scrollbar-color: var(--border) transparent; background: var(--bg); }
+  html.ready { scroll-behavior: smooth; }
+  html { scroll-padding-top: 76px; scrollbar-width: thin; scrollbar-color: var(--border) transparent; background: var(--bg); }
   ::selection { background: var(--research); color: var(--bg); }
   body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; caret-color: var(--primary); }
   a { color: var(--primary-hover); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--primary) 50%, transparent); transition: color .2s var(--ease), text-decoration-color .2s var(--ease); }
@@ -382,7 +383,7 @@
     .facts-line b { font-size: 24px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+    html.ready { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; }
     .hero h1 .line, .suggest, .hero .socials, .msg { animation: fade .2s linear both !important; }
     .panel, body.chat-open .panel { transform: none !important; opacity: 0; transition: opacity .2s linear, visibility 0s linear .2s !important; }
@@ -1239,7 +1240,13 @@
   }
 
   onScroll();
-  loadCv().catch(() => { $("summary").textContent = "Impossible de charger le CV."; });
+  // Lien direct vers une section : le contenu arrive après le premier défilement, on se recale une fois
+  let moved = false;
+  for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(type, () => moved = true, { once: true, passive: true });
+  loadCv().then(() => document.fonts?.ready).then(() => {
+    if (location.hash && !moved) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    requestAnimationFrame(() => document.documentElement.classList.add("ready"));
+  }).catch(() => { $("summary").textContent = "Impossible de charger le CV."; });
 }
 </script>
 </body>
