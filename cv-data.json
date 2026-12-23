@@ -69,7 +69,7 @@
   ],
   "skills": [
     {
-      "group": "LLM et IA générative",
+      "group": "IA générative et LLM",
       "items": [
         "LLM (GPT, Mistral, Llama, Qwen)",
         "Transformers",
@@ -125,7 +125,7 @@
       ]
     },
     {
-      "group": "Données",
+      "group": "Data engineering",
       "items": [
         "Python",
         "SQL",
@@ -171,6 +171,10 @@
     {
       "name": "Détection de spam",
       "description": "Benchmark de modèles de classification de spam, du machine learning classique à DistilBERT. F1-score de 0,996 après fine-tuning de DistilBERT, sur un échantillon de 4 000 e-mails CEAS-08. (Python, Scikit-learn, DistilBERT, 2025)"
+    },
+    {
+      "name": "Projet MLA : exemples adverses",
+      "description": "Reproduction de l'article « Explaining and Harnessing Adversarial Examples » (Goodfellow et al., ICLR 2015) sur MNIST. L'attaque FGSM fait passer l'erreur d'un réseau maxout à 91,9 % (article : 89,4 %). L'entraînement adverse la ramène à 10,8 % (article : 17,9 %), mais une attaque PGD en 20 étapes la remonte à 98,2 % : cette robustesse est trompeuse. Le gain sur les images normales annoncé par l'article n'est pas retrouvé. Une seule graine, hyperparamètres non optimisés. (Python, TensorFlow, 2025)"
     }
   ],
   "languages": [
@@ -179,7 +183,13 @@
     "Espagnol (B2)"
   ],
   "interests": [
-    "Curieux du monde scientifique et des phénomènes complexes.",
-    "Passionné par les cétacés, avec un intérêt particulier pour les orques."
+    {
+      "title": "Curiosité scientifique",
+      "text": "Passionné par les sciences et la compréhension des phénomènes complexes, de l'infiniment petit aux grandes structures de l'Univers."
+    },
+    {
+      "title": "Une fascination pour les orques",
+      "text": "Passionné par les cétacés, avec un intérêt particulier pour les orques, leur intelligence, leur communication et leurs comportements sociaux."
+    }
   ]
 }

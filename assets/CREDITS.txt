@@ -1,0 +1,15 @@
+Photos de la section « À propos »
+
+nebuleuse-orion.webp
+  Source : https://commons.wikimedia.org/wiki/File:Orion_Nebula_-_Hubble_2006_mosaic.jpg
+  Crédit : NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team
+  Licence : domaine public, attribution non obligatoire
+  Modifications : recadrage, réduction, conversion en WebP
+
+orque.webp
+  Source : https://commons.wikimedia.org/wiki/File:SRKW_breaching.jpg
+  Crédit : NOAA Fisheries
+  Licence : domaine public, attribution non obligatoire
+  Modifications : recadrage, réduction, léger assombrissement, conversion en WebP
+
+Licences relevées sur Wikimedia Commons le 23 décembre 2026.

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bilal Bounadja - AI Engineer | CV interactif</title>
 <meta name="description" content="CV interactif de Bilal Bounadja, ingénieur en IA (IA générative, LLM, RAG), avec un assistant qui répond aux questions des recruteurs.">
-<meta name="theme-color" content="#080C17">
+<meta name="theme-color" content="#0B0F19">
 <link rel="canonical" href="https://corrosifu.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://corrosifu.github.io/">
@@ -17,6 +17,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cv-assistant.cv-ia.workers.dev; base-uri 'self'; form-action 'none'">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bilal Bounadja","jobTitle":"AI Engineer","url":"https://corrosifu.github.io/","email":"mailto:bilal.bndj@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Paris","addressCountry":"FR"},"worksFor":{"@type":"Organization","name":"Sanofi"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Sorbonne Université"},{"@type":"CollegeOrUniversity","name":"EFREI"}],"knowsAbout":["IA générative","LLM","RAG","Machine learning","MLOps"],"knowsLanguage":["fr","en","es"],"sameAs":["https://github.com/Corrosifu","https://www.linkedin.com/in/bilal-bounadja-data"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080C17'/%3E%3Cpath d='M50 5l2 7 7 2-7 2-2 7-2-7-7-2 7-2z' fill='%23608BFA'/%3E%3Ctext x='30' y='43' font-family='Space Grotesk,Segoe UI,sans-serif' font-size='26' font-weight='600' fill='%23F7F8FA' text-anchor='middle'%3EBB%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,7 +30,8 @@
   /* Stellar Intelligence */
   :root {
     color-scheme: dark;
-    --bg: #080c17;
+    --bg: #0b0f19;
+    --deep: #080c17;
     --surface: #101b30;
     --surface-2: #16243e;
     --primary: #608bfa;
@@ -38,7 +40,7 @@
     --experience: #a3dce3;
     --muted: #a4b3ce;
     --text: #f0f4ff;
-    --border: #263650;
+    --border: #293650;
     --control: #5d7196;           /* contour des champs : 3:1 sur le fond */
     --danger: #ff9d98;
     --shadow-panel: 0 24px 64px #02040bb3;
@@ -50,11 +52,15 @@
     --radius: 14px;
     --max: 1200px;
     --gut: clamp(20px, 5vw, 64px);
-    --section: clamp(64px, 7vw, 104px);
+    --section: clamp(56px, 5.4vw, 80px);
+    --h2: clamp(32px, 2.95vw, 44px);
+    --h3: clamp(24px, 2.3vw, 32px);
+    --metric: clamp(28px, 2.4vw, 36px);
+    --small: 15px;
   }
   * { box-sizing: border-box; min-width: 0; }
   html.ready { scroll-behavior: smooth; }
-  html { scroll-padding-top: 76px; scrollbar-width: thin; scrollbar-color: var(--border) transparent; background: var(--bg); }
+  html { scroll-padding-top: 80px; scrollbar-width: thin; scrollbar-color: var(--border) transparent; background: var(--bg); }
   ::selection { background: var(--research); color: var(--bg); }
   body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; caret-color: var(--primary); }
   a { color: var(--primary-hover); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--primary) 50%, transparent); transition: color .2s var(--ease), text-decoration-color .2s var(--ease); }
@@ -65,6 +71,7 @@
   .dot { color: var(--primary); }
   .wrap { max-width: calc(var(--max) + 2 * var(--gut)); margin: 0 auto; padding: 0 var(--gut); }
   .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .skip { position: absolute; left: -9999px; }
   .skip:focus { left: 16px; top: 12px; z-index: 70; background: var(--surface); padding: 8px 14px; border-radius: 8px; }
   .num { font-family: var(--mono); font-weight: 500; font-size: .96em; color: var(--experience); white-space: nowrap; }
@@ -79,32 +86,33 @@
 
   /* ---------- Navigation ---------- */
   nav.top { position: sticky; top: 0; z-index: 30; height: 64px; background: transparent; border-bottom: 1px solid var(--border); transition: background .3s var(--ease), border-color .3s var(--ease); }
-  nav.top.docked, nav.top.day { background: var(--bg); border-color: var(--border); }
+  nav.top.scrolled { background: #0b0f19e6; }
+  nav.top.docked, nav.top.day { background: #0b0f19fa; border-color: var(--border); }
   nav.top .wrap { height: 100%; display: flex; align-items: center; gap: 24px; }
-  nav.top:not(.docked) .dock { position: absolute; right: var(--gut); }
-  .brand { white-space: nowrap; font: 600 17px var(--title); letter-spacing: -.01em; color: var(--text); text-decoration: none; margin-right: auto; display: inline-flex; align-items: center; min-height: 44px; }
+  .brand { white-space: nowrap; font: 600 17px var(--title); letter-spacing: -.01em; color: var(--text); text-decoration: none; margin-right: 12px; display: inline-flex; align-items: center; min-height: 44px; }
   nav.top ul { position: relative; display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
   nav.top ul a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 14px; text-decoration: none; }
   nav.top ul a:hover, nav.top ul a.active { color: var(--text); }
   nav.top .ind { position: absolute; left: 0; width: 0; height: 2px; border-radius: 2px; background: var(--primary); opacity: 0; transition: transform .45s var(--ease), width .45s var(--ease), opacity .2s; pointer-events: none; }
   .menu-btn { display: none; height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: 500 15px var(--body); cursor: pointer; place-items: center; }
   .menu-btn:hover { background: var(--surface); }
-  .dock { position: relative; width: min(24vw, 300px); height: 44px; flex: none; visibility: hidden; }
+  .dock { position: relative; margin-left: auto; width: min(23vw, 300px); height: 44px; flex: none; visibility: hidden; }
   .dock .ask { position: absolute; right: 0; top: 0; width: 100%; height: 44px; padding: 3px 3px 3px 14px; border-radius: 10px; }
   .dock .ask input { font-size: 15px; min-height: 36px; }
   .dock .ask button { height: 36px; padding: 0 12px; font-size: 14px; border-radius: 7px; }
   nav.top.docked .dock { visibility: visible; }
 
   /* ---------- Héros : le ciel et la constellation ---------- */
-  .hero { position: relative; margin-top: -64px; padding: calc(64px + clamp(32px, 5vw, 72px)) 0 clamp(48px, 5vw, 80px); overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--border); background: radial-gradient(ellipse 46% 62% at 84% 46%, #15244a 0%, transparent 100%); }
+  .hero { position: relative; margin-top: -64px; padding: calc(64px + clamp(28px, 2.6vw, 44px)) 0 clamp(28px, 3vw, 48px); overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--border); background: radial-gradient(ellipse 46% 62% at 84% 46%, #15244a 0%, transparent 100%); }
   .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; touch-action: pan-y; }
+  .hero canvas.sky { pointer-events: none; }
   .hero .wrap { pointer-events: none; grid-template-rows: 1fr auto; }
   .hero .inner { grid-column: 1 / span 6; grid-row: 1 / 3; position: relative; z-index: 2; pointer-events: none; }
   .hero .inner > * { pointer-events: auto; }
-  .eyebrow { display: flex; align-items: baseline; gap: 10px; margin-bottom: 20px; font: 400 13px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--experience); }
+  .eyebrow { display: flex; align-items: baseline; gap: 10px; margin: clamp(0px, 3vh, 36px) 0 20px; font: 400 13px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--experience); }
   .eyebrow i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--experience); animation: beacon 3s ease-in-out infinite; }
   @keyframes beacon { 50% { box-shadow: 0 0 0 5px #a3dce326; } }
-  .hero h1 { font-weight: 600; font-size: clamp(56px, 7vw, 96px); line-height: .96; letter-spacing: -.055em; }
+  .hero h1 { font-weight: 600; font-size: clamp(60px, 6.7vw, 96px); line-height: .96; letter-spacing: -.055em; }
   .hero h1 .line { display: block; padding-bottom: .1em; animation: unmask .55s var(--ease) both; }
   .hero h1 .line + .line { margin-top: -.08em; animation-delay: .08s; }
   .hero .role { font-size: 20px; line-height: 1.6; color: var(--muted); max-width: 40ch; margin-top: 22px; }
@@ -112,8 +120,8 @@
   .proof { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
   .proof a, .link-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid var(--control); border-radius: 10px; color: var(--text); font-weight: 600; font-size: 15px; text-decoration: none; transition: border-color .2s var(--ease), background .2s var(--ease); }
   .proof a:hover, .link-btn:hover { border-color: var(--primary); background: var(--surface); }
-  .proof a:first-child, .link-btn.primary { background: var(--primary); border-color: var(--primary); color: var(--bg); }
-  .proof a:first-child:hover, .link-btn.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--bg); }
+  .proof a:first-child, .link-btn.primary { background: linear-gradient(100deg, var(--primary), var(--research)) border-box; border-color: transparent; color: var(--bg); }
+  .proof a:first-child:hover, .link-btn.primary:hover, .contact .link-btn.primary:hover { background: linear-gradient(100deg, var(--primary-hover), #b3a6ff) border-box; border-color: transparent; color: var(--bg); }
   .hero .ask { margin-top: 28px; max-width: 540px; }
   .suggest { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; max-width: 540px; animation: fade .4s var(--ease) .15s both; }
   .chip, .empty .chips-row button { font: 400 14px/1.4 var(--body); text-align: left; min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--muted); cursor: pointer; transition: border-color .2s var(--ease), color .2s var(--ease); }
@@ -121,17 +129,39 @@
   .chip:hover, .empty .chips-row button:hover { border-color: var(--research); color: var(--text); }
   .hero .socials { display: flex; gap: 24px; margin-top: 16px; animation: fade .4s var(--ease) .2s both; }
   .social { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); font-size: 15px; font-weight: 500; }
-  .topics { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .topics:focus-within { grid-column: 1 / -1; position: relative; width: auto; height: auto; clip-path: none; z-index: 3; display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; overflow: visible; }
-  .topics a { pointer-events: auto; color: var(--text); font-size: 15px; }
-  .brain { grid-column: 7 / -1; grid-row: 1; min-height: 540px; pointer-events: none; }
-  .hero .caption { position: relative; grid-column: 7 / -1; grid-row: 2; width: 100%; max-width: 440px; justify-self: center; margin-top: 12px; pointer-events: none; }
-  .card { min-height: 70px; padding: 12px 18px; border-left: 2px solid var(--primary); background: #101b3080; font-size: 15px; line-height: 1.5; }
-  .card strong { display: block; font-weight: 600; }
-  .card p { color: var(--muted); }
-  .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; list-style: none; margin: 14px 0 0; padding: 0; font-size: 14px; color: var(--text); }
-  .legend li { display: inline-flex; align-items: center; gap: 7px; }
-  .legend li::before { content: ""; width: 13px; height: 13px; background: var(--c); clip-path: var(--star); }
+  .brain { position: relative; grid-column: 7 / -1; grid-row: 1; height: clamp(400px, calc(100svh - 462px), 600px); pointer-events: none; }
+  .stars { position: absolute; inset: 0; z-index: 1; }
+  .stars button { position: absolute; width: 44px; height: 44px; margin: -22px; padding: 0; border: 0; border-radius: 50%; background: none; pointer-events: none; }
+  .hero .caption { position: relative; z-index: 2; grid-column: 7 / -1; grid-row: 2; width: 100%; max-width: 560px; justify-self: center; pointer-events: none; }
+  .hero .caption > * { pointer-events: auto; }
+  /* Légende et filtre : une forme par catégorie, en plus de la couleur */
+  .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .filters button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--text); font: 500 14px var(--body); cursor: pointer; transition: background .15s, border-color .15s; }
+  .filters button::before { content: ""; width: 14px; height: 14px; background: var(--c); clip-path: var(--star); }
+  .filters [data-cat="proj"] { --c: var(--primary); }
+  .filters [data-cat="research"] { --c: var(--research); }
+  .filters [data-cat="research"]::before { clip-path: polygon(50% 0, 62% 28%, 93% 25%, 75% 50%, 93% 75%, 62% 72%, 50% 100%, 38% 72%, 7% 75%, 25% 50%, 7% 25%, 38% 28%); }
+  .filters [data-cat="exp"] { --c: var(--experience); }
+  .filters [data-cat="exp"]::before { clip-path: polygon(50% 0, 82% 50%, 50% 100%, 18% 50%); }
+  .filters [data-cat="edu"] { --c: var(--text); }
+  .filters [data-cat="edu"]::before { clip-path: polygon(50% 0, 58% 30%, 85% 15%, 70% 42%, 100% 50%, 70% 58%, 85% 85%, 58% 70%, 50% 100%, 42% 70%, 15% 85%, 30% 58%, 0 50%, 30% 42%, 15% 15%, 42% 30%); }
+  .filters button:hover { background: var(--surface); }
+  .filters button[aria-pressed="true"] { background: var(--surface-2); border-color: var(--c); }
+  .filter-state { min-height: 22px; text-align: center; font-size: 14px; line-height: 22px; color: var(--muted); }
+  /* Fiche de l'étoile : hauteur réservée, rien ne saute à la sélection */
+  .fiche { position: relative; min-height: 274px; margin-top: 6px; padding: 14px 18px; border: 1px solid transparent; border-radius: var(--radius); font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .fiche.open { background: #101b30e6; border-color: var(--border); animation: fade .2s var(--ease); }
+  .fiche p, .fiche ul { margin: 0; } .fiche.intro { text-align: center; text-wrap: balance; }
+  .f-cat { font: 400 14px/1.5 var(--mono); color: var(--experience); }
+  .f-name { display: block; font: 600 20px/1.35 var(--title); color: var(--text); letter-spacing: -.01em; }
+  .f-num { display: flex; gap: 8px 24px; list-style: none; padding: 8px 0 6px; font-size: 14px; line-height: 1.35; }
+  .f-num li { flex: 1 1 0; max-width: 170px; }
+  .f-num b { display: block; font: 500 22px/1.3 var(--mono); letter-spacing: -.02em; color: var(--text); white-space: nowrap; }
+  .f-tech { font-size: 14px; }
+  .f-act { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 4px !important; }
+  .f-act a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  .f-close { position: absolute; top: 4px; right: 6px; height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--muted); font: 500 14px var(--body); cursor: pointer; }
+  .f-close:hover { color: var(--text); }
 
   @keyframes unmask { from { clip-path: inset(0 0 100% 0); transform: translateY(.25em); } to { clip-path: inset(0 0 -10% 0); transform: none; } }
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -146,13 +176,41 @@
   .rv { opacity: 0; transform: translateY(22px); transition: opacity .6s var(--ease) var(--d, 0s), transform .7s var(--ease) var(--d, 0s); }
   .rv.in { opacity: 1; transform: none; }
   section.band { padding: var(--section) 0; overflow-x: clip; }
-  section.band + section.band { border-top: 1px solid var(--border); }
-  .sec-title { grid-column: 1 / span 4; font-weight: 600; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; letter-spacing: -.035em; }
-  .sec-body { grid-column: 5 / span 8; }
+  section.band + section.band { border-top: 1px solid; border-image: linear-gradient(90deg, transparent, var(--border) 25% 75%, transparent) 1; }
+
+  /* Nébuleuse : chaque section pose deux nappes de couleur qui débordent sur ses voisines, sans bord visible.
+     Le grain évite les bandes dans les dégradés sombres. */
+  main { position: relative; isolation: isolate; }
+  section.band::after { content: ""; position: absolute; z-index: -1; inset: -280px 0; pointer-events: none;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .42 0 0 0 0 .95 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse 78% 50% at var(--x, 12%) 38%, color-mix(in oklab, var(--a) var(--k, 34%), transparent), color-mix(in oklab, var(--a) calc(var(--k, 34%) * .62), transparent) 28%, color-mix(in oklab, var(--a) calc(var(--k, 34%) * .2), transparent) 54%, transparent 76%),
+      radial-gradient(ellipse 74% 46% at calc(100% - var(--x, 12%)) 64%, color-mix(in oklab, var(--b) var(--k, 34%), transparent), color-mix(in oklab, var(--b) calc(var(--k, 34%) * .62), transparent) 28%, color-mix(in oklab, var(--b) calc(var(--k, 34%) * .2), transparent) 54%, transparent 76%);
+    -webkit-mask: linear-gradient(transparent, #000 240px calc(100% - 240px), transparent); mask: linear-gradient(transparent, #000 240px calc(100% - 240px), transparent); }
+  #profil { --a: #608bfa; --b: #4a74e8; }
+  #parcours { --a: #4f8fe0; --b: #6fc3cf; --k: 28%; }
+  #projets { --a: #608bfa; --b: #9b8afb; --x: 4%; }
+  #competences { --a: #9b8afb; --b: #8467f0; --x: 88%; }
+  #formation { --a: #4d6fc4; --b: #a4b3ce; --k: 26%; }
+  #interets { --a: #57aab8; --b: #3f93a8; --x: 82%; --k: 28%; }
+  .sec-title { grid-column: 1 / span 3; font-weight: 600; font-size: var(--h2); line-height: 1.1; letter-spacing: -.035em; }
+  .sec-body { grid-column: 4 / -1; }
   .sec-lede { color: var(--muted); max-width: 60ch; }
 
-  .summary { font-size: clamp(20px, 2vw, 24px); line-height: 1.5; letter-spacing: -.01em; max-width: 44ch; }
-  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
+  .summary { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.6; letter-spacing: -.005em; max-width: 62ch; }
+  /* Portrait : le bas se fond dans la page */
+  #profil .grid { grid-template-rows: auto 1fr; }
+  #profil .sec-body { grid-row: 1 / 3; }
+  .portrait { grid-column: 1 / span 3; width: 100%; max-width: 300px; margin-top: 28px; }
+  .portrait img { display: block; width: 100%; height: auto; border-radius: var(--radius); -webkit-mask: linear-gradient(#000 58%, transparent 98%); mask: linear-gradient(#000 58%, transparent 98%); }
+  /* Le glissement porte sur le contenu : l'élément visé par une ancre ne bouge pas */
+  .timeline > li.rv { transform: none; }
+  .timeline > li > * { transition: transform .7s var(--ease); }
+  .timeline > li.rv:not(.in) > * { transform: translateY(22px); }
+  .portrait.rv { transform: none; }
+  .portrait.rv img { clip-path: inset(0 0 100% 0); transform: scale(1.04); transition: clip-path 1.1s var(--ease), transform 1.3s var(--ease); }
+  .portrait.rv.in img { clip-path: inset(0); transform: none; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--border); }
   .facts dt { color: var(--muted); font-size: 14px; }
   .facts dd { margin: 4px 0 0; font-size: 16px; font-weight: 500; }
 
@@ -160,9 +218,10 @@
   .tl { position: relative; }
   .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
   .timeline::before { content: ""; position: absolute; left: 9px; top: 14px; bottom: 10px; width: 1px; background: var(--border); }
-  .tl .fill-line { position: absolute; left: 9px; top: 14px; width: 1px; height: 0; background: var(--primary); z-index: 1; }
+  .tl .fill-line { position: absolute; left: 9px; top: 14px; width: 2px; margin-left: -.5px; height: 0; background: linear-gradient(var(--primary), var(--experience)); z-index: 1; }
+  #education ~ .fill-line, #formation .fill-line { background: linear-gradient(var(--primary), var(--text)); }
   .tl .fill-line::after { content: ""; position: absolute; left: -5px; bottom: -5px; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle, var(--text) 18%, #608bfa88 40%, transparent 70%); }
-  .timeline > li { position: relative; padding: 0 0 52px 44px; }
+  .timeline > li { position: relative; padding: 0 0 44px 44px; }
   .timeline > li:last-child { padding-bottom: 0; }
   .timeline > li::before { content: ""; position: absolute; z-index: 2; left: 0; top: 3px; width: 19px; height: 19px; background: var(--muted); clip-path: var(--star); transition: background .3s var(--ease); }
   .timeline > li.passed::before { background: var(--text); animation: pop .4s var(--ease); }
@@ -170,12 +229,16 @@
   @keyframes pop { 50% { transform: scale(1.35); } }
   .when { font: 400 14px/1.8 var(--mono); color: var(--experience); }
   #education .when { color: var(--muted); }
-  .timeline h3 { font-size: 22px; line-height: 1.3; letter-spacing: -.015em; font-weight: 600; margin-top: 2px; }
-  .now { font: 400 14px var(--body); letter-spacing: 0; color: var(--muted); margin-left: 10px; }
-  .org { color: var(--text); font-weight: 500; }
-  .timeline ul { margin: 12px 0 0; padding-left: 20px; max-width: 66ch; }
-  .timeline ul li { margin: 6px 0; color: var(--muted); }
-  .timeline ul li:first-child { color: var(--text); }
+  .timeline h3 { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.3; letter-spacing: -.015em; font-weight: 600; margin-top: 2px; }
+  .now { margin-left: 14px; padding: 2px 9px; border: 1px solid color-mix(in srgb, var(--experience) 55%, transparent); border-radius: 20px; font: 500 13px var(--body); color: var(--experience); }
+  .org { color: var(--text); font-size: 18px; font-weight: 500; }
+  .gain { display: flex; align-items: center; gap: 18px; max-width: 520px; margin: 16px 0 4px; padding: 12px 18px; border-left: 2px solid var(--experience); background: #a3dce314; color: var(--text); font-size: 16px; line-height: 1.4; }
+  .gain b { flex: none; font: 500 var(--metric)/1.1 var(--mono); letter-spacing: -.03em; color: var(--experience); white-space: nowrap; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 18px 0 0; padding: 0; font-size: 14px; line-height: 1.4; }
+  .tags li { padding: 5px 10px; border: 1px solid var(--border); border-radius: 8px; color: var(--muted); overflow-wrap: anywhere; }
+  .timeline ul:not(.tags) { margin: 12px 0 0; padding-left: 20px; max-width: 68ch; }
+  .timeline ul:not(.tags) li { margin: 6px 0; color: var(--muted); }
+  .timeline ul:not(.tags) li:first-child { color: var(--text); }
   .timeline ul li::marker { color: var(--control); }
 
   /* ---------- Projets ---------- */
@@ -186,25 +249,51 @@
   .feature .vis { grid-column: 7 / span 6; }
   .feature.flip .txt { grid-column: 8 / span 5; grid-row: 1; }
   .feature.flip .vis { grid-column: 1 / span 6; grid-row: 1; }
-  .feature.wide .vis { grid-column: 6 / span 7; }
+  .feature.flip.wide .vis { grid-column: 1 / span 7; }
+  .feature.flip.wide .txt { padding-left: 16px; }
   .feature .meta { font: 400 14px/1.6 var(--mono); color: var(--muted); }
-  .feature h3 { font-size: clamp(27px, 2.8vw, 36px); line-height: 1.12; letter-spacing: -.03em; font-weight: 600; margin: 6px 0 14px; overflow-wrap: anywhere; }
-  .feature p { color: var(--muted); max-width: 52ch; }
-  .facts-line { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.45; color: var(--muted); }
-  .facts-line b { display: block; font: 500 28px/1.25 var(--mono); letter-spacing: -.03em; color: var(--text); }
-  .feature .stack { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 2px 6px; }
+  .feature h3 { font-size: var(--h3); line-height: 1.12; letter-spacing: -.03em; font-weight: 600; margin: 6px 0 14px; overflow-wrap: anywhere; }
+  .feature { scroll-margin-top: 0; }
+  .case { display: grid; gap: 14px; max-width: 54ch; }
+  .case dt { font-size: 14px; font-weight: 600; color: var(--text); }
+  .case dd { margin: 0; color: var(--muted); }
+  .feature.mla .meta { color: var(--research); }
+  .facts-line { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; list-style: none; margin: 26px 0 0; padding: 22px 0 0; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .facts-line b { display: block; font: 500 var(--metric)/1.25 var(--mono); letter-spacing: -.03em; color: var(--text); }
   .feature .code { display: inline-flex; align-items: center; margin-top: 12px; font-weight: 600; min-height: 44px; }
-  .vis { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(18px, 2.4vw, 32px); }
+  .vis { --edge: linear-gradient(var(--border), var(--border)); border: 1px solid transparent; background: linear-gradient(150deg, #101b30, #131c3a) padding-box, var(--edge) border-box; border-radius: var(--radius); padding: clamp(18px, 2.4vw, 32px); }
+  .feature.flip .vis { background: linear-gradient(210deg, #101b30, #191c40) padding-box, var(--edge) border-box; }
+  .feature:hover .vis { --edge: linear-gradient(135deg, var(--primary), var(--research) 55%, var(--experience)); }
   .vis figcaption { color: var(--muted); font-size: 14px; margin-top: 20px; }
 
   /* Market : architecture d'abord, supervision ensuite, boutique en appui */
+  .lanes { display: grid; gap: 18px; }
+  .lane-name { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--text); }
+  .arch li span.hub { border-color: var(--primary); color: var(--text); }
+  .chart-title { margin-bottom: 16px; font-size: 16px; font-weight: 600; color: var(--text); }
+  .plot { display: block; width: 100%; height: auto; overflow: visible; }
+  .plot text { fill: var(--muted); font: 400 13px var(--mono); }
+  .plot .gridline { stroke: var(--border); }
+  .plot .mark { stroke: var(--control); stroke-dasharray: 3 4; }
+  .plot .curve { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s var(--ease); }
+  .on .plot .curve { stroke-dashoffset: 0; }
+  .soft { --k: #7f90b0; } .base { --k: var(--experience); } .adv { --k: var(--research); }
+  .plot .curve { stroke: var(--k); } .plot .pt { fill: var(--k); }
+  .keys { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 14px 0 0; padding: 0; font-size: 14px; color: var(--muted); }
+  .keys li::before { content: ""; display: inline-block; width: 18px; height: 3px; margin-right: 8px; vertical-align: middle; background: var(--k); border-radius: 2px; }
+  .data { margin-top: 10px; font-size: 14px; }
+  .data summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--primary-hover); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .scroll { overflow-x: auto; }
+  .data table { border-collapse: collapse; width: 100%; font: 400 13px/1.5 var(--mono); }
+  .data th, .data td { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--border); text-align: right; font-weight: 400; color: var(--muted); }
+  .data thead th { vertical-align: bottom; color: var(--text); }
+  .data th:first-child { text-align: left; }
   .arch { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; row-gap: 10px; }
   .arch li { display: flex; align-items: center; font-size: 14px; }
   .arch li span { padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); transition: border-color .3s var(--ease), color .3s var(--ease), background .3s var(--ease); }
   .arch li + li::before { content: ""; width: 20px; height: 1px; margin: 0 4px; background: var(--control); transition: box-shadow .45s var(--ease); }
   .arch li.hot-link::before { box-shadow: inset 20px 0 var(--primary); }
   .arch li.row-start::before { display: none; }
-  .arch li span.hot { border-color: var(--primary); }
   .mk-shots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 24px; }
   .mk-shots button { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 10px; display: block; width: 100%; text-align: left; font: inherit; color: var(--muted); }
   .mk-shots img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); transition: border-color .2s var(--ease); }
@@ -215,10 +304,10 @@
   .zoom::backdrop { background: transparent; }
 
   /* RAG : le trait du pipeline se dessine */
-  .flow-wrap { position: relative; }
-  .flow-wrap svg.trace { position: absolute; left: 14px; top: 14px; width: 2px; height: calc(100% - 28px); overflow: visible; }
-  .flow-wrap svg.trace line { stroke: var(--control); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease) .15s; }
-  .on .flow-wrap svg.trace line { stroke-dashoffset: 0; }
+  .flow li { position: relative; }
+  .flow li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 30px; bottom: -18px; width: 2px; background: linear-gradient(var(--primary), var(--research)); transform: scaleY(0); transform-origin: top; transition: transform .4s var(--ease) .15s; }
+  .on .flow li::after { transform: none !important; }
+  .flow li:nth-child(2)::after { transition-delay: .5s; } .flow li:nth-child(3)::after { transition-delay: .85s; }
   .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; position: relative; }
   .flow li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; align-items: start; }
   .flow b { width: 30px; height: 30px; border-radius: 50%; background: var(--bg); border: 1px solid var(--control); color: var(--muted); display: grid; place-items: center; font: 500 14px var(--mono); transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease); }
@@ -226,7 +315,7 @@
   .on .flow li:nth-child(2) b { transition-delay: .45s; } .on .flow li:nth-child(3) b { transition-delay: .8s; } .on .flow li:nth-child(4) b { transition-delay: 1.15s; }
   .flow strong { display: block; font-weight: 600; font-size: 16px; }
   .flow span { display: block; color: var(--muted); font-size: 14px; line-height: 1.5; }
-  .feature .lit b, .feature .arch li.lit span { background: var(--primary); color: var(--bg); border-color: var(--primary); }
+  .feature .lit b { background: var(--primary); color: var(--bg); border-color: var(--primary); }
 
   /* Barres de mesure */
   .bars { display: grid; gap: 16px; }
@@ -236,8 +325,8 @@
   .bar .track { height: 6px; border-radius: 6px; background: var(--border); overflow: hidden; }
   .bar .fill { height: 100%; border-radius: 6px; background: var(--control); transform-origin: left; transform: scaleX(0); transition: transform 1s var(--ease), background .3s var(--ease); }
   .bar:nth-child(2) .fill { transition-delay: .08s; } .bar:nth-child(3) .fill { transition-delay: .16s; } .bar:nth-child(4) .fill { transition-delay: .24s; }
-  .bar.best .fill { background: var(--primary); }
-  .feature .bar.lit .fill { background: var(--primary-hover); }
+  .bar.best .fill { background: linear-gradient(90deg, var(--primary), var(--research)); }
+  .feature .bar.lit:not(.best) .fill { background: var(--muted); }
   .bar .val { text-align: right; color: var(--muted); font: 400 15px var(--mono); }
   .bar.best .val { color: var(--text); font-weight: 500; }
   .on .bar .fill { transform: scaleX(var(--w)); }
@@ -251,39 +340,51 @@
   .repos .desc, .repos .lang { overflow-wrap: anywhere; color: var(--muted); font-size: 15px; }
 
   /* ---------- Compétences, centres d'intérêt ---------- */
-  .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 48px; }
-  .skills h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
-  .skills ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 6px; }
-  .skills li, .tag { font-size: 16px; color: var(--muted); overflow-wrap: anywhere; }
-  .tag { font-size: 15px; }
-  .skills li:not(:last-child)::after, .tag:not(:last-child)::after { content: ","; }
-  .langs { display: flex; flex-wrap: wrap; gap: 8px 40px; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--border); }
-  .langs span { color: var(--muted); }
-  .langs strong { color: var(--text); font-weight: 600; }
-  .interests { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; font-size: clamp(19px, 1.8vw, 22px); line-height: 1.5; }
-  .interests li { position: relative; padding-left: 44px; max-width: 48ch; }
-  .interests li::before { content: ""; position: absolute; left: 0; top: .32em; width: 19px; height: 19px; background: var(--research); clip-path: var(--star); }
+  .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .skill { padding: 20px 22px 22px; border: 1px solid var(--border); border-radius: var(--radius); background: #0b0f1980; }
+  .skill h3 { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; }
+  .skill h3 svg { flex: none; color: var(--research); }
+  .skill .tags { align-items: center; margin-top: 14px; gap: 6px 8px; font-size: 15px; }
+  .skill .tags li:has(button) { padding: 0; border: 0; }
+  .skill .tags button { min-height: 32px; padding: 5px 10px; border: 1px solid var(--control); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
+  .skill .tags button:hover { border-color: var(--primary-hover); }
+  .skill .tags button[aria-expanded="true"] { border-color: var(--research); background: #9b8afb2e; }
+  .where { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 15px; color: var(--muted); animation: fade .2s var(--ease); }
+  .interests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .interest { display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--border); border-radius: var(--radius); background: #0b0f1980; }
+  .interest h3 { font-size: 21px; line-height: 1.3; letter-spacing: -.015em; font-weight: 600; margin-bottom: 10px; }
+  .interest p { color: #c3cee4; }
+  .interest figure { margin: -24px -24px 20px; }
+  .interest img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
+  .interest .credit { margin-top: auto; padding-top: 16px; font-size: 13px; line-height: 1.45; color: var(--muted); }
 
   /* ---------- Contact ---------- */
-  .contact { background: var(--surface); border-top: 1px solid var(--border); padding: var(--section) 0; }
-  .contact h2 { font-weight: 600; font-size: clamp(40px, 5.4vw, 68px); line-height: 1; letter-spacing: -.045em; }
-  .contact p { color: var(--muted); max-width: 54ch; margin: 20px 0 32px; font-size: 18px; overflow-wrap: anywhere; }
+  .contact { position: relative; padding: calc(var(--section) * 1.3) 0 var(--section); background: radial-gradient(ellipse 62% 56% at 85% 55%, #6a55d070, #6a55d02e 42%, transparent 76%), linear-gradient(transparent, #14224a 45%, #262a66); }
+  .contact h2 { font-weight: 600; font-size: clamp(40px, 4.6vw, 60px); line-height: 1; letter-spacing: -.045em; }
+  .contact p { color: #c3cee4; max-width: 54ch; margin: 20px 0 32px; font-size: 18px; overflow-wrap: anywhere; }
+  .contact .lead { font-size: clamp(20px, 2vw, 25px); line-height: 1.45; max-width: 36ch; color: var(--text); }
   .links { display: flex; flex-wrap: wrap; gap: 12px; }
-  .contact .link-btn:not(.primary):hover { background: var(--surface-2); }
+  .contact .link-btn:not(.primary) { border-color: #8d9cc4; }
+  .contact .link-btn:not(.primary):hover { background: #ffffff14; }
   .contact .mail-text { font: 400 15px var(--mono); margin: 20px 0 0; }
-  footer { background: var(--surface); color: var(--muted); font-size: 14px; padding: 0 0 36px; }
+  footer { background: linear-gradient(#262a66, #2a2c6c); color: var(--muted); font-size: 14px; padding: 0 0 36px; }
   footer .wrap { padding-top: 0; }
 
   /* ---------- Panneau de réponse ---------- */
-  .scrim { position: fixed; inset: 0; z-index: 45; background: #04070eb3; opacity: 0; pointer-events: none; transition: opacity .25s var(--ease); }
-  body.chat-open .scrim { opacity: 1; pointer-events: auto; transition-duration: .4s; }
-  .panel { position: fixed; top: 12px; right: 12px; bottom: 12px; z-index: 50; width: min(460px, calc(100vw - 24px)); display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-panel); transform: translateX(calc(100% + 24px)); visibility: hidden; transition: transform .25s cubic-bezier(.4, 0, 1, 1), visibility 0s linear .25s; }
-  body.chat-open .panel { transform: none; visibility: visible; transition: transform .45s var(--ease); }
-  .panel header { display: flex; align-items: center; gap: 12px; padding: 14px 12px 14px 20px; border-bottom: 1px solid var(--border); }
+  /* Grand écran : à gauche, au-dessus de la colonne des titres, sans voile. La constellation reste à droite. */
+  .scrim { position: fixed; inset: 0; z-index: 45; background: #04070e80; opacity: 0; pointer-events: none; transition: opacity .25s var(--ease); }
+  .panel { position: fixed; top: 76px; left: 16px; bottom: 16px; z-index: 29; width: min(420px, calc(50vw - 40px)); display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--control); border-radius: 16px; box-shadow: var(--shadow-panel); opacity: 0; transform: translateX(-24px); visibility: hidden; transition: transform .2s ease-in, opacity .2s ease-in, visibility 0s linear .2s; }
+  body.chat-open .panel { opacity: 1; transform: none; visibility: visible; transition: transform .28s var(--ease), opacity .2s; }
+  .pill { position: fixed; left: 16px; bottom: 16px; z-index: 29; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 16px; border: 1px solid var(--research); border-radius: 26px; background: var(--surface); color: var(--text); font: 600 15px var(--body); cursor: pointer; box-shadow: var(--shadow-panel); }
+  .pill[hidden] { display: none; }
+  .pill i { width: 15px; height: 15px; background: var(--research); clip-path: var(--star); }
+  .pill:hover { background: var(--surface-2); }
+  .panel header { display: flex; align-items: center; gap: 0; padding: 12px 8px 12px 18px; border-bottom: 1px solid var(--border); }
   .panel header div { margin-right: auto; }
   .panel header strong { display: block; font: 600 17px var(--title); }
   .panel header small { color: var(--muted); font-size: 14px; }
-  .close { height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font: 500 15px var(--body); cursor: pointer; }
+  .panel header > div { flex: 1; min-width: 0; line-height: 1.45; }
+  .close { flex: none; height: 44px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font: 500 15px var(--body); cursor: pointer; }
   .close:hover { color: var(--text); background: var(--surface-2); }
   .log { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; overscroll-behavior: contain; }
   .msg { max-width: 92%; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; animation: rise .3s var(--ease) both; }
@@ -292,6 +393,8 @@
   .msg.bot p { margin: 0 0 10px; } .msg.bot p:last-child { margin: 0; }
   .msg.bot ul { margin: 4px 0 10px; padding-left: 20px; }
   .msg.error { color: var(--danger); }
+  .msg.error strong { display: block; margin-bottom: 4px; }
+  .msg.limit { color: #f0cf8e; }
   .msg.error button { margin-top: 10px; font: 500 15px var(--body); min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--control); background: transparent; color: var(--text); cursor: pointer; }
   .msg.error button:hover { background: var(--surface-2); }
   .msg.note { color: var(--muted); font-size: 14px; }
@@ -313,6 +416,17 @@
 
   /* ---------- Responsive ---------- */
   @media (max-width: 1180px) {
+    .fiche { min-height: 294px; }
+    .filters { gap: 0; } .filters button { padding: 0 8px; }
+    nav.top .wrap { gap: 14px; }
+    nav.top ul { gap: 14px; }
+    .brand { margin-right: 4px; }
+  }
+  @media (max-width: 1020px) {
+    nav.top:not(.docked) .dock { position: absolute; right: var(--gut); }
+    .menu-btn { order: 2; }
+    .brand { margin-right: auto; }
+    .dock { margin-left: 0; }
     nav.top.docked .menu-btn { display: grid; order: 2; }
     nav.top.docked ul { display: none; position: absolute; top: 58px; right: var(--gut); flex-direction: column; gap: 0; padding: 8px; min-width: 220px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-panel); }
     nav.top.docked ul.open { display: flex; }
@@ -332,13 +446,16 @@
   }
   @media (max-width: 1000px) {
     .hero .role { font-size: 18px; }
-    .brain { min-height: 460px; }
-    .card { min-height: 92px; }
     .eyebrow { font-size: 12px; letter-spacing: 0; }
-    .legend { font-size: 13px; column-gap: 12px; }
+    .filters { gap: 0; }
+    .filters button { padding: 0 8px; }
+    .fiche { min-height: 294px; }
     .sec-title, .sec-body { grid-column: 1 / -1; }
+    .portrait { grid-column: 1 / span 4; max-width: 260px; margin: 0; }
+    #profil .sec-body { grid-column: 5 / -1; grid-row: 2; }
     .sec-title { margin-bottom: 28px; }
-    .feature .txt, .feature .vis, .feature.flip .txt, .feature.flip .vis, .feature.wide .vis { grid-column: 1 / -1; grid-row: auto; }
+    .feature .txt, .feature .vis, .feature.flip .txt, .feature.flip .vis, .feature.flip.wide .vis { grid-column: 1 / -1; grid-row: auto; }
+    .feature.flip.wide .txt { padding-left: 0; }
     .repos a { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 860px) {
@@ -346,7 +463,10 @@
     .hero { background: radial-gradient(ellipse 90% 34% at 50% 68%, #15244a 0%, transparent 100%); }
     .hero .inner { max-width: 640px; }
     .hero .wrap { grid-template-rows: auto; }
-    .brain { min-height: 480px; margin-top: 24px; }
+    .brain { height: 480px; margin-top: 24px; }
+    .scrim { transition-duration: .25s; }
+    body.chat-open .scrim { opacity: 1; pointer-events: auto; }
+    .panel { top: auto; left: 0; right: 0; bottom: 0; z-index: 50; width: 100%; height: min(82dvh, 720px); border-width: 1px 0 0; border-radius: 18px 18px 0 0; transform: translateY(40px); }
     .hero .ask, .suggest { max-width: 640px; }
   }
   @media (max-width: 600px) {
@@ -363,18 +483,25 @@
     .hero .wrap.grid { display: flex; flex-direction: column; }
     .hero .inner { display: contents; }
     .hero .inner > * { position: relative; z-index: 2; }
-    .brain { order: 2; min-height: 440px; margin: 20px -8px 0; }
+    .brain { order: 2; height: 440px; margin: 20px -8px 0; }
     .hero .caption { order: 3; align-self: center; }
-    .topics { order: 4; }
+    .fiche { min-height: 290px; padding: 14px; }
+    .f-num { gap: 14px; }
+    .f-num b { font-size: 20px; }
     .hero-socials { order: 5; }
-    .arch { flex-direction: column; align-items: flex-start; row-gap: 0; }
-    .arch li { flex-direction: column; align-items: flex-start; }
-    .arch li + li::before { width: 1px; height: 14px; margin: 2px 0 2px 14px; }
-    .arch li.hot-link::before { box-shadow: inset 0 14px var(--primary); }
-    .facts, .skills { grid-template-columns: minmax(0, 1fr); }
-    .facts { gap: 16px; }
+    .filters { display: grid; grid-template-columns: repeat(2, auto); }
+    .filters button { justify-content: flex-start; }
+    .arch li + li::before { width: 12px; margin: 0 3px; }
+    .portrait { grid-column: 1 / -1; max-width: 200px; margin-bottom: 8px; }
+    #profil .sec-body { grid-column: 1 / -1; grid-row: auto; }
+    .skills, .interests { grid-template-columns: minmax(0, 1fr); }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+    .skill { padding: 18px 16px; }
+    .skill .tags button { min-height: 40px; }
+    .links .link-btn { width: 100%; justify-content: center; }
+    .gain { gap: 14px; padding: 12px 14px; }
+    .interest { padding: 20px; } .interest figure { margin: -20px -20px 18px; }
     .timeline > li { padding-left: 36px; }
-    .panel { inset: 0; width: 100vw; border: 0; border-radius: 0; }
   }
   @media (max-width: 380px) {
     .dock .ask button, .ask button { padding-inline: 10px; font-size: 14px; }
@@ -389,7 +516,9 @@
     .panel, body.chat-open .panel { transform: none !important; opacity: 0; transition: opacity .2s linear, visibility 0s linear .2s !important; }
     body.chat-open .panel { opacity: 1; transition: opacity .2s linear !important; }
     .timeline > li.passed::before, .eyebrow i, section.band.seen::before { animation: none; }
-    .rv { opacity: 1; transform: none; }
+    .rv, .timeline > li.rv:not(.in) > * { opacity: 1; transform: none; }
+    .portrait.rv img { clip-path: none; transform: none; }
+    .plot .curve { stroke-dashoffset: 0; }
     .msg.bot .w { animation: none; opacity: 1; }
     .typing i { animation: none; opacity: .8; }
   }
@@ -422,7 +551,8 @@
 
 <main id="top">
   <header class="hero" id="hero">
-    <canvas id="graph" role="img" aria-label="Graphe de connaissances dessiné comme la constellation d'Orion : les expériences, projets et compétences de Bilal. Les sujets liés à votre question s'allument."></canvas>
+    <canvas class="sky" aria-hidden="true"></canvas><canvas class="sky" aria-hidden="true"></canvas>
+    <canvas id="graph" aria-hidden="true"></canvas>
     <div class="wrap grid">
       <div class="inner">
         <p class="eyebrow"><i aria-hidden="true"></i>Data Scientist en alternance chez Sanofi · Paris</p>
@@ -436,18 +566,37 @@
         <div class="suggest" id="suggest"></div>
         <div class="socials hero-socials" data-socials></div>
       </div>
-      <div class="brain" id="brain" aria-hidden="true"></div>
-      <div class="caption">
-        <div class="card"><strong id="starName">Une constellation de connaissances</strong><p id="starText">Sélectionnez une étoile pour explorer mon parcours.</p></div>
-        <ul class="legend" aria-label="Légende du graphe"><li style="--c:#608bfa">Projets</li><li style="--c:#9b8afb">Recherche</li><li style="--c:#a3dce3">Expériences</li><li style="--c:#f0f4ff">Formation</li></ul>
+      <div class="brain" id="brain">
+        <div class="stars" id="topics" role="group" aria-label="Constellation d'Orion : expériences, projets et formation. Chaque étoile ouvre sa fiche."></div>
       </div>
-      <nav class="topics" aria-label="Sujets du graphe" id="topics"></nav>
+      <div class="caption">
+        <div class="filters" id="filters" role="group" aria-label="Filtrer la constellation">
+          <button type="button" data-cat="proj" aria-pressed="false">Projets</button>
+          <button type="button" data-cat="research" aria-pressed="false">Recherche</button>
+          <button type="button" data-cat="exp" aria-pressed="false">Expériences</button>
+          <button type="button" data-cat="edu" aria-pressed="false">Formation</button>
+        </div>
+        <p class="filter-state" id="filterState" role="status"></p>
+        <div class="fiche" id="fiche" role="group" aria-label="Fiche de l'étoile" tabindex="-1"></div>
+      </div>
     </div>
   </header>
+
+  <noscript>
+    <style>section.band, .hero .ask, .hero .caption, .dock, #contactLinks { display: none; } .nojs { max-width: 70ch; margin: 0 auto; padding: 48px 20px; } .nojs a { color: #86a7ff; }</style>
+    <div class="nojs">
+      <h2>Le CV en bref</h2>
+      <p>AI Engineer spécialisé en IA générative, LLM et systèmes RAG, basé à Paris. Alternant Data Scientist chez Sanofi depuis octobre 2026. Auparavant Data Scientist chez Jaeger-LeCoultre et stagiaire en recherche à Sorbonne Université.</p>
+      <p>Projets : fact-checking scientifique par RAG, marketplace Market (microservices, Kafka, Spark), détection de spam, exemples adverses.</p>
+      <p><a href="assets/CV_Bilal_Bounadja.pdf">CV complet en PDF</a> · <a href="mailto:bilal.bndj@gmail.com">bilal.bndj@gmail.com</a> · <a href="https://github.com/Corrosifu">GitHub</a> · <a href="https://www.linkedin.com/in/bilal-bounadja-data">LinkedIn</a></p>
+      <p>Activez JavaScript pour la version interactive.</p>
+    </div>
+  </noscript>
 
   <section class="band" id="profil">
     <div class="wrap grid">
       <h2 class="sec-title">Profil</h2>
+      <figure class="portrait"><img src="assets/portrait.webp" width="720" height="900" loading="lazy" alt="Portrait de Bilal Bounadja"></figure>
       <div class="sec-body">
         <p class="summary" id="summary"></p>
         <dl class="facts" id="facts"></dl>
@@ -464,7 +613,7 @@
 
   <section class="band" id="projets">
     <div class="wrap">
-      <div class="grid projects-head"><h2 class="sec-title">Projets</h2><p class="sec-body sec-lede">Trois projets complets, de la donnée au déploiement. Le reste de mon travail est public sur GitHub.</p></div>
+      <div class="grid projects-head"><h2 class="sec-title">Projets</h2><p class="sec-body sec-lede">Quatre projets, avec leurs résultats et leurs limites. Tout le code est public sur GitHub.</p></div>
       <div id="features"></div>
       <h3 class="repos-title" id="autres-depots">Autres dépôts <a id="ghAll" href="https://github.com/Corrosifu" target="_blank" rel="noopener">Profil GitHub</a></h3>
       <ul class="repos" id="repos"></ul>
@@ -476,7 +625,6 @@
       <h2 class="sec-title">Compétences</h2>
       <div class="sec-body">
         <div class="skills" id="skills"></div>
-        <div class="langs" id="languages"></div>
       </div>
     </div>
   </section>
@@ -491,14 +639,14 @@
   <section class="band" id="interets">
     <div class="wrap grid">
       <h2 class="sec-title">À propos</h2>
-      <div class="sec-body"><ul class="interests" id="interests"></ul></div>
+      <div class="sec-body interests" id="interests"></div>
     </div>
   </section>
 
   <section class="contact" id="contact">
     <div class="wrap">
       <h2>Contact</h2>
-      <p>Vous recrutez un AI Engineer ou cherchez de l'aide sur un projet d'IA générative ? Écrivez-moi.</p>
+      <p class="lead">Vous recrutez un AI Engineer ou cherchez de l'aide sur un projet d'IA générative ? Écrivez‑moi.</p>
       <div class="links" id="contactLinks"></div>
       <p class="mail-text" id="mailText"></p>
     </div>
@@ -508,18 +656,22 @@
 <footer><div class="wrap">© <span id="year"></span> Bilal Bounadja</div></footer>
 
 <div class="scrim" id="scrim"></div>
-<div class="panel" id="chat" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+<div class="panel" id="chat" role="dialog" aria-labelledby="chatTitle">
   <header>
     <div><strong id="chatTitle">Assistant du CV</strong><small>Répond à partir du CV et des dépôts GitHub de Bilal</small></div>
+    <button class="close" type="button" id="minChat">Réduire</button>
     <button class="close" type="button" id="closeChat" aria-label="Fermer l'assistant">Fermer</button>
   </header>
-  <div class="log" id="log" aria-live="polite"></div>
+  <div class="log" id="log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
   <form id="form">
     <input id="question" type="text" maxlength="500" placeholder="Une autre question ?" autocomplete="off" aria-label="Votre question">
     <button class="send" id="send" type="submit" aria-label="Envoyer">Envoyer</button>
   </form>
   <p class="disclaimer">Réponses générées par IA. Votre question est envoyée à Gemini (Google) pour générer la réponse. Nombre de questions limité par jour.</p>
 </div>
+
+<button class="pill" type="button" id="chatPill" hidden><i aria-hidden="true"></i><span id="pillText">Assistant du CV</span></button>
+<p class="sr" id="chatStatus" role="status"></p>
 
 <script>
 {
@@ -536,29 +688,87 @@
   });
   const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  // Espaces insécables : milliers, pourcentages et ponctuation double
+  // (le texte seulement, jamais l'intérieur des balises)
+  const nb = s => String(s).split(/(<[^>]*>)/).map((t, i) => i % 2 ? t : t.replace(/(\d) (?=\d{3}(?!\d)|%)/g, "$1\u00a0").replace(/(\S) (?=[?!:;](?:\s|$))/g, "$1\u00a0").replace(/top 5/g, "top\u00a05")).join("");
   const $ = id => document.getElementById(id);
   const pretty = n => n.replace(/[_-]+/g, " ").replace(/^./, c => c.toUpperCase());
   const fmt = (v, dec) => v.toLocaleString("fr-FR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
-  // ---------- Projets phares : contenu tiré des dépôts ----------
+  // ---------- Sujets du CV : source commune de la constellation, des fiches, des projets et des compétences ----------
+  // tech : outils cités dans le CV ou présents dans le code des dépôts. cats : filtres auxquels le sujet répond.
+  const SUBJECTS = {
+    sanofi: { label: "Sanofi", kind: "exp", cats: ["exp"], href: "#exp-sanofi", tech: ["Gradient boosting", "Tableaux de bord"],
+      about: "Passage à l'échelle d'une détection de nouveaux patients atteints d'une maladie rare.",
+      keys: ["sanofi", "maladie", "patient", "audience", "marketing", "dashboard", "tableau", "alternance"] },
+    iazial: { label: "IAZIAL", kind: "exp", cats: ["exp"], href: "#exp-iazial", tech: ["Python", "API", "LLM"],
+      about: "IA et automatisation pour les consultants : CV scraping, campagnes e-mail, formation à l'IA générative.",
+      keys: ["iazial", "association", "consultant", "recrutement", "scraping", "automatisation"] },
+    jlc: { label: "Jaeger-LeCoultre", short: "J.-LeCoultre", kind: "exp", cats: ["exp"], href: "#exp-jlc", tech: ["XGBoost", "LSTM", "Random Forest", "BigQuery", "SQL Server"],
+      about: "Prévision des ventes et optimisation des stocks.", metrics: [["45 %", "d'amélioration du wMAPE"]],
+      keys: ["jaeger", "lecoultre", "horlogerie", "prévision", "ventes", "wmape", "stock", "suisse"] },
+    sorbonne: { label: "Sorbonne Université", short: "Sorbonne", kind: "exp", tone: "edu", cats: ["edu", "research"], type: "Formation et recherche", period: "2017 - 2023", href: "#formation", go: "Voir la formation", tech: ["Reinforcement learning", "DQN", "DDPG", "LQR"],
+      about: "Licence, master en machine learning avancé, puis stage de recherche sur le parking autonome.",
+      keys: ["sorbonne", "recherche", "reinforcement", "renforcement", "parking", "master"] },
+    market: { label: "Market", kind: "proj", cats: ["proj"], href: "#projet-market", repo: "market", tech: ["Kafka", "Spark", "Docker", "PostgreSQL"],
+      about: "Marketplace avec livraison, construite comme une plateforme de données.", metrics: [["7", "microservices"], ["3", "brokers Kafka"], ["4 136", "commandes réelles"]],
+      keys: ["market", "marketplace", "microservice", "phileas", "lakehouse", "streaming", "saga"] },
+    rag: { label: "RAG Fact-Checking", short: "RAG", kind: "proj", cats: ["proj"], href: "#projet-rag", repo: "RAG_Fact_Checking", tech: ["FAISS", "BM25", "FastAPI", "Docker", "NLP"],
+      about: "Vérifie une affirmation scientifique et cite les phrases qui la confirment ou la contredisent.", metrics: [["90 %", "de preuves dans le top 5"], ["60 %", "de verdicts corrects"], ["320 ms", "par affirmation, sur CPU"]],
+      keys: ["rag", "fact", "arxiv", "vérification", "retrieval"] },
+    spam: { label: "Détection de spam", short: "Spam", kind: "proj", cats: ["proj"], href: "#projet-spam", repo: "Spam_Detection", tech: ["Scikit-learn", "XGBoost", "DistilBERT"],
+      about: "Des filtres par fréquence de mots jusqu'à DistilBERT fine-tuné.", metrics: [["0,996", "F1 de DistilBERT"], ["4 000", "e-mails CEAS-08"]],
+      keys: ["spam", "distilbert", "classification"] },
+    mla: { label: "Projet MLA", short: "MLA", kind: "proj", tone: "research", cats: ["research", "proj"], type: "Recherche", href: "#projet-mla", repo: "Projet_MLA", tech: ["TensorFlow", "FGSM", "PGD"],
+      about: "Reproduction d'un article de référence sur les exemples adverses.", metrics: [["91,9 %", "d'erreur sous FGSM"], ["10,8 %", "après entraînement adverse"], ["98,2 %", "face à PGD"]],
+      keys: ["mla", "adverse", "adversarial", "fgsm", "pgd", "robustesse"] },
+  };
+  // Relations vérifiées dans le CV ou le code des dépôts : [nom, sujets, libellé exact dans cv-data.json s'il diffère, sans étoile]
+  const RELATIONS = [
+    ["LLM", ["iazial", "rag"], "LLM (GPT, Mistral, Llama, Qwen)"], ["RAG", ["rag"]], ["FAISS", ["rag"]], ["BM25", ["rag"]], ["NLI", ["rag"]],
+    ["FastAPI", ["rag", "market"]], ["Docker", ["rag", "market"]], ["Azure", ["rag"], "Microsoft Azure"], ["Streamlit", ["rag"]],
+    ["DistilBERT", ["spam"]], ["Transformers", ["spam", "rag"]], ["Scikit-learn", ["spam"]],
+    ["XGBoost", ["jlc", "spam"]], ["Random Forest", ["jlc", "spam"]], ["LSTM", ["jlc"]], ["BigQuery", ["jlc"]], ["GCP", ["jlc"], "GCP (BigQuery, Vertex AI)"], ["SQL", ["jlc", "market"]],
+    ["Gradient boosting", ["sanofi"]], ["Tableaux de bord", ["sanofi"]],
+    ["Python", ["iazial", "market", "rag", "spam", "mla"]], ["API", ["iazial"]],
+    ["Kafka", ["market"]], ["Spark", ["market"]], ["PostgreSQL", ["market"]], ["MongoDB", ["market"]], ["Grafana", ["market"], "Prometheus et Grafana"],
+    ["TensorFlow", ["mla"]], ["FGSM", ["mla"]], ["Reinforcement learning", ["sorbonne"]], ["DQN", ["sorbonne"]],
+    ["NLP", ["rag", "spam"], "", 1], ["Embeddings", ["rag"], "", 1], ["Hugging Face", ["rag", "spam"], "", 1], ["Fine-tuning", ["rag", "spam"], "Fine-tuning (LoRA, PEFT, DistilBERT, NLI)", 1],
+    ["RRF", ["rag"], "Recherche hybride (RRF)", 1], ["PyTorch", ["rag", "spam"], "", 1], ["Séries temporelles", ["jlc"], "", 1], ["API REST", ["rag", "market"], "", 1],
+    ["CI/CD", ["market", "rag", "mla"], "CI/CD (GitHub Actions)", 1], ["OpenTelemetry", ["market"], "", 1], ["Pandas", ["spam"], "", 1], ["NumPy", ["rag", "spam", "mla"], "", 1],
+  ];
+  const provenBy = item => RELATIONS.find(([name, , cv]) => (cv || name) === item)?.[1] || [];
+
+  // ---------- Projets : contenu tiré des dépôts ----------
+  const bars = (rows, max, label) => `<div class="bars" role="group" aria-label="${label}">${rows.map(([t, v, txt, best]) => `<div class="bar${best ? " best" : ""}"><span class="label">${t}</span><div class="track"><div class="fill" style="--w:${v / max}"></div></div><span class="val">${txt}</span></div>`).join("")}</div>`;
+  const lane = (name, steps) => `<div class="lane"><span class="lane-name">${name}</span><ol class="arch">${steps.map(s => `<li><span${/^\*/.test(s) ? ' class="hub"' : ""}>${s.replace(/^\*/, "")}</span></li>`).join("")}</ol></div>`;
+
+  // Courbes du projet MLA : valeurs de results/results.json (error_vs_epsilon)
+  const EPS = [0, .05, .1, .15, .2, .25, .3, .35, .4, .45, .5];
+  const CURVES = [["Régression softmax", [7.5, 62.1, 96.4, 99.9, 100, 100, 100, 100, 100, 100, 100], "soft"], ["Maxout", [1.8, 24.7, 50.2, 71.2, 85.5, 91.9, 94.9, 96.5, 97.4, 98, 98.4], "base"], ["Maxout, entraînement adverse", [2.1, 39.6, 34.3, 13.2, 8.5, 10.8, 17.7, 28.4, 40.1, 50.7, 57.5], "adv"]];
+  function mlaChart() {
+    const X = e => 42 + e / .5 * 326, Y = v => 196 - v / 100 * 176;
+    const path = v => v.map((y, i) => `${i ? "L" : "M"}${X(EPS[i]).toFixed(1)} ${Y(y).toFixed(1)}`).join("");
+    return `<svg class="plot" viewBox="0 0 380 240" role="img" aria-label="Erreur sous FGSM selon l'amplitude de la perturbation. À 0,25 : 91,9 % pour le maxout, 10,8 % après entraînement adverse.">
+      ${[0, 50, 100].map(v => `<line class="gridline" x1="42" x2="368" y1="${Y(v)}" y2="${Y(v)}"/><text x="36" y="${Y(v) + 4}" text-anchor="end">${v} %</text>`).join("")}
+      ${[0, .25, .5].map(e => `<text x="${X(e)}" y="214" text-anchor="${e === .5 ? "end" : "middle"}">${fmt(e, e % .5 ? 2 : e ? 1 : 0)}</text>`).join("")}
+      <line class="mark" x1="${X(.25)}" x2="${X(.25)}" y1="20" y2="196"/><text x="205" y="234" text-anchor="middle">Amplitude de la perturbation (ε)</text>
+      ${CURVES.map(([, v, c]) => `<path class="curve ${c}" pathLength="1" d="${path(v)}"/>`).join("")}
+      ${CURVES.slice(1).map(([, v, c]) => `<circle class="pt ${c}" cx="${X(.25)}" cy="${Y(v[5])}" r="4"/>`).join("")}
+    </svg>
+    <ul class="keys">${CURVES.map(([n, , c]) => `<li class="${c}">${n}</li>`).join("")}</ul>`;
+  }
+  const table = (head, rows) => `<details class="data"><summary>Voir les données</summary><div class="scroll" tabindex="0" role="region" aria-label="Données du graphique"><table><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join("")}</tr>`).join("")}</tbody></table></div></details>`;
+
+  // L'ordre de cette liste est celui de la page ; année et technologies viennent de cv-data.json
   const FEATURES = [
     {
-      match: "market", repo: "market", wide: true,
-      visual: `<figure class="vis mk">
-        <ol class="arch" id="arch" aria-label="Trajet d'une commande dans l'architecture">${["Interface React", "Passerelle NGINX", "7 services", "Kafka", "Spark Streaming", "Lakehouse Delta"].map(s => `<li><span>${s}</span></li>`).join("")}</ol>
-        <div class="mk-shots">
-          <button type="button" data-zoom="assets/market-grafana-full.webp" aria-label="Agrandir la capture Grafana"><img src="assets/market-grafana.webp" width="1200" height="248" loading="lazy" alt="Grafana : commandes par état et compensations de la Saga sur 45 minutes."><small>Supervision Grafana (agrandir)</small></button>
-          <button type="button" data-zoom="assets/market-boutique.webp" aria-label="Agrandir la capture de la boutique"><img src="assets/market-boutique.webp" width="1200" height="750" loading="lazy" alt="Boutique phileas : catalogue par catégories."><small>Boutique phileas</small></button>
-        </div>
-        <figcaption>Le trajet d'une commande, puis deux captures du dépôt.</figcaption>
-      </figure>`,
-    },
-    {
-      match: "rag", repo: "RAG_Fact_Checking",
-      facts: [["5 183", "résumés dans le corpus SciFact"], ["90 %", "de preuves trouvées dans le top 5"], ["60 %", "de verdicts justes de bout en bout"], ["0,32 s", "par affirmation, sur CPU"]],
-      visual: `<figure class="vis">
+      id: "rag", match: "système rag",
+      problem: "Vérifier une affirmation scientifique et montrer les phrases qui la confirment ou la contredisent, sur une petite machine.",
+      solution: "Recherche hybride MiniLM et BM25, petit LLM local, puis vérification NLI fine-tunée sur SciFact. 105 M de paramètres au total, sans GPU. API FastAPI déployée avec Docker sur Azure.",
+      facts: [["5 183", "résumés dans le corpus SciFact"], ["90 %", "de preuves trouvées dans le top 5, sur les 188 affirmations qui en ont une"], ["60 %", "de verdicts corrects de bout en bout, sur 300 affirmations"], ["0,32 s", "par affirmation, sur 4 cœurs CPU"]],
+      visual: () => `<figure class="vis">
         <div class="flow-wrap">
-          <svg class="trace" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true"><line x1="1" y1="0" x2="1" y2="100" pathLength="1"/></svg>
           <ol class="flow">
             ${[["Corpus arXiv", "Articles découpés en passages"],
                ["Recherche hybride", "Embeddings MiniLM et BM25 fusionnés par RRF, FAISS pour les grands corpus"],
@@ -567,56 +777,67 @@
               .map(([t, d], i) => `<li><b>${i + 1}</b><div><strong>${t}</strong><span>${d}</span></div></li>`).join("")}
           </ol>
         </div>
-        <div class="bars rag-bars" aria-label="Verdicts justes sur SciFact, 300 affirmations">
-          ${[["Classe majoritaire", .41], ["NLI standard", .48], ["NLI fine-tuné (ce projet)", .60]]
-            .map(([t, v], i, a) => `<div class="bar${i === a.length - 1 ? " best" : ""}"><span class="label">${t}</span><div class="track"><div class="fill" style="--w:${v}"></div></div><span class="val">${Math.round(v * 100)} %</span></div>`).join("")}
-        </div>
-        <figcaption>Verdicts justes de bout en bout sur le benchmark SciFact : 300 affirmations, corpus de 5 183 résumés. Les résultats tiennent avec 34 129 documents (59,7 %). Les meilleurs systèmes publiés restent devant (F1 0,68 à 0,73 contre 0,41), au prix d'un GPU. La démo de l'application tourne sur 10 articles arXiv.</figcaption>
+        <div class="rag-bars"><p class="chart-title">Verdicts corrects sur SciFact</p>${bars([["Classe majoritaire", 41, "41 %"], ["NLI standard", 48, "48 %"], ["NLI fine-tuné (ce projet)", 60, "60 %", 1]], 100, "Verdicts corrects sur SciFact, 300 affirmations")}</div>
+        <figcaption>De bout en bout, sur 300 affirmations. Les verdicts tiennent avec 34 129 documents (59,7 %). En F1, une autre mesure, les meilleurs systèmes publiés restent devant (0,68 à 0,73 contre 0,41), au prix d'un GPU. La démo de l'application tourne sur 10 articles arXiv.</figcaption>
       </figure>`,
     },
     {
-      match: "spam", repo: "Spam_Detection",
-      facts: [["0,996", "F1 de DistilBERT fine-tuné"], ["4 000", "e-mails CEAS-08"]],
-      visual: `<figure class="vis">
-        <div class="bars">
-          ${[["Heuristiques de fréquence", .72], ["Naive Bayes (TF-IDF)", .93], ["ML classique (régression logistique, XGBoost…)", .99], ["DistilBERT fine-tuné", .996]]
-            .map(([t, v], i, a) => `<div class="bar${i === a.length - 1 ? " best" : ""}"><span class="label">${t}</span><div class="track"><div class="fill" style="--w:${v}"></div></div><span class="val">${fmt(v, i === a.length - 1 ? 3 : 2)}</span></div>`).join("")}
+      id: "market", match: "market", wide: true,
+      problem: "Suivre une commande du catalogue au colis sans survendre le stock, et analyser ces données en temps réel.",
+      solution: "Une marketplace avec livraison : catalogue, panier, paiement, suivi des colis et espace interne par rôle.",
+      more: [["Architecture", "7 microservices derrière une passerelle NGINX, Saga orchestrée avec compensation, lakehouse Delta en quatre zones sur MinIO."], ["Observabilité", "Métriques Prometheus, traces OpenTelemetry vers Jaeger, tableaux de bord Grafana."]],
+      facts: [["7", "microservices"], ["3", "brokers Kafka, sur une seule machine"], ["4 136", "commandes réelles (Online Retail II)"], ["12 000", "commandes synthétiques, comptées à part"]],
+      visual: () => `<figure class="vis mk">
+        <div class="lanes" id="arch">
+          ${lane("Requête", ["Interface React", "Passerelle NGINX", "*7 services", "PostgreSQL et MongoDB"])}
+          ${lane("Temps réel", ["*7 services et simulateur", "*Kafka", "Spark Streaming", "PostgreSQL et alertes"])}
+          ${lane("Analyse", ["*Kafka", "Spark par lots", "Delta Lake sur MinIO"])}
         </div>
-        <figcaption>Meilleur F1-score par famille de modèles, sur le même échantillon.</figcaption>
+        <div class="mk-shots">
+          <button type="button" data-zoom="assets/market-grafana-full.webp" aria-label="Agrandir la capture Grafana"><img src="assets/market-grafana.webp" width="1200" height="248" loading="lazy" alt="Grafana : commandes par état et compensations de la Saga sur 45 minutes."><small>Supervision Grafana : commandes par état et compensations (agrandir)</small></button>
+          <button type="button" data-zoom="assets/market-boutique.webp" aria-label="Agrandir la capture de la boutique"><img src="assets/market-boutique.webp" width="1200" height="750" loading="lazy" alt="Boutique phileas : catalogue par catégories."><small>Boutique, nom de code phileas (agrandir)</small></button>
+        </div>
+        <figcaption>Trois flux partagent les services et Kafka, encadrés en bleu. Captures de la pile de démonstration.</figcaption>
+      </figure>`,
+    },
+    {
+      id: "spam", match: "détection de spam",
+      problem: "Mesurer ce qu'apporte chaque génération de méthodes, du filtre par mots au transformer.",
+      solution: "Quatre familles de modèles comparées sur les e-mails CEAS-08, jusqu'au fine-tuning de DistilBERT sur le texte, l'expéditeur et le nombre de liens.",
+      facts: [["0,996", "F1 de DistilBERT fine-tuné, classe spam"], ["4 000", "e-mails CEAS-08 par expérience"]],
+      visual: () => `<figure class="vis">
+        <p class="chart-title">Meilleur F1 par famille</p>
+        ${bars([["Heuristiques de fréquence", .72, "0,72"], ["Naive Bayes", .93, "0,93"], ["ML classique (régression logistique, XGBoost…)", .99, "0,99"], ["DistilBERT fine-tuné", .996, "0,996", 1]], 1, "Meilleur F1 par famille de modèles")}
+        <figcaption>Méthode : 80 % entraînement, 20 % test, une seule séparation, un tirage de 4 000 e-mails par notebook. DistilBERT part d'un modèle déjà entraîné sur des SMS indésirables. Les écarts de quelques millièmes ne sont donc pas significatifs, et ces scores sont sans doute un peu optimistes.</figcaption>
+      </figure>`,
+    },
+    {
+      id: "mla", match: "projet mla", kind: "Recherche",
+      problem: "Une perturbation presque invisible suffit-elle à tromper un réseau, et peut-on l'en protéger ?",
+      solution: "Reproduction sur MNIST de l'article de Goodfellow et al. (ICLR 2015) : attaque FGSM, réseaux maxout et RBF, entraînement adverse, puis contrôle avec l'attaque PGD, plus forte.",
+      facts: [["91,9 %", "d'erreur du maxout sous FGSM (article : 89,4 %)"], ["10,8 %", "après entraînement adverse (article : 17,9 %)"], ["98,2 %", "pour ce même modèle face à PGD : la défense ne tient pas"], ["36", "tests automatisés"]],
+      visual: () => `<figure class="vis">
+        <p class="chart-title">Images mal classées sous attaque FGSM</p>
+        ${mlaChart()}
+        <figcaption>10 000 images de test, une seule graine, réglages non optimisés. Le trait vertical marque ε = 0,25, la valeur de l'article. Le gain annoncé par l'article sur les images normales n'est pas retrouvé.</figcaption>
+        ${table(["ε", ...CURVES.map(c => c[0])], EPS.map((e, i) => [fmt(e, 2), ...CURVES.map(c => fmt(c[1][i], 1) + " %")]))}
       </figure>`,
     },
   ];
 
   // ---------- Graphe de connaissances (nœuds réels du CV) ----------
   const G = {
-    hubs: [
-      { id: "sanofi", label: "Sanofi", kind: "exp", href: "#parcours", keys: ["sanofi", "maladie", "patient", "audience", "marketing", "dashboard", "tableau", "alternance"] },
-      { id: "iazial", label: "IAZIAL", kind: "exp", href: "#parcours", keys: ["iazial", "association", "consultant", "recrutement", "scraping", "automatisation"] },
-      { id: "jlc", label: "Jaeger-LeCoultre", short: "J.-LeCoultre", kind: "exp", href: "#parcours", keys: ["jaeger", "lecoultre", "horlogerie", "prévision", "ventes", "wmape", "stock", "suisse"] },
-      { id: "sorbonne", label: "Sorbonne Université", short: "Sorbonne", kind: "exp", tone: "edu", type: "Formation et stage de recherche", href: "#formation", keys: ["sorbonne", "recherche", "reinforcement", "renforcement", "parking", "master"] },
-      { id: "market", label: "Market", kind: "proj", href: "#projets", keys: ["market", "marketplace", "microservice", "phileas", "lakehouse", "streaming", "saga"] },
-      { id: "rag", label: "RAG Fact-Checking", short: "RAG", kind: "proj", href: "#projets", keys: ["rag", "fact", "arxiv", "vérification", "retrieval"] },
-      { id: "spam", label: "Détection de spam", short: "Spam", kind: "proj", href: "#projets", keys: ["spam", "distilbert", "classification"] },
-      { id: "mla", label: "Projet MLA", short: "MLA", kind: "proj", tone: "research", type: "Recherche", about: "Reproduction d'un article sur les exemples adverses (FGSM)", href: "#autres-depots", keys: ["mla", "adverse", "adversarial", "fgsm", "robustesse"] },
-    ],
-    skills: {
-      "LLM": ["iazial", "rag"], "Prompt engineering": ["iazial"], "RAG": ["rag"], "FAISS": ["rag"], "BM25": ["rag"],
-      "FastAPI": ["rag"], "Docker": ["rag", "market"], "Azure": ["rag"], "Streamlit": ["rag"], "NLI": ["rag"],
-      "DistilBERT": ["spam"], "Transformers": ["spam", "rag"], "Scikit-learn": ["spam"],
-      "XGBoost": ["spam", "jlc"], "LSTM": ["jlc"], "Random Forest": ["jlc"], "BigQuery": ["jlc"], "GCP": ["jlc"],
-      "Gradient boosting": ["sanofi"], "Tableaux de bord": ["sanofi"], "SQL": ["jlc", "sanofi", "market"], "Python": ["sanofi", "iazial", "market"],
-      "Kafka": ["market"], "Spark": ["market"], "PostgreSQL": ["market"], "Grafana": ["market"],
-      "API": ["iazial"], "Reinforcement learning": ["sorbonne"], "DQN": ["sorbonne"], "Claude Code": ["market"],
-    },
+    hubs: Object.entries(SUBJECTS).map(([id, s]) => ({ id, ...s })),
+    skills: Object.fromEntries(RELATIONS.filter(r => !r[3]).map(([name, on]) => [name, on])),
   };
   // Une couleur par catégorie ; la sélection reprend le violet du thème
-  const C = { proj: "#608bfa", research: "#9b8afb", exp: "#a3dce3", edu: "#f0f4ff", skill: "#a4b3ce", core: "#f0f4ff", bg: "#080c17", muted: "#a4b3ce", text: "#f0f4ff", edge: "96,139,250", signal: "#9b8afb", signalRGB: "155,138,251" };
+  const C = { proj: "#608bfa", research: "#9b8afb", exp: "#a3dce3", edu: "#f0f4ff", skill: "#a4b3ce", core: "#f0f4ff", bg: "#0b0f19", muted: "#a4b3ce", text: "#f0f4ff", edge: "96,139,250", signal: "#9b8afb", signalRGB: "155,138,251" };
 
   function graph(canvas, region, target) {
     const ctx = canvas.getContext("2d");
     let W = 0, H = 0, raf = 0, visible = true, box = { x: 0, y: 0, w: 1, h: 1 };
     const nodes = [], edges = [], pulses = [], byId = {};
-    let hover = null;
+    let hover = null, sel = null, filter = "", asking = false;
     const rand = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
 
     // ---------- Orion : positions réelles, en degrés (x vers l'ouest, y vers le sud, origine à Bételgeuse et Meissa) ----------
@@ -655,9 +876,12 @@
       ps.forEach(p => edges.push([n, p]));
     });
     const linked = (a, b) => edges.some(e => e[0] === a && e[1] === b || e[0] === b && e[1] === a);
-    nodes.forEach((n, i) => { n.ph = rand() * Math.PI * 2; n.sp = 900 + rand() * 1300; n.lit = n.target = n.grow = n.near = 0; n.on = n.kind === "skill" ? 700 + rand() * 800 : i * 95; });
+    nodes.forEach((n, i) => { n.ph = rand() * Math.PI * 2; n.sp = 900 + rand() * 1300; n.lit = n.target = n.grow = n.near = n.dim = 0; n.on = n.kind === "skill" ? 700 + rand() * 800 : i * 95; });
     const bar = { x: 0, y: 0 };
     const tone = n => C[n.tone || n.kind];
+    // Forme par catégorie, en plus de la couleur : projets 4 branches, recherche 6, expériences losange, formation 8
+    const SHAPE = { proj: [4, .27], research: [6, .42], exp: [4, .5], edu: [8, .42], core: [4, .27] };
+    const inFilter = n => n.kind === "core" ? false : n.cats ? n.cats.includes(filter) : edges.some(([a, b]) => a === n && b.cats?.includes(filter));
 
     // Halo pré-rendu, un par couleur
     const glows = {};
@@ -670,7 +894,7 @@
       return glows[color] = c;
     }
     // Poussière d'étoiles déterministe, en deux plans peints une fois par taille : presque vide derrière le texte
-    const skies = [document.createElement("canvas"), document.createElement("canvas")];
+    const skies = [...document.querySelectorAll("canvas.sky")];
     const wide = () => W > 860;
     function paintSky(dpr) {
       let seed = 8721; const next = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
@@ -695,10 +919,13 @@
       unit = Math.max(1, Math.min((r.height - 84) / 19.6, r.width / 16.6));
       box = { x: area.x + r.width / 2 - 5.1 * unit, y: area.y + (r.height - 19.6 * unit) / 2, w: r.width, h: r.height };
       bar.x = b.left - c.left + b.width / 2; bar.y = b.top - c.top + b.height / 2;
+      hubs.forEach(n => { if (n.el) { n.el.style.left = `${box.x + n.gx * unit - area.x}px`; n.el.style.top = `${box.y + n.gy * unit - area.y}px`; } });
     }
     function resize() {
       const dpr = Math.min(2, devicePixelRatio || 1);
-      W = canvas.clientWidth; H = canvas.clientHeight;
+      // Même taille (textes ou polices arrivés) : on replace les étoiles sans repeindre le ciel
+      if (W === canvas.clientWidth && H === canvas.clientHeight && resize.dpr === dpr) { measure(); return draw(performance.now()); }
+      W = canvas.clientWidth; H = canvas.clientHeight; resize.dpr = dpr;
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       measure();
@@ -706,10 +933,9 @@
       draw(performance.now());
     }
     const line = (a, b, k = 1) => { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k); ctx.stroke(); };
-    // Étoile à quatre branches
-    function star(x, y, l, w, turn = 0) {
+    function star(x, y, l, w, turn = 0, points = 4) {
       ctx.beginPath();
-      for (let i = 0; i < 8; i++) { const a = turn + i * Math.PI / 4, d = i % 2 ? w : l; ctx.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); }
+      for (let i = 0; i < points * 2; i++) { const a = turn - Math.PI / 2 + i * Math.PI / points, d = i % 2 ? w : l; ctx.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); }
       ctx.closePath(); ctx.fill();
     }
     // Étoile filante : rare, et seulement dans la zone du graphe
@@ -726,14 +952,22 @@
       ctx.save(); ctx.beginPath(); ctx.rect(area.x, area.y, area.w, area.h); ctx.clip();
       ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + tail * .86, y - tail * .5); ctx.stroke(); ctx.restore();
     }
+    const goal = n => ({
+      grow: n === hover || n === sel ? 1 : 0,
+      near: n.kind === "skill" && (hover && linked(n, hover) || !asking && sel && linked(n, sel)) ? 1 : 0,
+      dim: !asking && filter && !inFilter(n) && n !== sel && !(sel && linked(n, sel)) ? 1 : 0,
+    });
+    const settled = n => { const f = goal(n); return Math.abs(n.target - n.lit) < .01 && Math.abs(f.grow - n.grow) < .01 && Math.abs(f.near - n.near) < .01 && Math.abs(f.dim - n.dim) < .01; };
     function draw(t) {
       if (!W) return;
       if (born === null) born = t;
       const age = reduceMotion ? 1e6 : t - born, step = reduceMotion ? 1 : .09;
       ctx.globalAlpha = 1;
       ctx.clearRect(0, 0, W, H);
-      look.x += (look.tx - look.x) * .05; look.y += (look.ty - look.y) * .05;
-      skies.forEach((sky, i) => ctx.drawImage(sky, look.x * (i ? 14 : 5), look.y * (i ? 14 : 5), W, H));
+      if (Math.abs(look.tx - look.x) + Math.abs(look.ty - look.y) > .002) {
+        look.x += (look.tx - look.x) * .05; look.y += (look.ty - look.y) * .05;
+        skies.forEach((sky, i) => sky.style.transform = `translate(${(look.x * (i ? 14 : 5)).toFixed(2)}px, ${(look.y * (i ? 14 : 5)).toFixed(2)}px)`);
+      }
       // Cercle pointillé, comme sur une carte du ciel
       ctx.strokeStyle = "rgba(164,179,206,.2)"; ctx.lineWidth = 1; ctx.setLineDash([2, 7]); ctx.lineDashOffset = reduceMotion ? 0 : -t / 260;
       ctx.beginPath(); ctx.arc(box.x + 5.1 * unit, box.y + 9.8 * unit, Math.min(area.w / 2 - 4, 8.4 * unit), 0, 7); ctx.stroke(); ctx.setLineDash([]);
@@ -741,14 +975,17 @@
       nodes.forEach(n => {
         n.x = box.x + n.gx * unit; n.y = box.y + n.gy * unit;
         n.lit += (n.target - n.lit) * step;
-        n.grow += ((n === hover ? 1 : 0) - n.grow) * (reduceMotion ? 1 : .16);
-        n.near += ((hover && n.kind === "skill" && linked(n, hover) ? 1 : 0) - n.near) * (reduceMotion ? 1 : .12);
+        // Priorités : réponse de l'assistant, puis étoile choisie, puis filtre
+        const f = goal(n);
+        n.grow += (f.grow - n.grow) * (reduceMotion ? 1 : .16);
+        n.near += (f.near - n.near) * (reduceMotion ? 1 : .12);
+        n.dim += (f.dim - n.dim) * (reduceMotion ? 1 : .16);
         n.show = clamp((age - n.on) / 260);
       });
       // La figure d'Orion, tracée trait après trait à l'arrivée
       bones.forEach(([a, b], i) => {
         const k = ease(clamp((age - 780 - i * 80) / 300)); if (!k) return;
-        ctx.strokeStyle = `rgba(${C.edge},.5)`; ctx.lineWidth = 1.1; line(a, b, k);
+        ctx.strokeStyle = `rgba(${C.edge},${.55 - .3 * Math.max(a.dim, b.dim)})`; ctx.lineWidth = 1.1; line(a, b, k);
         // Une lueur parcourt la figure, un trait à la fois
         const g = age > 2600 && !reduceMotion ? (age - 2600) / 700 % (bones.length + 6) - i : -1;
         if (g > 0 && g < 1) { const x = a.x + (b.x - a.x) * g, y = a.y + (b.y - a.y) * g, z = 9 * Math.sin(g * Math.PI); ctx.drawImage(glow(C.text), x - z, y - z, z * 2, z * 2); }
@@ -773,15 +1010,23 @@
         const big = n.kind !== "skill", color = tone(n), hot = Math.max(n.lit, n.grow, n.near * .6);
         const blink = reduceMotion ? 1 : (big ? .86 : .62) + (big ? .14 : .38) * Math.sin(t / n.sp + n.ph), flash = 1 + 1.6 * Math.sin(n.show * Math.PI);
         const size = n.r * (.6 + .4 * n.show) * flash * (1 + n.grow * .35 + n.lit * .3), g = size * (big ? 5.2 : 3.6) * (.85 + .15 * blink) + hot * 8;
-        ctx.globalAlpha = n.show * Math.max(blink, hot);
+        const bright = 1 - .74 * n.dim; ctx.globalAlpha = n.show * Math.max(blink, hot) * bright;
         ctx.drawImage(glow(color), n.x - g, n.y - g, g * 2, g * 2);
         ctx.fillStyle = hot > .3 && !big ? C.text : color;
         if (big) {
-          star(n.x, n.y, size * 2.3, size * .62);
-          if (hot > .03) { ctx.globalAlpha = hot; star(n.x, n.y, size * 1.7 * hot, size * .4, Math.PI / 4); }
+          const [points, inner] = SHAPE[n.tone || n.kind];
+          star(n.x, n.y, size * 2.3, size * 2.3 * inner, 0, points);
+          if (hot > .03 && points === 4 && inner < .4) { ctx.globalAlpha = hot; star(n.x, n.y, size * 1.7 * hot, size * .4, Math.PI / 4); }
         } else { ctx.beginPath(); ctx.arc(n.x, n.y, size, 0, 7); ctx.fill(); }
         // Un anneau double la couleur pour signaler la sélection
         if (hot > .05) { ctx.globalAlpha = hot; ctx.strokeStyle = C.signal; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(n.x, n.y, big ? size * 2.3 + 5 : size + 4, 0, 7); ctx.stroke(); }
+        // Orbite de l'étoile choisie : un cercle fin et son satellite
+        if (n === sel) {
+          const R = size * 2.3 + 13, a = reduceMotion ? -.8 : t / 1600;
+          ctx.globalAlpha = n.grow * .9; ctx.strokeStyle = C.text; ctx.lineWidth = 1; ctx.setLineDash([3, 4]);
+          ctx.beginPath(); ctx.arc(n.x, n.y, R, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = C.text; ctx.beginPath(); ctx.arc(n.x + Math.cos(a) * R, n.y + Math.sin(a) * R, 2.4, 0, 7); ctx.fill();
+        }
         if (big) placed.push([n.x - 14, n.y, 28]);
       }
       // Noms des sujets, à une place fixe
@@ -791,8 +1036,9 @@
         const name = small && n.short || n.label, tw = ctx.measureText(name).width, gap = n.r * 2.3 + 11;
         const x = n.at === "left" ? n.x - gap - tw : n.at === "right" ? n.x + gap : n.x - tw / 2, y = n.y + (n.at === "above" ? -24 : n.at === "below" ? 25 : n.at === "far" ? 2.1 * unit : 0);
         if (n.at === "far") { ctx.globalAlpha = n.show * .4; ctx.strokeStyle = C.muted; ctx.lineWidth = 1; line({ x: n.x, y: n.y + 14 }, { x: n.x, y: y - 9 }); }
-        ctx.globalAlpha = n.show;
-        ctx.fillStyle = n.lit > .3 || n === hover ? C.text : C.muted;
+        ctx.globalAlpha = n.show * (1 - .45 * n.dim);
+        ctx.lineWidth = 4; ctx.strokeStyle = C.bg; ctx.lineJoin = "round"; ctx.strokeText(name, x, y);
+        ctx.fillStyle = n.lit > .3 || n === hover || n === sel || filter && n.dim < .1 ? C.text : "#c6d1e6";
         ctx.fillText(name, x, y);
         n.tag = [x, y, tw]; placed.push(n.tag);
       }
@@ -816,50 +1062,71 @@
     }
     let frame = 0;
     function loop(t) {
-      const idle = !pulses.length && !hover && born !== null && t - born > 1900 && nodes.every(n => n.lit < .01 && n.target === 0);
-      if (!idle || frame++ % 2 === 0) draw(t);
-      const settling = pulses.length || nodes.some(n => Math.abs(n.target - n.lit) > .01 || (n.grow > .01 && n !== hover) || n.near > .01 && n.near < .99);
+      // Au repos, une image sur trois suffit au scintillement
+      const calm = !pulses.length && !shooting && nodes.every(settled), idle = calm && born !== null && t - born > 1900;
+      if (!idle || frame++ % 3 === 0) draw(t);
+      const settling = !calm;
       raf = visible && (!reduceMotion || settling) ? requestAnimationFrame(loop) : 0;
     }
     function kick() { if (!raf && visible) raf = requestAnimationFrame(loop); }
 
+    // Zone de clic d'au moins 44 px autour des étoiles principales, sans changer leur taille
     function pick(e) {
       const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      let best = null, bd = 18;
-      for (const n of nodes) { const d = Math.hypot(n.x - x, n.y - y); if (d < bd) { bd = d; best = n; } }
+      let best = null, bd = 1;
+      for (const n of nodes) { const d = Math.hypot(n.x - x, n.y - y) / (n.kind === "skill" ? 13 : 24); if (d < bd) { bd = d; best = n; } }
       return best || nodes.find(n => n.tag && x > n.tag[0] - 8 && x < n.tag[0] + n.tag[2] + 8 && Math.abs(y - n.tag[1]) < 16) || null;
     }
-    // L'encart présente l'étoile choisie ; les compétences citées sont celles du graphe
-    const intro = [$("starName").textContent, $("starText").textContent];
-    function select(n) {
+    const parents = n => edges.filter(e => e[0] === n).map(e => e[1]);
+    function hoverOn(n) {
       if (n === hover) return;
       hover = n; kick();
-      const names = n ? edges.filter(e => e[1] === n && e[0].kind === "skill").map(e => e[0].label) : [];
-      const [title, text] = !n ? intro
-        : n === core ? ["Assistant du CV", "Posez une question : les étoiles concernées s'allument."]
-        : n.kind === "skill" ? [n.label, "Compétence liée à " + edges.filter(e => e[0] === n).map(e => e[1].label).join(", ") + "."]
-        : [n.label, `${n.type || (n.kind === "exp" ? "Expérience" : "Projet")} : ${n.about || names.slice(0, 7).join(", ")}.`];
-      $("starName").textContent = title; $("starText").textContent = text;
+      if (!sel) showFiche(n, false);
+    }
+    function select(n, byKey = false) {
+      sel = n;
+      hubs.forEach(h => h.el?.setAttribute("aria-pressed", String(h === n)));
+      showFiche(n || hover, !!n); kick();
+      if (n && byKey) $("fiche").focus({ preventScroll: true });
+      if (n) $("fiche").scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    function setFilter(cat) {
+      filter = cat === filter ? "" : cat;
+      kick();
+      return [filter, hubs.filter(n => n.cats?.includes(filter)).length];
     }
     canvas.addEventListener("pointermove", e => {
       const n = pick(e);
-      select(n);
+      hoverOn(n);
       canvas.style.cursor = n ? "pointer" : "default";
       if (e.pointerType === "mouse" && !reduceMotion) { look.tx = .5 - e.clientX / innerWidth; look.ty = .5 - e.clientY / innerHeight; }
     });
-    canvas.addEventListener("pointerleave", () => { select(null); look.tx = look.ty = 0; });
+    canvas.addEventListener("pointerleave", () => { hoverOn(null); look.tx = look.ty = 0; });
     canvas.addEventListener("click", e => {
       const n = pick(e);
       if (n?.kind === "core") return openChat();
-      if (n?.href) document.querySelector(n.href)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      select(n === sel ? null : n);
+    });
+    // Chaque étoile est aussi un bouton pour le clavier et les lecteurs d'écran
+    const CAT = { exp: "expérience", proj: "projet", research: "recherche", edu: "formation" };
+    hubs.forEach(n => {
+      const b = n.el = document.createElement("button");
+      b.type = "button"; b.dataset.id = n.id;
+      b.setAttribute("aria-label", n === core ? "Ouvrir l'assistant du CV" : `${n.label}, ${CAT[n.tone || n.kind]}`);
+      if (n !== core) b.setAttribute("aria-pressed", "false");
+      b.addEventListener("focus", () => hoverOn(n));
+      b.addEventListener("blur", () => hoverOn(null));
+      b.addEventListener("click", () => n === core ? openChat() : select(n === sel ? null : n, n !== sel));
+      $("topics").append(b);
     });
 
     // Activation : les nœuds pertinents passent en bleu clair, les impulsions courent vers la barre
     function query(q, withPulses = true) {
-      const text = q.toLowerCase();
+      const text = q.toLowerCase(); clearTimeout(query.t);
       const words = text.split(/[^a-zà-ÿ0-9-]+/).filter(w => w.length > 3);
       nodes.forEach(n => n.target = 0);
       let hits = nodes.filter(n => n.keys && n.keys.some(k => text.includes(k) || words.some(w => k.startsWith(w))));
+      asking = !!hits.length;
       if (!hits.length) { kick(); return false; }
       measure();
       const now = performance.now(), hubs = new Set(), add = (from, to, d) => withPulses && !reduceMotion && pulses.push({ from, to, start: now + d });
@@ -875,9 +1142,13 @@
       core.target = 1;
       add(core, "bar", 360);
       kick();
-      clearTimeout(query.t);
-      query.t = setTimeout(() => { nodes.forEach(n => n.target = 0); kick(); }, 6000);
+      // Les étoiles restent allumées tant que la réponse est à l'écran
+      if (!isOpen()) release(6000);
       return true;
+    }
+    function release(delay) {
+      clearTimeout(query.t);
+      query.t = setTimeout(() => { asking = false; nodes.forEach(n => n.target = 0); kick(); }, delay);
     }
 
     // Veille hors écran ou onglet caché
@@ -889,24 +1160,72 @@
     const observer = new ResizeObserver(resize);
     observer.observe(canvas); observer.observe(region);
     if (document.fonts) document.fonts.ready.then(() => { measure(); draw(performance.now()); });
-    const focus = id => select(byId[id] || null);
-    return { query, nodes, focus };
+    return { query, release, nodes, byId, parents, setFilter, clear: () => { const n = sel; select(null); return n; }, get sel() { return sel; }, get filter() { return filter; }, get asking() { return asking; } };
+  }
+  const periods = {};
+  const INTRO = nb(`<strong class="f-name">Une constellation de connaissances</strong><p class="f-about">Choisissez une étoile pour ouvrir sa fiche, ou filtrez par catégorie. Posez une question : les étoiles concernées s'allument.</p>`);
+  const link = (href, text, cls = "") => `<a class="${cls}" href="${esc(href)}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${text}</a>`;
+  function showFiche(n, full) {
+    const box = $("fiche");
+    box.classList.toggle("open", !!full); box.classList.toggle("intro", !n);
+    if (!n) { box.innerHTML = INTRO; return; }
+    if (n.kind === "core") { box.innerHTML = `<strong class="f-name">Assistant du CV</strong><p class="f-about">Posez une question : les étoiles concernées s'allument et la réponse s'affiche à côté du graphe.</p>`; return; }
+    const close = full ? '<button type="button" class="f-close" aria-label="Fermer la fiche">Fermer</button>' : "";
+    if (n.kind === "skill") {
+      box.innerHTML = `${close}<p class="f-cat">Compétence</p><strong class="f-name">${esc(n.label)}</strong><p class="f-about">Utilisée dans : ${brain.parents(n).map(p => full ? link(p.href, esc(p.label)) : esc(p.label)).join(", ")}.</p>${full ? `<p class="f-act">${link("#competences", "Voir les compétences", "f-go")}</p>` : ""}`;
+      return;
+    }
+    const type = n.type || (n.kind === "exp" ? "Expérience" : "Projet"), when = n.period || periods[n.id];
+    box.innerHTML = `${close}<p class="f-cat">${[type, when].filter(Boolean).map(esc).join(" · ")}</p>
+      <strong class="f-name">${esc(n.label)}</strong><p class="f-about">${nb(esc(n.about))}</p>
+      ${n.metrics ? `<ul class="f-num">${n.metrics.map(([v, l]) => `<li><b>${nb(v)}</b> ${nb(l)}</li>`).join("")}</ul>` : ""}
+      <p class="f-tech">${n.tech.map(esc).join(", ")}</p>
+      ${full ? `<p class="f-act">${link(n.href, n.go || (n.kind === "exp" ? "Voir l'expérience" : "Explorer le projet"), "f-go")}${n.repo ? link("https://github.com/Corrosifu/" + n.repo, "GitHub") : ""}</p>` : ""}`;
   }
   const brain = graph($("graph"), $("brain"), () => $("askForm").querySelector("button"));
-  // Alternative clavier au graphe : les mêmes sujets en liens
-  $("topics").innerHTML = G.hubs.map(h => `<a href="${h.href}" data-id="${h.id}">${esc(h.label)}</a>`).join("");
-  $("topics").addEventListener("focusin", e => brain.focus(e.target.dataset.id));
-  $("topics").addEventListener("focusout", () => brain.focus(null));
+  showFiche(null);
+  $("fiche").addEventListener("click", e => { if (e.target.closest(".f-close")) closeFiche(); });
+  function closeFiche() {
+    const inside = $("fiche").contains(document.activeElement), n = brain.clear();
+    if (inside) (n?.el || $("filters").firstElementChild).focus({ preventScroll: true });
+  }
+  // La légende sert de filtre ; un second clic réinitialise
+  $("filters").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const [on, count] = brain.setFilter(b.dataset.cat);
+    [...$("filters").children].forEach(c => c.setAttribute("aria-pressed", String(c.dataset.cat === on)));
+    $("filterState").textContent = on ? `Filtre : ${b.textContent} (${count} étoile${count > 1 ? "s" : ""}). Cliquez de nouveau pour tout afficher.` : "";
+  });
 
   // ---------- Contenu ----------
+  const line = d => `<path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
+  // Dans l'ordre des groupes de cv-data.json, puis les langues
+  const SKILL_ICONS = [
+    "M10 2l1.800 6.200L18 10l-6.200 1.800L10 18l-1.800-6.200L2 10l6.200-1.800z",
+    "M8.500 3a5.500 5.500 0 1 1 0 11 5.500 5.500 0 0 1 0-11zM12.500 12.500 17 17",
+    "M3 17V3M3 17h14M6 13l3.500-4 3 2.500L17 5",
+    "M10 2.500 17 6v8l-7 3.500L3 14V6zM3 6l7 3.500L17 6M10 9.500v8",
+    "M3.500 5c0-3 13-3 13 0s-13 3-13 0v10c0 3 13 3 13 0V5M3.500 10c0 3 13 3 13 0",
+    "M6 15.500a3.700 3.700 0 0 1-.3-7.400 4.800 4.800 0 0 1 9.200 1A3.300 3.300 0 0 1 14.500 15.500z",
+    "M7 6l-4 4 4 4M13 6l4 4-4 4",
+    "M3 4h14v9.500H9L5.500 17v-3.500H3z",
+  ].map(line);
+  // Photos du domaine public, dans l'ordre de cv-data.json ; sources dans assets/CREDITS.txt
+  const PHOTOS = [
+    { image: "assets/nebuleuse-orion.webp", alt: "La nébuleuse d'Orion, nuage de gaz rose et orangé parsemé d'étoiles", credit: "NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team" },
+    { image: "assets/orque.webp", alt: "Une orque sauvage bondit hors de l'eau, près de l'aileron d'une autre orque", credit: "NOAA Fisheries" },
+  ];
   const ICONS = {
     github: '<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>',
     linkedin: '<path fill="currentColor" d="M1 5.4h3V15H1zM2.500 1a1.700 1.700 0 1 1 0 3.400 1.700 1.700 0 0 1 0-3.400zM6 5.400h2.900v1.300c.4-.8 1.500-1.500 3-1.500 2.600 0 3.300 1.600 3.300 4V15h-3v-5.200c0-1.200-.2-2.200-1.500-2.200S9 8.600 9 9.800V15H6z"/>',
+    pdf: '<path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M8 1.500v8.500M4.500 6.800 8 10.200l3.500-3.400M2 13.800h12"/>',
     mail: '<path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M1.200 3h13.600v10H1.200zM1.500 3.500 8 8.700l6.500-5.200"/>',
   };
   $("suggest").innerHTML = SUGGESTIONS.map((s, i) => `<button type="button" class="chip" data-q="${esc(s)}">${esc(SHORT[i])}</button>`).join("");
   $("suggest").addEventListener("click", e => { const b = e.target.closest("button"); if (b) heroAsk(b.dataset.q); });
 
+  // Rend la main au navigateur entre deux blocs : aucun long blocage au chargement
+  const breathe = () => new Promise(done => setTimeout(done));
   async function loadCv() {
     const [cv, repos] = await Promise.all([
       fetch("cv-data.json").then(r => r.json()),
@@ -914,12 +1233,15 @@
     ]);
     const c = cv.contact || {};
     $("year").textContent = new Date().getFullYear();
-    $("summary").textContent = cv.summary;
+    $("summary").textContent = nb(cv.summary);
 
     const current = (cv.experience || []).find(e => /présent/i.test(e.period));
     $("facts").innerHTML = [
-      ["Basé à", cv.location],
+      ["Spécialité", "IA générative, LLM et RAG"],
+      ["Mise en production", "FastAPI, Docker, Azure"],
+      ["Données", "GCP, BigQuery"],
       ["Poste actuel", current && `${current.role}, ${current.company}`],
+      ["Basé à", cv.location],
       ["Langues", (cv.languages || []).map(l => l.replace(/\s*\(.*\)/, "")).join(", ")],
     ].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
 
@@ -932,42 +1254,48 @@
     document.querySelectorAll("[data-socials]").forEach(el => el.innerHTML = links.map(l =>
       `<a class="social ${l.ic}" href="${esc(l.href)}"${ext(l)} title="${l.label}"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true">${ICONS[l.ic]}</svg>${l.ic === "mail" ? "Contact" : l.label}</a>`).join(""));
     $("contactLinks").innerHTML = [...links].sort((a, b) => (b.ic === "mail") - (a.ic === "mail")).map(l =>
-      `<a class="link-btn ${l.ic}${l.ic === "mail" ? " primary" : ""}" href="${esc(l.href)}"${ext(l)}>${l.ic === "mail" ? "Écrire un e-mail" : l.label}</a>`).join("");
+      `<a class="link-btn ${l.ic}${l.ic === "mail" ? " primary" : ""}" href="${esc(l.href)}"${ext(l)}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${ICONS[l.ic]}</svg>${l.ic === "mail" ? "Écrire un e-mail" : l.label}</a>`).join("")
+      + `<a class="link-btn pdf" href="assets/CV_Bilal_Bounadja.pdf" download><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${ICONS.pdf}</svg>Télécharger mon CV (PDF)</a>`;
     if (c.email) $("mailText").textContent = c.email;
     if (c.github) $("ghAll").href = c.github;
 
+    const subjectOf = e => Object.entries(SUBJECTS).find(([, x]) => x.kind === "exp" && (e.company || "").startsWith(x.label));
     const tl = list => list.map(e => {
-      const cur = /présent/i.test(e.period);
-      return `<li${cur ? ' class="current"' : ""}>
-        <div class="when">${esc(e.period)}</div>
-        <h3>${esc(e.role || e.degree)}${cur ? '<span class="now">en cours</span>' : ""}</h3>
+      const cur = /présent/i.test(e.period), [id, sub] = e.role && subjectOf(e) || [];
+      if (id && !sub.period) periods[id] = e.period;
+      const gain = (e.highlights || []).join(" ").match(/wMAPE de (\d+) %/);
+      return `<li${cur ? ' class="current"' : ""}${id ? ` id="exp-${id}"` : ""}>
+        <div class="when">${esc(e.period)}${cur ? '<span class="now">En cours</span>' : ""}</div>
+        <h3>${esc(e.role || e.degree)}</h3>
         <div class="org">${esc(e.company || e.school)}</div>
-        ${(e.highlights || []).length ? `<ul>${e.highlights.map(h => `<li>${esc(h).replace(/\d+(?:,\d+)? %/g, m => `<span class="num">${m}</span>`)}</li>`).join("")}</ul>` : ""}
+        ${gain ? `<p class="gain"><b>${gain[1]}\u00a0%</b><span>Amélioration du wMAPE de ${gain[1]}\u00a0% par rapport aux méthodes existantes</span></p>` : ""}
+        ${(e.highlights || []).length ? `<ul>${e.highlights.map(h => `<li>${nb(esc(h)).replace(/\d+(?:,\d+)?\u00a0%/g, m => `<span class="num">${m}</span>`)}</li>`).join("")}</ul>` : ""}
+        ${sub ? `<ul class="tags" aria-label="Méthodes et outils">${sub.tech.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
       </li>`;
     }).join("");
     $("experience").insertAdjacentHTML("beforeend", tl(cv.experience || []));
     $("education").insertAdjacentHTML("beforeend", tl(cv.education || []));
 
+    await breathe();
     const used = new Set();
-    $("features").innerHTML = (cv.projects || []).map((p, i) => {
-      const f = FEATURES.find(f => (p.name + " " + p.description).toLowerCase().includes(f.match)) || {};
-      const repo = repos.find(r => r.name === f.repo);
+    $("features").innerHTML = FEATURES.map((f, i) => {
+      const p = (cv.projects || []).find(p => p.name.toLowerCase().includes(f.match)); if (!p) return "";
+      const repo = repos.find(r => r.name === SUBJECTS[f.id].repo);
       if (repo) used.add(repo.name);
-      const m = p.description.match(/^(.*)\(([^()]*)\)\s*$/);
-      const text = m ? m[1].trim() : p.description;
-      const parts = m ? m[2].split(",").map(s => s.trim()) : [];
+      const parts = (p.description.match(/\(([^()]*)\)\s*$/)?.[1] || "").split(",").map(s => s.trim()).filter(Boolean);
       const year = parts.find(s => /^\d{4}$/.test(s));
-      const [title] = p.name.split(" : ");
-      return `<article class="feature${f.wide ? " wide" : i % 2 ? " flip" : ""}">
+      periods[f.id] = year;
+      const [title] = f.id === "mla" ? [p.name] : p.name.split(" : ");
+      return `<article class="feature${i % 2 ? " flip" : ""}${f.wide ? " wide" : ""} ${f.id}" id="projet-${f.id}" aria-labelledby="t-${f.id}">
         <div class="txt">
-          <div class="meta">${esc(["Projet", year].filter(Boolean).join(", "))}</div>
-          <h3>${esc(title)}</h3>
-          <p>${esc(p.short || text)}</p>
-          ${f.facts ? `<div class="facts-line">${f.facts.map(([v, l]) => `<span><b>${esc(v)}</b> ${esc(l)}</span>`).join("")}</div>` : ""}
-          <div class="stack">${parts.filter(s => s !== year).map(s => `<span class="tag">${esc(s)}</span>`).join("")}</div>
-          ${repo ? `<a class="code" href="${esc(repo.url)}" target="_blank" rel="noopener">Voir le code sur GitHub</a>` : ""}
+          <div class="meta">${esc([f.kind || "Projet", year].filter(Boolean).join(" · "))}</div>
+          <h3 id="t-${f.id}">${esc(title)}</h3>
+          <dl class="case">${[["Problème", f.problem], ["Solution", f.solution], ...(f.more || [])].map(([k, v]) => `<div><dt>${k}</dt><dd>${nb(v)}</dd></div>`).join("")}</dl>
+          <ul class="facts-line" aria-label="Résultats et chiffres">${f.facts.map(([v, l]) => `<li><b>${nb(v)}</b> ${nb(l)}</li>`).join("")}</ul>
+          <ul class="tags" aria-label="Technologies">${parts.filter(s => s !== year).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+          ${repo ? `<a class="code" href="${esc(repo.url)}" target="_blank" rel="noopener">Voir le code sur GitHub<span class="sr"> : ${esc(title)}</span></a>` : ""}
         </div>
-        ${f.visual || ""}
+        ${nb(f.visual())}
       </article>`;
     }).join("");
 
@@ -976,23 +1304,37 @@
         <strong>${esc(pretty(r.name))}</strong>
         <span class="desc">${esc(r.description ? r.description.replace(/,?\s*https?:\/\/\S+/g, "") : "")}</span>
         <span class="lang">${esc(LANG_FR[r.language] || r.language || "")}</span>
-
       </a></li>`).join("");
 
-    const groups = typeof cv.skills?.[0] === "string" ? [{ group: "Compétences", items: cv.skills }] : (cv.skills || []);
-    $("skills").innerHTML = groups.map(g => `<div><h3>${esc(g.group)}</h3><ul>${g.items.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>`).join("");
-    $("languages").innerHTML = (cv.languages || []).map(l => {
-      const m = l.match(/^(.*?)\s*\((.*)\)$/);
-      return `<span><strong>${esc(m ? m[1] : l)}</strong>${m ? " " + esc(m[2]) : ""}</span>`;
-    }).join("");
+    await breathe();
+    // Une compétence démontrée est un bouton qui montre où ; les autres restent du texte
+    const langs = { group: "Langues", items: cv.languages || [] };
+    $("skills").innerHTML = [...(cv.skills || []), langs].map((g, i) => `<div class="skill">
+        <h3><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">${SKILL_ICONS[i] || ""}</svg>${esc(g.group)}</h3>
+        <ul class="tags">${g.items.map(s => `<li>${provenBy(s).length ? `<button type="button" aria-expanded="false" aria-controls="proof-${i}" data-skill="${esc(s)}">${esc(s)}</button>` : esc(s)}</li>`).join("")}</ul>
+        <p class="where" id="proof-${i}" role="status" hidden></p>
+      </div>`).join("");
+    $("skills").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      const open = b.getAttribute("aria-expanded") === "true";
+      $("skills").querySelectorAll("button").forEach(x => x.setAttribute("aria-expanded", "false"));
+      $("skills").querySelectorAll(".where").forEach(x => x.hidden = true);
+      if (open) return;
+      b.setAttribute("aria-expanded", "true");
+      const out = $(b.getAttribute("aria-controls")); out.hidden = false;
+      out.innerHTML = `<span>${esc(b.dataset.skill)} :</span> ${provenBy(b.dataset.skill).map(id => link(id === "sorbonne" ? "#exp-sorbonne" : SUBJECTS[id].href, esc(SUBJECTS[id].label))).join(", ")}`;
+    });
 
-    $("interests").innerHTML = (cv.interests || []).map(t => `<li>${esc(t)}</li>`).join("");
+    $("interests").innerHTML = (cv.interests || []).map((x, i) => ({ ...x, ...PHOTOS[i] })).map(x => `<article class="interest">
+        ${x.image ? `<figure><img src="${esc(x.image)}" width="880" height="495" loading="lazy" decoding="async" alt="${esc(x.alt)}"></figure>` : ""}
+        <h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.credit ? `<p class="credit">Photo : ${esc(x.credit)}</p>` : ""}</article>`).join("");
 
+    await breathe();
     // Apparitions au défilement ; sans JavaScript ou en mouvement réduit, tout est déjà visible
     if (!reduceMotion) {
       const reveal = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add(e.target.matches("section") ? "seen" : "in"); reveal.unobserve(e.target); } }), { rootMargin: "100000px 0px -8% 0px" });
       document.querySelectorAll("section.band").forEach(el => reveal.observe(el));
-      for (const group of ["#facts > div", "#experience > li", "#education > li", ".feature > *", "#repos > li", "#skills > div", "#interests > li"])
+      for (const group of [".portrait", "#facts > div", "#experience > li", "#education > li", ".feature > *", "#repos > li", "#skills > div", "#interests > article"])
         document.querySelectorAll(group).forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--d", `${group.includes(">") && !/li$/.test(group) ? i % 2 * .1 : Math.min(i, 3) * .06}s`); reveal.observe(el); });
     }
 
@@ -1004,7 +1346,7 @@
       if (e.target.querySelector("#arch")) runArch();
     }), { threshold: .35 });
     document.querySelectorAll(".vis").forEach(el => draw.observe(el));
-    markRows(); if (document.fonts) document.fonts.ready.then(markRows);
+    requestAnimationFrame(markRows); if (document.fonts) document.fonts.ready.then(markRows);
     document.querySelectorAll(".feature").forEach(f => {
       const steps = () => [...f.querySelectorAll(".flow li, .arch li, .bar")];
       let timers = [];
@@ -1017,25 +1359,23 @@
     });
     document.querySelectorAll("[data-zoom]").forEach(b => b.addEventListener("click", () => {
       const d = document.createElement("dialog"); d.className = "zoom";
-      d.innerHTML = `<img src="${b.dataset.zoom}" alt="${esc(b.querySelector("img").alt)}">`;
+      d.innerHTML = `<img decoding="async" src="${b.dataset.zoom}" alt="${esc(b.querySelector("img").alt)}">`;
       d.addEventListener("click", () => d.close()); d.addEventListener("close", () => { d.remove(); b.focus(); });
       document.body.append(d); d.showModal();
     }));
-    onScroll();
+    requestAnimationFrame(onScroll);
   }
 
   // Trajet d'une commande dans Market ; pas de trait orphelin en début de ligne
   function markRows() {
-    const items = [...($("arch")?.children ?? [])];
-    items.forEach((li, i) => li.classList.toggle("row-start", i > 0 && li.offsetTop > items[i - 1].offsetTop + 4 && getComputedStyle($("arch")).flexDirection === "row"));
+    document.querySelectorAll("#arch .arch").forEach(ol => {
+      const items = [...ol.children], row = getComputedStyle(ol).flexDirection === "row";
+      items.map((li, i) => row && i > 0 && li.offsetTop > items[i - 1].offsetTop + 4).forEach((v, i) => items[i].classList.toggle("row-start", v));
+    });
   }
   addEventListener("resize", markRows);
   function runArch() {
-    const items = [...$("arch").children];
-    items.forEach((li, i) => setTimeout(() => {
-      if (i) li.classList.add("hot-link");
-      setTimeout(() => li.firstElementChild.classList.add("hot"), i && !reduceMotion ? 380 : 0);
-    }, reduceMotion ? 0 : i * 480));
+    document.querySelectorAll("#arch .arch").forEach((ol, row) => [...ol.children].forEach((li, i) => setTimeout(() => li.classList.add("hot-link"), reduceMotion ? 0 : row * 260 + i * 220)));
   }
 
   // ---------- Moment signature : la barre de question se loge dans la nav ----------
@@ -1079,6 +1419,7 @@
   new IntersectionObserver(([e]) => setDocked(!e.isIntersecting && e.boundingClientRect.top < 64), { rootMargin: "-64px 0px 0px 0px" }).observe(heroForm);
 
   function onScroll() {
+    nav.classList.toggle("scrolled", scrollY > 8);
     nav.classList.toggle("day", hero.getBoundingClientRect().bottom < 64);
     let cur = "";
     document.querySelectorAll("section[id]").forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = s.id; });
@@ -1106,32 +1447,47 @@
     div.addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
   }
   const outside = [nav, document.querySelector("main"), document.querySelector("footer")];
-  const isOpen = () => document.body.classList.contains("chat-open");
-  // Ouverture et fermeture : fondu du voile et glissement du panneau (CSS)
-  const viewChange = fn => fn();
+  // Trois états : fermé, ouvert, réduit. Ouvrir, réduire ou fermer n'envoie aucune requête.
+  // Grand écran : panneau non modal à gauche, la constellation reste visible. Petit écran : feuille modale en bas.
+  const sheet = matchMedia("(max-width: 860px)");
+  let view = "closed";
+  const isOpen = () => view === "open";
+  function setView(next) {
+    view = next;
+    const modal = isOpen() && sheet.matches;
+    document.body.classList.toggle("chat-open", isOpen());
+    outside.forEach(el => el.inert = modal);
+    $("chat").toggleAttribute("aria-modal", modal); if (modal) $("chat").setAttribute("aria-modal", "true");
+    $("chatPill").hidden = view !== "min";
+    pill();
+  }
+  sheet.addEventListener("change", () => setView(view));
+  function pill(text) { $("pillText").textContent = text || (busy ? "Réponse en cours…" : "Reprendre la conversation"); }
   function openChat() {
-    if (isOpen()) return;
-    lastFocus = document.activeElement;
-    viewChange(() => {
-      document.body.classList.add("chat-open");
-      outside.forEach(el => el.inert = true);
-      emptyState();
-    });
-    setTimeout(() => input.focus({ preventScroll: true }), 80);
+    if (isOpen()) return input.focus({ preventScroll: true });
+    if (view === "closed") lastFocus = document.activeElement;
+    setView("open");
+    emptyState();
+    log.scrollTop = log.scrollHeight;
+    setTimeout(() => isOpen() && input.focus({ preventScroll: true }), 80);
+  }
+  function minChat() {
+    setView("min");
+    $("chatPill").focus({ preventScroll: true });
   }
   function closeChat() {
-    if (!isOpen()) return;
-    viewChange(() => {
-      document.body.classList.remove("chat-open");
-      outside.forEach(el => el.inert = false);
-    });
+    if (view === "closed") return;
+    const inside = $("chat").contains(document.activeElement) || document.activeElement === $("chatPill") || document.activeElement === document.body;
+    setView("closed");
+    brain.release(1500);
     // Retour du focus au déclencheur, ou à la barre de question visible
-    const back = lastFocus && lastFocus !== document.body && !$("chat").contains(lastFocus) ? lastFocus : (docked ? $("dockInput") : $("askInput"));
+    if (!inside) return;
+    const back = lastFocus && lastFocus !== document.body && lastFocus.isConnected && !$("chat").contains(lastFocus) ? lastFocus : (docked ? $("dockInput") : $("askInput"));
     back.focus({ preventScroll: true });
   }
-  // Piège de focus dans le panneau
+  // Le focus ne reste dans le panneau que s'il est modal
   $("chat").addEventListener("keydown", e => {
-    if (e.key !== "Tab") return;
+    if (e.key !== "Tab" || !sheet.matches) return;
     const f = [...$("chat").querySelectorAll("button, input, a[href]")].filter(el => !el.disabled && el.offsetParent);
     if (!f.length) return;
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
@@ -1139,15 +1495,20 @@
   });
   // Depuis la scène : la requête part tout de suite ; le panneau s'ouvre quand l'impulsion atteint la barre
   function heroAsk(q) {
+    if (busy) return openChat();
     const lit = brain.query(q);
-    ask(q, lit && !reduceMotion ? 620 : 0);
+    ask(q, lit && !reduceMotion ? 620 : 0, true);
   }
   $("closeChat").addEventListener("click", closeChat);
-  $("scrim").addEventListener("click", closeChat);
+  $("minChat").addEventListener("click", minChat);
+  $("chatPill").addEventListener("click", openChat);
+  $("scrim").addEventListener("click", minChat);
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
-    if (isOpen()) closeChat();
-    if ($("sections").classList.contains("open")) toggleMenu(false);
+    if (document.querySelector("dialog[open]")) return;
+    if ($("sections").classList.contains("open")) return toggleMenu(false);
+    if (isOpen()) return closeChat();
+    if (brain.sel) closeFiche();
   });
   heroForm.addEventListener("submit", e => {
     e.preventDefault();
@@ -1208,38 +1569,47 @@
     });
   }
 
-  async function ask(question, openDelay = 0) {
+  // 429 : limite atteinte. 5xx ou réseau : service indisponible. Le message du service est gardé tel quel.
+  const PROBLEMS = { limit: "Limite de questions atteinte", down: "Assistant indisponible", other: "Pas de réponse" };
+  async function ask(question, openDelay = 0, lit = false) {
     if (openDelay) setTimeout(openChat, openDelay); else openChat();
     if (busy) return;
-    busy = true;
+    if (!lit) brain.query(question);
+    busy = true; pill();
     log.classList.add("asked");
     lastQuestion = question;
     addMsg(question, "user");
     input.value = "";
     send.disabled = true;
-    const pending = addMsg('<span class="typing" role="status"><i></i><i></i><i></i><span>L\'assistant consulte le CV…</span></span>', "bot", true);
+    const pending = addMsg('<span class="typing"><i></i><i></i><i></i><span>L\'assistant consulte le CV…</span></span>', "bot", true);
     let slow = null;
-    const slowTimer = setTimeout(() => { slow = addMsg("Le modèle est très demandé en ce moment, la réponse arrive.", "note"); }, 10000);
+    const slowTimer = setTimeout(() => { slow = addMsg("Le modèle est très demandé, la réponse peut prendre une minute. Vous pouvez réduire l'assistant et continuer la lecture : la réponse vous attendra ici.", "note"); }, 10000);
+    let outcome = "Réponse prête";
     try {
       const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question }) });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "Le service ne répond pas.");
+      if (!res.ok) throw Object.assign(new Error(data.error || "Le service ne répond pas."), { status: res.status });
       pending.remove(); slow?.remove();
-      stream(addMsg(md(data.answer), "bot", true));
+      stream(addMsg(nb(md(data.answer)), "bot", true));
     } catch (err) {
       pending.remove(); slow?.remove();
-      const msg = err instanceof TypeError ? "Le service est injoignable." : err.message;
-      const div = addMsg(`<p>${esc(msg)} Réessayez dans un instant, ou écrivez directement à Bilal.</p><button type="button">Réessayer</button>`, "bot error", true);
+      const net = err instanceof TypeError, kind = err.status === 429 ? "limit" : net || err.status >= 500 ? "down" : "other";
+      outcome = PROBLEMS[kind];
+      const msg = net ? "Le service est injoignable." : err.message;
+      const div = addMsg(`<strong>${outcome}</strong><p>${esc(msg)} ${kind === "limit" ? "Vous pouvez aussi écrire directement à Bilal." : "Réessayez dans un instant, ou écrivez directement à Bilal."}</p><button type="button">Réessayer</button>`, "bot error " + kind, true);
       div.querySelector("button").addEventListener("click", () => { div.remove(); log.lastElementChild?.classList.contains("user") && log.lastElementChild.remove(); ask(lastQuestion); });
     } finally {
       clearTimeout(slowTimer);
       busy = false;
       send.disabled = false;
-      if (isOpen()) input.focus({ preventScroll: true });
+      pill(outcome);
+      if (!isOpen()) $("chatStatus").textContent = `Assistant : ${outcome.toLowerCase()}.`;
+      // Le focus ne revient dans le champ que si le visiteur n'est pas parti lire ailleurs
+      if (isOpen() && (sheet.matches || $("chat").contains(document.activeElement) || document.activeElement === document.body)) input.focus({ preventScroll: true });
     }
   }
 
-  onScroll();
+  requestAnimationFrame(onScroll);
   // Lien direct vers une section : le contenu arrive après le premier défilement, on se recale une fois
   let moved = false;
   for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(type, () => moved = true, { once: true, passive: true });
