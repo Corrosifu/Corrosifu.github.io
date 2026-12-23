@@ -1160,7 +1160,7 @@
     const observer = new ResizeObserver(resize);
     observer.observe(canvas); observer.observe(region);
     if (document.fonts) document.fonts.ready.then(() => { measure(); draw(performance.now()); });
-    return { query, release, nodes, byId, parents, setFilter, clear: () => { const n = sel; select(null); return n; }, get sel() { return sel; }, get filter() { return filter; }, get asking() { return asking; } };
+    return { query, release, hold: () => clearTimeout(query.t), nodes, byId, parents, setFilter, clear: () => { const n = sel; select(null); return n; }, get sel() { return sel; }, get filter() { return filter; }, get asking() { return asking; } };
   }
   const periods = {};
   const INTRO = nb(`<strong class="f-name">Une constellation de connaissances</strong><p class="f-about">Choisissez une étoile pour ouvrir sa fiche, ou filtrez par catégorie. Posez une question : les étoiles concernées s'allument.</p>`);
@@ -1466,7 +1466,7 @@
   function openChat() {
     if (isOpen()) return input.focus({ preventScroll: true });
     if (view === "closed") lastFocus = document.activeElement;
-    setView("open");
+    setView("open"); brain.hold();
     emptyState();
     log.scrollTop = log.scrollHeight;
     setTimeout(() => isOpen() && input.focus({ preventScroll: true }), 80);
@@ -1596,7 +1596,7 @@
       const net = err instanceof TypeError, kind = err.status === 429 ? "limit" : net || err.status >= 500 ? "down" : "other";
       outcome = PROBLEMS[kind];
       const msg = net ? "Le service est injoignable." : err.message;
-      const div = addMsg(`<strong>${outcome}</strong><p>${esc(msg)} ${kind === "limit" ? "Vous pouvez aussi écrire directement à Bilal." : "Réessayez dans un instant, ou écrivez directement à Bilal."}</p><button type="button">Réessayer</button>`, "bot error " + kind, true);
+      const div = addMsg(`<strong>${outcome}</strong><p>${esc(msg)} ${kind === "limit" ? "Vous pouvez aussi écrire directement à Bilal." : (/réessayez/i.test(msg) ? "Vous pouvez aussi écrire directement à Bilal." : "Réessayez dans un instant, ou écrivez directement à Bilal.")}</p><button type="button">Réessayer</button>`, "bot error " + kind, true);
       div.querySelector("button").addEventListener("click", () => { div.remove(); log.lastElementChild?.classList.contains("user") && log.lastElementChild.remove(); ask(lastQuestion); });
     } finally {
       clearTimeout(slowTimer);
