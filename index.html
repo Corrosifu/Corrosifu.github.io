@@ -7,6 +7,9 @@
 <meta name="description" content="CV interactif de Bilal Bounadja, ingénieur en IA (IA générative, LLM, RAG), avec un assistant qui répond aux questions des recruteurs.">
 <meta name="theme-color" content="#0B0F19">
 <link rel="canonical" href="https://corrosifu.github.io/">
+<link rel="alternate" hreflang="fr" href="https://corrosifu.github.io/">
+<link rel="alternate" hreflang="en" href="https://corrosifu.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://corrosifu.github.io/en/">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://corrosifu.github.io/">
 <meta property="og:title" content="Bilal Bounadja, ingénieur en IA générative">
@@ -15,6 +18,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cv-assistant.cv-ia.workers.dev; base-uri 'self'; form-action 'none'">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bilal Bounadja","jobTitle":"AI Engineer","url":"https://corrosifu.github.io/","email":"mailto:bilal.bndj@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Paris","addressCountry":"FR"},"worksFor":{"@type":"Organization","name":"Sanofi"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Sorbonne Université"},{"@type":"CollegeOrUniversity","name":"EFREI"}],"knowsAbout":["IA générative","LLM","RAG","Machine learning","MLOps"],"knowsLanguage":["fr","en","es"],"sameAs":["https://github.com/Corrosifu","https://www.linkedin.com/in/bilal-bounadja-data"]}</script>
@@ -94,6 +98,8 @@
   nav.top ul a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 14px; text-decoration: none; }
   nav.top ul a:hover, nav.top ul a.active { color: var(--text); }
   nav.top .ind { position: absolute; left: 0; width: 0; height: 2px; border-radius: 2px; background: var(--primary); opacity: 0; transition: transform .45s var(--ease), width .45s var(--ease), opacity .2s; pointer-events: none; }
+  .lang { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 8px; color: var(--text); font: 500 14px var(--mono); text-decoration: none; }
+  .lang:hover { border-color: var(--primary); background: var(--surface); }
   .menu-btn { display: none; height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: 500 15px var(--body); cursor: pointer; place-items: center; }
   .menu-btn:hover { background: var(--surface); }
   .dock { position: relative; margin-left: auto; width: min(23vw, 300px); height: 44px; flex: none; visibility: hidden; }
@@ -546,6 +552,7 @@
         <button type="submit" aria-label="Demander" tabindex="-1"><span class="lbl">Demander</span></button>
       </form>
     </div>
+    <a class="lang" id="langLink" href="en/" hreflang="en" lang="en" aria-label="English version" title="English version">EN</a>
   </div>
 </nav>
 
@@ -1387,6 +1394,8 @@
   const placeInd = () => { const ul = $("sections"); ind.style.left = `${ul.offsetLeft}px`; ind.style.top = `${ul.offsetTop + ul.offsetHeight + 8}px`; ind.style.bottom = "auto"; };
   addEventListener("resize", placeInd); setTimeout(placeInd, 0);
   document.fonts?.ready.then(() => { placeInd(); onScroll(); });
+  // Changer de langue garde la section en cours de lecture (les ancres sont communes aux deux pages)
+  $("langLink").addEventListener("click", e => { e.currentTarget.hash = navLinks.find(a => a.classList.contains("active"))?.hash || ""; });
   // Menu des sections sur mobile
   function toggleMenu(open) {
     $("sections").classList.toggle("open", open);
@@ -1586,7 +1595,7 @@
     const slowTimer = setTimeout(() => { slow = addMsg("Le modèle est très demandé, la réponse peut prendre une minute. Vous pouvez réduire l'assistant et continuer la lecture : la réponse vous attendra ici.", "note"); }, 10000);
     let outcome = "Réponse prête";
     try {
-      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question }) });
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, lang: document.documentElement.lang }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw Object.assign(new Error(data.error || "Le service ne répond pas."), { status: res.status });
       pending.remove(); slow?.remove();

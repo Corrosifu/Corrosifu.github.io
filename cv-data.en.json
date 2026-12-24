@@ -1,0 +1,129 @@
+{
+  "name": "Bilal Bounadja",
+  "title": "AI Engineer | Generative AI, LLM, RAG",
+  "location": "Paris, France",
+  "contact": {
+    "email": "bilal.bndj@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/bilal-bounadja-data",
+    "github": "https://github.com/Corrosifu"
+  },
+  "summary": "AI Engineer specializing in generative AI, LLMs and RAG systems. Experience building AI solutions, deploying APIs with FastAPI and Docker (RAG API deployed on Azure) and processing data on GCP with BigQuery. Passionate about designing AI solutions that address real business problems.",
+  "experience": [
+    {
+      "role": "Data Scientist (apprenticeship)",
+      "company": "Sanofi",
+      "period": "October 2026 - present",
+      "highlights": [
+        "Scaling up a solution that detects new patients with a rare disease, based on gradient boosting.",
+        "Building dashboards for business teams.",
+        "Developing a solution for creating marketing audiences."
+      ]
+    },
+    {
+      "role": "AI Engineer (non-profit assignment)",
+      "company": "IAZIAL (non-profit organization)",
+      "period": "2024 - present",
+      "highlights": [
+        "Developing AI and automation solutions that support consultants in their recruitment and business development work.",
+        "Designed a resume scraping tool and an automated email campaign system built on Python and APIs.",
+        "Training consultants to use generative AI, LLMs and automation tools."
+      ]
+    },
+    {
+      "role": "Data Scientist",
+      "company": "Jaeger-LeCoultre (luxury watchmaking), Switzerland",
+      "period": "February 2023 - August 2023",
+      "highlights": [
+        "Developed sales forecasting models that improved business decision-making and inventory optimization.",
+        "Processed large volumes of data with BigQuery (GCP) and SQL Server.",
+        "Built forecasting models (XGBoost, LSTM, Random Forest), improving wMAPE by 45% over existing methods.",
+        "Benchmarked ML predictions against Supply Chain forecasts to align decision-making."
+      ]
+    },
+    {
+      "role": "Research Intern",
+      "company": "Sorbonne Université",
+      "period": "June 2022 - July 2022",
+      "highlights": [
+        "Conducted research on model-based reinforcement learning applied to autonomous control systems.",
+        "Implemented a bicycle model and experimented with LQR, DDPG and DQN methods for autonomous parking simulation."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Specialized Master's (Mastère Spécialisé) in Data and Gen AI Engineering",
+      "school": "EFREI",
+      "period": "October 2026 - present"
+    },
+    {
+      "degree": "Master's Degree (SAR) - Advanced Machine Learning",
+      "school": "Sorbonne Université / Arts et Métiers ParisTech",
+      "period": "2021 - 2023"
+    },
+    {
+      "degree": "Bachelor's Degree (Licence) in Mechanics and Mathematics",
+      "school": "Sorbonne Université",
+      "period": "2017 - 2021"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Generative AI and LLMs",
+      "items": ["LLMs (GPT, Mistral, Llama, Qwen)", "Transformers", "RAG", "Prompt engineering", "Agents and tool calling (LangGraph)", "LangChain", "LlamaIndex", "Hugging Face", "Fine-tuning (LoRA, PEFT, DistilBERT, NLI)", "LLM evaluation (RAGAS)", "Embeddings", "NLP"]
+    },
+    {
+      "group": "Search and vector databases",
+      "items": ["FAISS", "BM25", "Hybrid search (RRF)", "ChromaDB", "Qdrant"]
+    },
+    {
+      "group": "Machine learning",
+      "items": ["Scikit-learn", "XGBoost", "LightGBM", "Random Forest", "LSTM", "PyTorch", "TensorFlow", "Time series", "Feature engineering"]
+    },
+    {
+      "group": "MLOps and deployment",
+      "items": ["Docker", "FastAPI", "REST APIs", "MLflow", "CI/CD (GitHub Actions)", "Prometheus and Grafana", "OpenTelemetry", "Model monitoring", "Git", "Linux"]
+    },
+    {
+      "group": "Data engineering",
+      "items": ["Python", "SQL", "Pandas", "NumPy", "Spark", "Kafka", "PostgreSQL", "MongoDB", "BigQuery", "Power BI", "Dashboards", "Streamlit"]
+    },
+    {
+      "group": "Cloud",
+      "items": ["GCP (BigQuery, Vertex AI)", "Microsoft Azure", "AWS"]
+    },
+    {
+      "group": "AI-assisted development tools",
+      "items": ["Claude Code", "Codex", "Agentic development (prototyping, refactoring, testing)"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Market: a marketplace designed as a data platform",
+      "description": "Marketplace with delivery, from catalog to parcel. (Python, Kafka, Spark, PostgreSQL, MongoDB, React, Docker, 2026)"
+    },
+    {
+      "name": "RAG System for QA / Fact-Checking",
+      "description": "RAG system for scientific fact-checking. (Python, FastAPI, Streamlit, Docker, 2025)"
+    },
+    {
+      "name": "Spam Detection",
+      "description": "Benchmark of spam classification models, from classical machine learning to DistilBERT. (Python, Scikit-learn, DistilBERT, 2025)"
+    },
+    {
+      "name": "MLA Project: adversarial examples",
+      "description": "Reproduction of \"Explaining and Harnessing Adversarial Examples\" (Goodfellow et al., ICLR 2015) on MNIST. (Python, TensorFlow, 2025)"
+    }
+  ],
+  "languages": ["French (native)", "English (C2)", "Spanish (B2)"],
+  "interests": [
+    {
+      "title": "Scientific curiosity",
+      "text": "Passionate about science and understanding complex phenomena, from the infinitely small to the large structures of the Universe."
+    },
+    {
+      "title": "A fascination with orcas",
+      "text": "Passionate about cetaceans, with a particular interest in orcas, their intelligence, their communication and their social behavior."
+    }
+  ]
+}
