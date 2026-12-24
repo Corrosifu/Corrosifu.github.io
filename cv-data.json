@@ -170,7 +170,7 @@
     },
     {
       "name": "Détection de spam",
-      "description": "Benchmark de modèles de classification de spam, du machine learning classique à DistilBERT. F1-score de 0,996 après fine-tuning de DistilBERT, sur un échantillon de 4 000 e-mails CEAS-08. (Python, Scikit-learn, DistilBERT, 2025)"
+      "description": "Benchmark de modèles de classification de spam, du machine learning classique à DistilBERT. F1-score de 0,993 après fine-tuning de DistilBERT, sur 4 000 e-mails CEAS-08 de test (moyenne de 3 tirages). (Python, Scikit-learn, DistilBERT, 2025)"
     },
     {
       "name": "Projet MLA : exemples adverses",

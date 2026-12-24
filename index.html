@@ -724,7 +724,7 @@
       about: "Vérifie une affirmation scientifique et cite les phrases qui la confirment ou la contredisent.", metrics: [["90 %", "de preuves dans le top 5"], ["60 %", "de verdicts corrects"], ["320 ms", "par affirmation, sur CPU"]],
       keys: ["rag", "fact", "arxiv", "vérification", "retrieval"] },
     spam: { label: "Détection de spam", short: "Spam", kind: "proj", cats: ["proj"], href: "#projet-spam", repo: "Spam_Detection", tech: ["Scikit-learn", "XGBoost", "DistilBERT"],
-      about: "Des filtres par fréquence de mots jusqu'à DistilBERT fine-tuné.", metrics: [["0,996", "F1 de DistilBERT"], ["4 000", "e-mails CEAS-08"]],
+      about: "Des filtres par fréquence de mots jusqu'à DistilBERT fine-tuné.", metrics: [["0,993", "F1 de DistilBERT"], ["4 000", "e-mails CEAS-08"]],
       keys: ["spam", "distilbert", "classification"] },
     mla: { label: "Projet MLA", short: "MLA", kind: "proj", tone: "research", cats: ["research", "proj"], type: "Recherche", href: "#projet-mla", repo: "Projet_MLA", tech: ["TensorFlow", "FGSM", "PGD"],
       about: "Reproduction d'un article de référence sur les exemples adverses.", metrics: [["91,9 %", "d'erreur sous FGSM"], ["10,8 %", "après entraînement adverse"], ["98,2 %", "face à PGD"]],
@@ -811,11 +811,11 @@
       id: "spam", match: "détection de spam",
       problem: "Mesurer ce qu'apporte chaque génération de méthodes, du filtre par mots au transformer.",
       solution: "Quatre familles de modèles comparées sur les e-mails CEAS-08, jusqu'au fine-tuning de DistilBERT sur le texte, l'expéditeur et le nombre de liens.",
-      facts: [["0,996", "F1 de DistilBERT fine-tuné, classe spam"], ["4 000", "e-mails CEAS-08 par expérience"]],
+      facts: [["0,993", "F1 de DistilBERT fine-tuné, classe spam"], ["4 000", "e-mails CEAS-08 de test par tirage"]],
       visual: () => `<figure class="vis">
         <p class="chart-title">Meilleur F1 par famille</p>
-        ${bars([["Heuristiques de fréquence", .72, "0,72"], ["Naive Bayes", .93, "0,93"], ["ML classique (régression logistique, XGBoost…)", .99, "0,99"], ["DistilBERT fine-tuné", .996, "0,996", 1]], 1, "Meilleur F1 par famille de modèles")}
-        <figcaption>Méthode : 80 % entraînement, 20 % test, une seule séparation, un tirage de 4 000 e-mails par notebook. DistilBERT part d'un modèle déjà entraîné sur des SMS indésirables. Les écarts de quelques millièmes ne sont donc pas significatifs, et ces scores sont sans doute un peu optimistes.</figcaption>
+        ${bars([["Heuristiques de fréquence", .72, "0,72"], ["Naive Bayes", .937, "0,94"], ["ML classique (régression logistique, XGBoost…)", .987, "0,99"], ["DistilBERT fine-tuné", .993, "0,993", 1]], 1, "Meilleur F1 par famille de modèles")}
+        <figcaption>Méthode : 3 200 e-mails pour l'entraînement, 800 pour choisir le modèle, 4 000 autres pour le test. Moyenne de 3 tirages pour DistilBERT (de 0,991 à 0,995) et de 5 pour Naive Bayes et le ML classique ; un seul pour les heuristiques. DistilBERT part d'un modèle déjà entraîné sur des SMS indésirables. Sur les e-mails qui ne ressemblent à aucun e-mail déjà vu, son F1 est de 0,988.</figcaption>
       </figure>`,
     },
     {

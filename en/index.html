@@ -725,7 +725,7 @@
       about: "Checks a scientific claim and cites the sentences that support or contradict it.", metrics: [["90%", "of evidence in the top 5"], ["60%", "correct verdicts"], ["320 ms", "per claim, on CPU"]],
       keys: ["rag", "fact", "arxiv", "verification", "retrieval"] },
     spam: { label: "Spam detection", short: "Spam", kind: "proj", cats: ["proj"], href: "#projet-spam", repo: "Spam_Detection", tech: ["Scikit-learn", "XGBoost", "DistilBERT"],
-      about: "From word-frequency filters to a fine-tuned DistilBERT.", metrics: [["0.996", "DistilBERT F1"], ["4,000", "CEAS-08 emails"]],
+      about: "From word-frequency filters to a fine-tuned DistilBERT.", metrics: [["0.993", "DistilBERT F1"], ["4,000", "CEAS-08 emails"]],
       keys: ["spam", "distilbert", "classification"] },
     mla: { label: "MLA project", short: "MLA", kind: "proj", tone: "research", cats: ["research", "proj"], type: "Research", href: "#projet-mla", repo: "Projet_MLA", tech: ["TensorFlow", "FGSM", "PGD"],
       about: "Reproduction of a landmark paper on adversarial examples.", metrics: [["91.9%", "error under FGSM"], ["10.8%", "after adversarial training"], ["98.2%", "against PGD"]],
@@ -812,11 +812,11 @@
       id: "spam", match: "spam detection",
       problem: "Measure what each generation of methods brings, from word filters to transformers.",
       solution: "Four families of models compared on CEAS-08 emails, up to fine-tuning DistilBERT on the text, the sender and the number of links.",
-      facts: [["0.996", "F1 of the fine-tuned DistilBERT, spam class"], ["4,000", "CEAS-08 emails per experiment"]],
+      facts: [["0.993", "F1 of the fine-tuned DistilBERT, spam class"], ["4,000", "CEAS-08 test emails per run"]],
       visual: () => `<figure class="vis">
         <p class="chart-title">Best F1 by family</p>
-        ${bars([["Frequency heuristics", .72, "0.72"], ["Naive Bayes", .93, "0.93"], ["Classical ML (logistic regression, XGBoost…)", .99, "0.99"], ["Fine-tuned DistilBERT", .996, "0.996", 1]], 1, "Best F1 by model family")}
-        <figcaption>Method: 80% training, 20% test, a single split, one draw of 4,000 emails per notebook. DistilBERT starts from a model already trained on spam text messages. Differences of a few thousandths are therefore not significant, and these scores are probably slightly optimistic.</figcaption>
+        ${bars([["Frequency heuristics", .72, "0.72"], ["Naive Bayes", .937, "0.94"], ["Classical ML (logistic regression, XGBoost…)", .987, "0.99"], ["Fine-tuned DistilBERT", .993, "0.993", 1]], 1, "Best F1 by model family")}
+        <figcaption>Method: 3,200 emails for training, 800 to choose the model, 4,000 others for testing. Mean of 3 runs for DistilBERT (0.991 to 0.995) and of 5 for Naive Bayes and classical ML; a single run for the heuristics. DistilBERT starts from a model already trained on spam text messages. On emails that do not resemble any already seen, its F1 is 0.988.</figcaption>
       </figure>`,
     },
     {
